@@ -3,308 +3,436 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>SYNAPTICA // Infraestrutura Comercial, Funis Subnichados & Agentes de IA</title>
+  <title>Spa.Scale // Infraestrutura vs. Ausência de Infraestrutura</title>
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
   <style>
-    body {
-      font-family: 'Inter', sans-serif;
-      background-color: #09090b;
-      color: #fafafa;
+    :root {
+      --pearl-bg: #07070a;
+      --pearl-surface: #0e0f14;
+      --gold-main: #dfb64a;
+      --gold-bright: #f3d27a;
+      --gold-muted: #b59238;
+      --pearl-line: rgba(223, 182, 74, 0.22);
     }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--pearl-bg);
+      background-image:
+        radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.08) 0%, transparent 42%),
+        radial-gradient(circle at 86% 18%, rgba(223, 182, 74, 0.08) 0%, transparent 48%),
+        radial-gradient(circle at 50% 78%, rgba(210, 214, 228, 0.05) 0%, transparent 55%),
+        linear-gradient(160deg, #07070a 0%, #0c0d12 45%, #060608 100%);
+      color: var(--gold-bright);
+      font-size: 16px;
+      line-height: 1.75;
+    }
+
+    .font-gold-display {
+      font-family: 'Cinzel', serif;
+    }
+
     .font-mono-tech {
       font-family: 'JetBrains Mono', monospace;
     }
+
+    .pearl-card {
+      background:
+        linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0%, rgba(223, 182, 74, 0.025) 48%, rgba(255, 255, 255, 0.015) 100%),
+        var(--pearl-surface);
+      border: 1px solid var(--pearl-line);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+    }
+
+    .pearl-card:hover {
+      border-color: rgba(243, 210, 122, 0.52);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.14),
+        0 12px 32px -12px rgba(223, 182, 74, 0.18);
+    }
   </style>
 </head>
-<body class="antialiased selection:bg-emerald-500/30 selection:text-emerald-200">
+<body class="antialiased selection:bg-amber-400/25 selection:text-amber-200">
 
-  <!-- HEADER / NAV -->
-  <header class="sticky top-0 z-50 border-b border-zinc-800/80 bg-zinc-950/90 backdrop-blur-md">
+  <!-- TOPO -->
+  <header class="sticky top-0 z-50 border-b border-amber-400/15 bg-[#07070a]/85 backdrop-blur-md">
     <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-      <a href="#" class="font-mono-tech text-sm font-semibold tracking-wider text-white">
-        SYNAPTICA <span class="text-emerald-400">INFRA</span>
+      <a href="#" class="font-gold-display text-base font-bold tracking-widest text-[#f3d27a]">
+        Spa<span class="text-[#dfb64a]">.</span>Scale
       </a>
-      <nav class="hidden items-center gap-6 text-xs font-medium text-zinc-400 md:flex">
-        <a href="#gargalos" class="hover:text-white transition">Gargalos Ocultos</a>
-        <a href="#arquitetura" class="hover:text-white transition">Arquitetura & Setores</a>
-        <a href="#instalacao" class="hover:text-white transition">Passo a Passo</a>
-        <a href="#aplicacoes" class="hover:text-white transition">Operações</a>
-        <a href="#implantacao" class="hover:text-white transition">Critérios</a>
+      <nav class="hidden items-center gap-6 text-xs font-medium text-[#c5a44c] md:flex">
+        <a href="#contraste" class="hover:text-[#f3d27a] transition">Infra vs. Ausência</a>
+        <a href="#engenharia" class="hover:text-[#f3d27a] transition">Engenharia</a>
+        <a href="#exemplos" class="hover:text-[#f3d27a] transition">Casos Sob Medida</a>
+        <a href="#instalacao" class="hover:text-[#f3d27a] transition">Instalação</a>
+        <a href="#setores" class="hover:text-[#f3d27a] transition">Por Setor</a>
       </nav>
-      <a href="#implantacao" class="rounded border border-emerald-500/40 bg-emerald-500/10 px-4 py-2 font-mono-tech text-xs font-medium text-emerald-300 hover:bg-emerald-500/20 transition">
-        Solicitar Implantação
+      <a href="#setores" class="rounded border border-[#dfb64a]/50 bg-[#dfb64a]/10 px-4 py-2 font-mono-tech text-xs font-medium text-[#f3d27a] hover:bg-[#dfb64a]/20 transition">
+        Definir Escopo
       </a>
     </div>
   </header>
 
   <!-- HERO -->
-  <section class="border-b border-zinc-800/80 py-20 md:py-28">
+  <section class="border-b border-amber-400/15 py-20 md:py-28">
     <div class="mx-auto max-w-6xl px-6">
-      <div class="mb-6 inline-flex items-center gap-2 rounded border border-zinc-800 bg-zinc-900/70 px-3 py-1 font-mono-tech text-xs text-zinc-400">
-        <span class="h-1.5 w-1.5 rounded-full bg-emerald-400"></span>
-        Venda de Infraestrutura Comercial · Casa Pronta para Tráfego Pago
+      <div class="mb-6 inline-flex items-center gap-2 rounded border border-[#dfb64a]/30 bg-[#111218]/90 px-3 py-1 font-mono-tech text-xs text-[#dfb64a]">
+        <span class="h-1.5 w-1.5 rounded-full bg-[#f3d27a]"></span>
+        Spa.Scale · Infraestrutura Comercial Sob Medida · Casa Pronta para Tráfego Pago
       </div>
 
-      <h1 class="max-w-4xl text-4xl font-semibold tracking-tight text-white sm:text-5xl md:text-6xl leading-[1.1]">
-        Infraestrutura de IA e funis subnichados que estancam a perda de vendas <span class="text-emerald-400 italic font-normal">fora do horário comercial.</span>
+      <h1 class="max-w-4xl font-gold-display text-3xl font-semibold tracking-wide text-[#f3d27a] sm:text-5xl md:text-6xl leading-[1.15]">
+        O que separa uma operação que escala daquela que sangra no improviso é <span class="text-[#dfb64a]">ter infraestrutura.</span>
       </h1>
 
-      <p class="mt-6 max-w-2xl text-base leading-relaxed text-zinc-400 md:text-lg">
-        Não vendemos postagens avulsas nem promessas de alcance. Implantamos a <strong class="font-medium text-zinc-200">arquitetura completa de captação, triagem, fechamento e follow-up</strong> para deixar sua casa estruturada antes de acelerar verba em <strong class="font-medium text-zinc-200">tráfego pago</strong> — com cada setor executando a sua função sem atrito.
+      <p class="mt-6 max-w-2xl text-base leading-relaxed text-[#d9be75] md:text-lg">
+        Na <strong class="font-semibold text-[#f7e29c]">Spa.Scale</strong>, a diferença não está em postar mais ou jogar dinheiro no escuro: está em ter <strong class="font-semibold text-[#f7e29c]">infraestrutura montada sob medida</strong> — funis subnichados, casa pronta para tráfego pago, setores conectados e agente 24/7 — versus a <strong class="font-semibold text-[#f7e29c]">ausência de infraestrutura</strong> que desperdiça leads das 18h às 08h e nos feriados.
       </p>
 
       <div class="mt-10 flex flex-wrap items-center gap-4">
-        <a href="#implantacao" class="rounded bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition">
-          Iniciar Diagnóstico de Implantação →
+        <a href="#setores" class="rounded bg-[#dfb64a] px-6 py-3.5 text-sm font-semibold text-[#07070a] hover:bg-[#f3d27a] transition">
+          Escolher Setor no WhatsApp →
         </a>
-        <a href="#arquitetura" class="rounded border border-zinc-700 bg-zinc-900/60 px-6 py-3.5 text-sm font-medium text-zinc-200 hover:border-zinc-500 transition">
-          Ver Engenharia do Sistema
+        <a href="#contraste" class="rounded border border-[#dfb64a]/40 bg-[#101117]/80 px-6 py-3.5 text-sm font-medium text-[#f3d27a] hover:border-[#f3d27a] transition">
+          Ver Infra vs. Ausência de Infra
         </a>
       </div>
 
-      <!-- METRICAS -->
-      <div class="mt-16 grid grid-cols-1 gap-6 border-t border-zinc-800/80 pt-10 sm:grid-cols-3">
-        <div>
-          <div class="font-mono-tech text-2xl font-semibold text-white">18h às 08h + Feriados</div>
-          <div class="mt-1 text-xs text-zinc-400">Janela crítica onde a maioria das operações perde leads quentes por demora de resposta</div>
-        </div>
-        <div>
-          <div class="font-mono-tech text-2xl font-semibold text-white">Funis Subnichados</div>
-          <div class="mt-1 text-xs text-zinc-400">Indexação semântica e rotas específicas por dor, produto e intenção de compra</div>
-        </div>
-        <div>
-          <div class="font-mono-tech text-2xl font-semibold text-white">Ticket + Follow-up</div>
-          <div class="mt-1 text-xs text-zinc-400">Agente de IA fechando vendas com expansão de ticket e cadência curta ou longa</div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- GARGALOS (18H AS 8H, FERIADOS E AUSENCIA DE FUNIS SUBNICHADOS) -->
-  <section id="gargalos" class="border-b border-zinc-800/80 py-20">
-    <div class="mx-auto max-w-6xl px-6">
-      <span class="font-mono-tech text-xs uppercase tracking-widest text-emerald-400">// Diagnóstico de Perda</span>
-      <h2 class="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-4xl">
-        O que sua operação perde todos os dias por falta de infraestrutura
-      </h2>
-
-      <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
-        <!-- 01 -->
-        <div class="rounded-lg border border-zinc-800 bg-zinc-900/40 p-7">
-          <div class="font-mono-tech text-xs text-emerald-400">01 // JANELA CEGA DE ATENDIMENTO</div>
-          <h3 class="mt-3 text-lg font-semibold text-white">Vazamento das 18h às 08h e em feriados</h3>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
-            O decisor pesquisa, clica no anúncio e chama no WhatsApp à noite, no fim de semana ou no feriado. Quando o atendimento só responde no dia seguinte em fila humana, o lead esfria ou fecha com quem respondeu na hora.
+      <div class="mt-16 grid grid-cols-1 gap-6 border-t border-amber-400/15 pt-10 sm:grid-cols-3">
+        <div class="pearl-card rounded-xl p-6 transition">
+          <div class="font-mono-tech text-lg font-semibold text-[#f3d27a]">18h às 08h + Feriados</div>
+          <p class="mt-2 text-sm leading-relaxed text-[#cbb067]">
+            Sem infraestrutura, o lead noturno ou de feriado espera na fila e esfria. Com ela, o atendimento e a triagem correm sem pausa.
           </p>
         </div>
-
-        <!-- 02 -->
-        <div class="rounded-lg border border-zinc-800 bg-zinc-900/40 p-7">
-          <div class="font-mono-tech text-xs text-emerald-400">02 // AUSÊNCIA DE FUNIS SUBNICHADOS</div>
-          <h3 class="mt-3 text-lg font-semibold text-white">Tráfego genérico jogado em balcão único</h3>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
-            Sem funis subnichados por perfil de compra e intenção real, você paga caro no clique para misturar curioso com comprador pronto. A casa precisa estar estruturada com rotas específicas antes de escalar tráfego pago.
+        <div class="pearl-card rounded-xl p-6 transition">
+          <div class="font-mono-tech text-lg font-semibold text-[#f3d27a]">Funis Subnichados</div>
+          <p class="mt-2 text-sm leading-relaxed text-[#cbb067]">
+            Sem funis subnichados, o tráfego pago cai num funil genérico. Com eles, cada perfil entra no caminho certo antes da escala.
           </p>
         </div>
-
-        <!-- 03 -->
-        <div class="rounded-lg border border-zinc-800 bg-zinc-900/40 p-7">
-          <div class="font-mono-tech text-xs text-emerald-400">03 // ATRITO ENTRE SETORES</div>
-          <h3 class="mt-3 text-lg font-semibold text-white">Retrabalho, cobrança interna e follow-up morto</h3>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
-            Quando captação, comercial e pós-venda não têm fronteiras definidas, ninguém acompanha orçamentos abertos nem reativa a base. Dinheiro novo fica parado na mesa por falta de cadência automatizada.
+        <div class="pearl-card rounded-xl p-6 transition">
+          <div class="font-mono-tech text-lg font-semibold text-[#f3d27a]">Ticket &amp; Follow-up</div>
+          <p class="mt-2 text-sm leading-relaxed text-[#cbb067]">
+            Agente fechando vendas com aumento de ticket e follow-up ativo de alta recorrência ou baixa cadência.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- ARQUITETURA & CONEXAO DE SETORES -->
-  <section id="arquitetura" class="border-b border-zinc-800/80 py-20">
+  <!-- INFRAESTRUTURA VS AUSENCIA DE INFRAESTRUTURA -->
+  <section id="contraste" class="border-b border-amber-400/15 py-20">
     <div class="mx-auto max-w-6xl px-6">
-      <span class="font-mono-tech text-xs uppercase tracking-widest text-emerald-400">// Engenharia Operacional</span>
-      <h2 class="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-4xl">
-        Conexão de setores com cada engrenagem fazendo exatamente o seu
+      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#dfb64a]">// Tese Central · Spa.Scale</span>
+      <h2 class="mt-3 max-w-3xl font-gold-display text-2xl font-semibold tracking-wide text-[#f3d27a] md:text-4xl">
+        Infraestrutura vs. ausência de infraestrutura
       </h2>
-      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400 md:text-base">
-        Eliminamos a dependência operacional e o ruído entre áreas. Cada camada da infraestrutura tem responsabilidade clara, entrada rastreada e entrega definida para a etapa seguinte.
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[#cbb067]">
+        Veja o que acontece na prática quando uma empresa opera sem base estruturada em comparação a ter um sistema coordenado sob medida.
       </p>
 
-      <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
-        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-7">
-          <div class="font-mono-tech text-xs text-zinc-500">CAMADA 01 · CAPTAÇÃO</div>
-          <h3 class="mt-2 text-lg font-semibold text-white">Funis Subnichados & Casa Pronta para Tráfego Pago</h3>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
-            Estruturamos páginas, indexação semântica, rastreamento de origem e entradas segmentadas por linha de oferta. O tráfego pago entra em ambiente preparado para converter e medir cada centavo.
-          </p>
-          <div class="mt-5 border-t border-zinc-800/80 pt-3 font-mono-tech text-xs text-emerald-400">
-            // origem rastreada → triagem subnichada
-          </div>
+      <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
+        <!-- AUSENCIA DE INFRAESTRUTURA -->
+        <div class="pearl-card rounded-xl p-8 transition">
+          <div class="font-mono-tech text-xs uppercase tracking-wider text-[#b59238]">CENÁRIO A // AUSÊNCIA DE INFRAESTRUTURA</div>
+          <h3 class="mt-3 font-gold-display text-xl font-semibold text-[#e6c56b]">
+            O que se perde sem arquitetura
+          </h3>
+          <ul class="mt-5 space-y-4 text-sm leading-relaxed text-[#c4aa63]">
+            <li>
+              <strong class="text-[#f3d27a]">Perda das 18h às 08h e feriados:</strong> mensagens acumuladas fora do horário comercial esfriam enquanto a equipe está fora.
+            </li>
+            <li>
+              <strong class="text-[#f3d27a]">Falta de funis subnichados:</strong> tráfego pago entra sem filtro de intenção, misturando curioso com comprador real.
+            </li>
+            <li>
+              <strong class="text-[#f3d27a]">Setores desconectados:</strong> cada área opera solta, com retrabalho, cobrança interna e ninguém assumindo o seu ponto exato.
+            </li>
+            <li>
+              <strong class="text-[#f3d27a]">Follow-up abandonado:</strong> sem cadência automática, oportunidades de alta recorrência ou baixa cadência se perdem no caminho.
+            </li>
+          </ul>
         </div>
 
-        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-7">
-          <div class="font-mono-tech text-xs text-zinc-500">CAMADA 02 · CONVERSÃO</div>
-          <h3 class="mt-2 text-lg font-semibold text-white">Agente de IA Fechando Vendas com Aumento de Ticket</h3>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
-            Atendimento imediato 24/7 (inclusive das 18h às 08h e feriados). O agente qualifica perfil, conduz objeções, fecha a venda ou agendamento e aplica lógica comercial de expansão de ticket (upsell e adicionais).
+        <!-- COM INFRAESTRUTURA SPA.SCALE -->
+        <div class="pearl-card rounded-xl p-8 transition">
+          <div class="font-mono-tech text-xs uppercase tracking-wider text-[#f3d27a]">CENÁRIO B // INFRAESTRUTURA SPA.SCALE</div>
+          <h3 class="mt-3 font-gold-display text-xl font-semibold text-[#f3d27a]">
+            O que passa a operar com sistema
+          </h3>
+          <ul class="mt-5 space-y-4 text-sm leading-relaxed text-[#dec379]">
+            <li>
+              <strong class="text-[#f7e29c]">Cobertura contínua 24/7:</strong> triagem, qualificação e fechamento ativos inclusive das 18h às 08h, fins de semana e feriados.
+            </li>
+            <li>
+              <strong class="text-[#f7e29c]">Casa pronta para tráfego pago:</strong> funis subnichados e rastreamento alinhados antes de acelerar o investimento em mídia.
+            </li>
+            <li>
+              <strong class="text-[#f7e29c]">Conexão limpa entre setores:</strong> cada setor faz o seu papel no fluxo, sem atrito nem sobreposição de tarefas.
+            </li>
+            <li>
+              <strong class="text-[#f7e29c]">Aumento de ticket e cadência:</strong> agente conduz o fechamento expandindo o ticket e mantém o follow-up em ciclos curtos ou longos.
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENGENHARIA E SETORES -->
+  <section id="engenharia" class="border-b border-amber-400/15 py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#dfb64a]">// Arquitetura &amp; Setores</span>
+      <h2 class="mt-3 max-w-3xl font-gold-display text-2xl font-semibold tracking-wide text-[#f3d27a] md:text-4xl">
+        Cada setor fazendo o seu com agente fechando e expandindo ticket
+      </h2>
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[#cbb067]">
+        A Spa.Scale organiza a entrada, a conversa e o pós-venda para que nenhuma etapa dependa de improviso ou de cobrar colega.
+      </p>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div class="pearl-card rounded-xl p-7 transition">
+          <div class="font-mono-tech text-xs text-[#dfb64a]">01 // CAPTAÇÃO SUBNICHADA</div>
+          <h3 class="mt-3 font-gold-display text-lg font-semibold text-[#f3d27a]">Funis &amp; Casa para Tráfego Pago</h3>
+          <p class="mt-3 text-sm leading-relaxed text-[#cbb067]">
+            Direciona o lead por subnicho e necessidade real, preparando a base para o tráfego pago converter com mais eficiência.
           </p>
-          <div class="mt-5 border-t border-zinc-800/80 pt-3 font-mono-tech text-xs text-emerald-400">
-            // fechamento 24/7 + expansão de margem
-          </div>
         </div>
 
-        <div class="rounded-lg border border-zinc-800 bg-zinc-950 p-7">
-          <div class="font-mono-tech text-xs text-zinc-500">CAMADA 03 · RETENÇÃO & GOVERNANÇA</div>
-          <h3 class="mt-2 text-lg font-semibold text-white">Follow-up Contínuo & Autonomia Setorial</h3>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
-            O time interno recebe apenas demandas prontas para execução ou assinatura, sem precisar cobrar retorno de ninguém. O agente sustenta réguas automáticas de follow-up tanto de alta recorrência quanto de baixa cadência.
+        <div class="pearl-card rounded-xl p-7 transition">
+          <div class="font-mono-tech text-xs text-[#dfb64a]">02 // FECHAMENTO &amp; TICKET</div>
+          <h3 class="mt-3 font-gold-display text-lg font-semibold text-[#f3d27a]">Agente com Aumento de Ticket</h3>
+          <p class="mt-3 text-sm leading-relaxed text-[#cbb067]">
+            Atua no atendimento e no fechamento comercial, apresentando upgrades, complementos e planos que elevam o ticket médio.
           </p>
-          <div class="mt-5 border-t border-zinc-800/80 pt-3 font-mono-tech text-xs text-emerald-400">
-            // zero retrabalho · cadência ativa
-          </div>
+        </div>
+
+        <div class="pearl-card rounded-xl p-7 transition">
+          <div class="font-mono-tech text-xs text-[#dfb64a]">03 // CADÊNCIA &amp; AUTONOMIA</div>
+          <h3 class="mt-3 font-gold-display text-lg font-semibold text-[#f3d27a]">Follow-up Curto e Longo</h3>
+          <p class="mt-3 text-sm leading-relaxed text-[#cbb067]">
+            Sustenta follow-up de alta recorrência ou baixa cadência enquanto entrega cada demanda pronta ao setor correspondente.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EXEMPLOS SOB MEDIDA (IMOBILIARIAS, SEGURADORAS, GARAGENS, B2B, B2C, CLINICAS) -->
+  <section id="exemplos" class="border-b border-amber-400/15 py-20">
+    <div class="mx-auto max-w-6xl px-6">
+      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#dfb64a]">// Exemplos Práticos · Sob Medida</span>
+      <h2 class="mt-3 max-w-3xl font-gold-display text-2xl font-semibold tracking-wide text-[#f3d27a] md:text-4xl">
+        Alta recorrência e baixa cadência em operações reais
+      </h2>
+      <p class="mt-4 max-w-3xl text-base leading-relaxed text-[#cbb067]">
+        Estes exemplos ilustram como a infraestrutura se adapta a diferentes ciclos de venda — <strong class="font-semibold text-[#f7e29c]">cada operação é montada sob medida</strong> para o seu negócio.
+      </p>
+
+      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div class="pearl-card rounded-xl p-7 transition">
+          <div class="font-mono-tech text-xs text-[#dfb64a]">EXEMPLO · BAIXA CADÊNCIA</div>
+          <h3 class="mt-2 font-gold-display text-xl font-semibold text-[#f3d27a]">Imobiliárias</h3>
+          <p class="mt-3 text-sm leading-relaxed text-[#cbb067]">
+            Funis por perfil de imóvel, atendimento imediato fora do expediente e follow-up contínuo durante ciclos longos de decisão e crédito.
+          </p>
+        </div>
+
+        <div class="pearl-card rounded-xl p-7 transition">
+          <div class="font-mono-tech text-xs text-[#dfb64a]">EXEMPLO · RECORRÊNCIA &amp; TICKET</div>
+          <h3 class="mt-2 font-gold-display text-xl font-semibold text-[#f3d27a]">Seguradoras</h3>
+          <p class="mt-3 text-sm leading-relaxed text-[#cbb067]">
+            Cotação ágil 24/7, fechamento com aumento de ticket em coberturas adicionais e régua automática de renovação e expansão.
+          </p>
+        </div>
+
+        <div class="pearl-card rounded-xl p-7 transition">
+          <div class="font-mono-tech text-xs text-[#dfb64a]">EXEMPLO · GIRO &amp; RECOMPRA</div>
+          <h3 class="mt-2 font-gold-display text-xl font-semibold text-[#f3d27a]">Garagens</h3>
+          <p class="mt-3 text-sm leading-relaxed text-[#cbb067]">
+            Triagem de propostas e trocas à noite e em feriados, fechamento com aumento de ticket em serviços/garantias e follow-up de recompra.
+          </p>
         </div>
       </div>
     </div>
   </section>
 
   <!-- PASSO A PASSO DE INSTALACAO -->
-  <section id="instalacao" class="border-b border-zinc-800/80 py-20">
+  <section id="instalacao" class="border-b border-amber-400/15 py-20">
     <div class="mx-auto max-w-6xl px-6">
-      <span class="font-mono-tech text-xs uppercase tracking-widest text-emerald-400">// Protocolo de Implantação</span>
-      <h2 class="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-4xl">
-        Operação montada sob medida sobre um passo a passo definido de instalação
+      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#dfb64a]">// Passo a Passo Definido</span>
+      <h2 class="mt-3 max-w-3xl font-gold-display text-2xl font-semibold tracking-wide text-[#f3d27a] md:text-4xl">
+        Tecnologia com passo a passo definido para instalação
       </h2>
-      <p class="mt-4 max-w-2xl text-sm leading-relaxed text-zinc-400 md:text-base">
-        Cada projeto é desenhado exclusivamente para a estrutura, ticket e ciclo comercial do contratante, mas executado sobre uma engenharia tecnológica já validada em etapas claras.
+      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[#cbb067]">
+        Embora cada operação seja montada sob medida, a instalação segue etapas técnicas claras do início ao go-live.
       </p>
 
       <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="rounded-lg border border-zinc-800 bg-zinc-900/30 p-6">
-          <span class="font-mono-tech text-xs font-semibold text-emerald-400">ETAPA 01</span>
-          <h3 class="mt-2 text-base font-semibold text-white">Mapeamento de Setores e Gargalos</h3>
-          <p class="mt-2 text-xs leading-relaxed text-zinc-400">
-            Levantamento das perdas entre 18h e 08h, definição das fronteiras entre equipes e desenho da estrutura sob medida.
+        <div class="pearl-card rounded-xl p-6 transition">
+          <div class="font-mono-tech text-xs text-[#dfb64a]">PASSO 01</div>
+          <h3 class="mt-2 font-gold-display text-base font-semibold text-[#f3d27a]">Diagnóstico Sob Medida</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#cbb067]">
+            Mapeamos perdas das 18h às 08h e feriados, fronteiras entre setores e base para tráfego pago.
           </p>
         </div>
 
-        <div class="rounded-lg border border-zinc-800 bg-zinc-900/30 p-6">
-          <span class="font-mono-tech text-xs font-semibold text-emerald-400">ETAPA 02</span>
-          <h3 class="mt-2 text-base font-semibold text-white">Construção dos Funis Subnichados</h3>
-          <p class="mt-2 text-xs leading-relaxed text-zinc-400">
-            Implantação das rotas de captura, indexação semântica e rastreamento para deixar a casa pronta para tráfego pago.
+        <div class="pearl-card rounded-xl p-6 transition">
+          <div class="font-mono-tech text-xs text-[#dfb64a]">PASSO 02</div>
+          <h3 class="mt-2 font-gold-display text-base font-semibold text-[#f3d27a]">Funis Subnichados</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#cbb067]">
+            Estruturamos os funis por subnicho e deixamos a casa pronta para tráfego pago.
           </p>
         </div>
 
-        <div class="rounded-lg border border-zinc-800 bg-zinc-900/30 p-6">
-          <span class="font-mono-tech text-xs font-semibold text-emerald-400">ETAPA 03</span>
-          <h3 class="mt-2 text-base font-semibold text-white">Calibragem do Agente & Ticket</h3>
-          <p class="mt-2 text-xs leading-relaxed text-zinc-400">
-            Treinamento comercial do agente com regras de qualificação, fechamento, aumento de ticket e follow-up programado.
+        <div class="pearl-card rounded-xl p-6 transition">
+          <div class="font-mono-tech text-xs text-[#dfb64a]">PASSO 03</div>
+          <h3 class="mt-2 font-gold-display text-base font-semibold text-[#f3d27a]">Agente &amp; Follow-up</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#cbb067]">
+            Configuramos o agente para fechar com aumento de ticket e rodar follow-up recorrente ou espaçado.
           </p>
         </div>
 
-        <div class="rounded-lg border border-zinc-800 bg-zinc-900/30 p-6">
-          <span class="font-mono-tech text-xs font-semibold text-emerald-400">ETAPA 04</span>
-          <h3 class="mt-2 text-base font-semibold text-white">Integração & Validação em Produção</h3>
-          <p class="mt-2 text-xs leading-relaxed text-zinc-400">
-            Conexão com o fluxo comercial da empresa e entrada em operação monitorada com indicadores de conversão reais.
+        <div class="pearl-card rounded-xl p-6 transition">
+          <div class="font-mono-tech text-xs text-[#dfb64a]">PASSO 04</div>
+          <h3 class="mt-2 font-gold-display text-base font-semibold text-[#f3d27a]">Ativação Coordenada</h3>
+          <p class="mt-2 text-sm leading-relaxed text-[#cbb067]">
+            Integramos as etapas à operação e colocamos a infraestrutura em funcionamento.
           </p>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- EXEMPLOS DE APLICACAO: ALTA RECORRENCIA E BAIXA CADENCIA -->
-  <section id="aplicacoes" class="border-b border-zinc-800/80 py-20">
+  <!-- BOTOES POR SETOR (FOCADO EM QUEM JA SABE O QUE QUER) -->
+  <section id="setores" class="py-24">
     <div class="mx-auto max-w-6xl px-6">
-      <span class="font-mono-tech text-xs uppercase tracking-widest text-emerald-400">// Aplicações em Campo</span>
-      <h2 class="mt-3 max-w-3xl text-3xl font-semibold tracking-tight text-white md:text-4xl">
-        Follow-up calibrado para alta recorrência e baixa cadência
-      </h2>
-      <p class="mt-4 max-w-3xl text-sm leading-relaxed text-zinc-400 md:text-base">
-        Abaixo estão exemplos práticos de como a infraestrutura atua em operações de giro rápido ou ciclo longo de decisão. <strong class="text-zinc-200 font-medium">Cada operação é montada sob medida</strong> conforme a engenharia do seu negócio.
-      </p>
-
-      <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-3">
-        <!-- Imobiliárias -->
-        <div class="rounded-lg border border-zinc-800 bg-zinc-900/40 p-7">
-          <div class="font-mono-tech text-xs text-emerald-400">EXEMPLO · BAIXA CADÊNCIA & ALTO TICKET</div>
-          <h3 class="mt-2 text-xl font-semibold text-white">Imobiliárias</h3>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
-            Funis subnichados por perfil (compra, locação, lançamento ou investimento). O agente atende leads noturnos e de feriado na hora, filtra capacidade financeira, agenda visita e mantém follow-up ativo durante todo o ciclo de aprovação e decisão.
-          </p>
-        </div>
-
-        <!-- Seguradoras -->
-        <div class="rounded-lg border border-zinc-800 bg-zinc-900/40 p-7">
-          <div class="font-mono-tech text-xs text-emerald-400">EXEMPLO · RECORRÊNCIA & RENOVAÇÃO</div>
-          <h3 class="mt-2 text-xl font-semibold text-white">Seguradoras</h3>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
-            Cotação imediata sem fila, fechamento consultivo com aumento de ticket por meio de coberturas adicionais e disparo automático de follow-up para renovação de apólices e vendas cruzadas antes do vencimento.
-          </p>
-        </div>
-
-        <!-- Garagens -->
-        <div class="rounded-lg border border-zinc-800 bg-zinc-900/40 p-7">
-          <div class="font-mono-tech text-xs text-emerald-400">EXEMPLO · GIRO & RECOMPRA PROGRAMADA</div>
-          <h3 class="mt-2 text-xl font-semibold text-white">Garagens & Revendas</h3>
-          <p class="mt-3 text-sm leading-relaxed text-zinc-400">
-            Triagem imediata de interessados e avaliação inicial de troca fora do horário comercial, fechamento com aumento de ticket (garantia estendida, pacotes e acessórios) e cadência de follow-up para upgrade e giro de estoque.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA FOCADA EM QUEM JA SABE O QUE QUER -->
-  <section id="implantacao" class="py-24">
-    <div class="mx-auto max-w-4xl px-6">
-      <div class="rounded-xl border border-emerald-500/30 bg-zinc-900/70 p-8 md:p-12">
-        <span class="font-mono-tech text-xs uppercase tracking-widest text-emerald-400">// Filtro de Implantação</span>
-        <h2 class="mt-3 text-3xl font-semibold tracking-tight text-white md:text-4xl">
-          Para decisores que já sabem o que precisam estruturar
+      <div class="pearl-card rounded-2xl p-8 md:p-12">
+        <span class="font-mono-tech text-xs uppercase tracking-widest text-[#dfb64a]">// Escopo Direto · Quem Já Sabe o Que Quer</span>
+        <h2 class="mt-3 max-w-3xl font-gold-display text-2xl font-semibold tracking-wide text-[#f3d27a] md:text-4xl">
+          Selecione seu setor e abra a instalação sob medida no WhatsApp
         </h2>
-        <p class="mt-4 text-sm leading-relaxed text-zinc-300 md:text-base">
-          Esta implantação é direcionada exclusivamente a empresas com operação ativa que buscam adquirir <strong>infraestrutura própria de aquisição, triagem, fechamento e follow-up</strong> — com casa estruturada para tráfego pago e investimento sob medida.
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-[#cbb067]">
+          Para decisores que já sabem o que precisam estruturar e querem sair da ausência de infraestrutura com um passo a passo definido.
         </p>
 
-        <div class="mt-8 grid grid-cols-1 gap-4 border-y border-zinc-800 py-6 text-sm text-zinc-300 sm:grid-cols-3">
-          <div>
-            <span class="font-mono-tech text-emerald-400">01.</span> Operação validada com demanda real ou verba pronta para tráfego pago.
-          </div>
-          <div>
-            <span class="font-mono-tech text-emerald-400">02.</span> Decisor direto buscando autonomia entre setores e escala previsível.
-          </div>
-          <div>
-            <span class="font-mono-tech text-emerald-400">03.</span> Compromisso com implantação técnica sob medida (não atendemos pedidos de teste gratuito).
-          </div>
-        </div>
-
-        <div class="mt-8 flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          <div>
-            <div class="text-sm font-semibold text-white">Pronto para instalar a infraestrutura na sua operação?</div>
-            <div class="text-xs text-zinc-400">Direto com a engenharia de implantação · Sem intermediários</div>
-          </div>
+        <div class="mt-10 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
           <a
-            href="https://wa.me/5569981087781?text=Ol%C3%A1%2C%20j%C3%A1%20analisei%20a%20arquitetura%20da%20Synaptica%20e%20quero%20avaliar%20a%20implanta%C3%A7%C3%A3o%20da%20infraestrutura%20sob%20medida%20na%20minha%20opera%C3%A7%C3%A3o."
+            href="https://wa.me/5569981087781?text=Ol%C3%A1%2C%20j%C3%A1%20sei%20o%20que%20preciso%20estruturar%20e%20quero%20implantar%20a%20infraestrutura%20sob%20medida%20da%20Spa.Scale%20na%20minha%20opera%C3%A7%C3%A3o%20B2B."
             target="_blank"
             rel="noopener noreferrer"
-            class="inline-flex items-center justify-center rounded bg-emerald-500 px-6 py-3.5 text-sm font-semibold text-zinc-950 hover:bg-emerald-400 transition"
+            class="pearl-card group flex items-center justify-between rounded-xl p-5 transition"
           >
-            Agendar Escopo de Implantação no WhatsApp →
+            <div>
+              <h3 class="font-gold-display text-base font-semibold text-[#f3d27a] group-hover:text-[#fff0bd]">Operação B2B</h3>
+              <p class="mt-1 font-mono-tech text-[11px] uppercase tracking-wider text-[#dfb64a]">Funis &amp; fechamento 24/7</p>
+            </div>
+            <span class="text-[#dfb64a] group-hover:translate-x-1 transition">→</span>
+          </a>
+
+          <a
+            href="https://wa.me/5569981087781?text=Ol%C3%A1%2C%20j%C3%A1%20sei%20o%20que%20preciso%20estruturar%20e%20quero%20implantar%20a%20infraestrutura%20sob%20medida%20da%20Spa.Scale%20na%20minha%20opera%C3%A7%C3%A3o%20B2C."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pearl-card group flex items-center justify-between rounded-xl p-5 transition"
+          >
+            <div>
+              <h3 class="font-gold-display text-base font-semibold text-[#f3d27a] group-hover:text-[#fff0bd]">Operação B2C</h3>
+              <p class="mt-1 font-mono-tech text-[11px] uppercase tracking-wider text-[#dfb64a]">Tráfego pago &amp; ticket</p>
+            </div>
+            <span class="text-[#dfb64a] group-hover:translate-x-1 transition">→</span>
+          </a>
+
+          <a
+            href="https://wa.me/5569981087781?text=Ol%C3%A1%2C%20j%C3%A1%20sei%20o%20que%20preciso%20estruturar%20e%20quero%20implantar%20a%20infraestrutura%20sob%20medida%20da%20Spa.Scale%20na%20minha%20Cl%C3%ADnica."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pearl-card group flex items-center justify-between rounded-xl p-5 transition"
+          >
+            <div>
+              <h3 class="font-gold-display text-base font-semibold text-[#f3d27a] group-hover:text-[#fff0bd]">Clínicas</h3>
+              <p class="mt-1 font-mono-tech text-[11px] uppercase tracking-wider text-[#dfb64a]">18h–08h, ticket &amp; retorno</p>
+            </div>
+            <span class="text-[#dfb64a] group-hover:translate-x-1 transition">→</span>
+          </a>
+
+          <a
+            href="https://wa.me/5569981087781?text=Ol%C3%A1%2C%20j%C3%A1%20sei%20o%20que%20preciso%20estruturar%20e%20quero%20implantar%20a%20infraestrutura%20sob%20medida%20da%20Spa.Scale%20na%20minha%20Imobili%C3%A1ria."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pearl-card group flex items-center justify-between rounded-xl p-5 transition"
+          >
+            <div>
+              <h3 class="font-gold-display text-base font-semibold text-[#f3d27a] group-hover:text-[#fff0bd]">Imobiliárias</h3>
+              <p class="mt-1 font-mono-tech text-[11px] uppercase tracking-wider text-[#dfb64a]">Baixa cadência &amp; triagem</p>
+            </div>
+            <span class="text-[#dfb64a] group-hover:translate-x-1 transition">→</span>
+          </a>
+
+          <a
+            href="https://wa.me/5569981087781?text=Ol%C3%A1%2C%20j%C3%A1%20sei%20o%20que%20preciso%20estruturar%20e%20quero%20implantar%20a%20infraestrutura%20sob%20medida%20da%20Spa.Scale%20na%20minha%20Seguradora."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pearl-card group flex items-center justify-between rounded-xl p-5 transition"
+          >
+            <div>
+              <h3 class="font-gold-display text-base font-semibold text-[#f3d27a] group-hover:text-[#fff0bd]">Seguradoras</h3>
+              <p class="mt-1 font-mono-tech text-[11px] uppercase tracking-wider text-[#dfb64a]">Ticket &amp; renovação</p>
+            </div>
+            <span class="text-[#dfb64a] group-hover:translate-x-1 transition">→</span>
+          </a>
+
+          <a
+            href="https://wa.me/5569981087781?text=Ol%C3%A1%2C%20j%C3%A1%20sei%20o%20que%20preciso%20estruturar%20e%20quero%20implantar%20a%20infraestrutura%20sob%20medida%20da%20Spa.Scale%20na%20minha%20Garagem%20%2F%20Revenda."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pearl-card group flex items-center justify-between rounded-xl p-5 transition"
+          >
+            <div>
+              <h3 class="font-gold-display text-base font-semibold text-[#f3d27a] group-hover:text-[#fff0bd]">Garagens</h3>
+              <p class="mt-1 font-mono-tech text-[11px] uppercase tracking-wider text-[#dfb64a]">Giro, ticket &amp; recompra</p>
+            </div>
+            <span class="text-[#dfb64a] group-hover:translate-x-1 transition">→</span>
+          </a>
+
+          <a
+            href="https://wa.me/5569981087781?text=Ol%C3%A1%2C%20j%C3%A1%20sei%20o%20que%20preciso%20estruturar%20e%20quero%20implantar%20a%20infraestrutura%20sob%20medida%20da%20Spa.Scale%20na%20minha%20Advocacia."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pearl-card group flex items-center justify-between rounded-xl p-5 transition"
+          >
+            <div>
+              <h3 class="font-gold-display text-base font-semibold text-[#f3d27a] group-hover:text-[#fff0bd]">Advocacia</h3>
+              <p class="mt-1 font-mono-tech text-[11px] uppercase tracking-wider text-[#dfb64a]">Funis &amp; triagem 24/7</p>
+            </div>
+            <span class="text-[#dfb64a] group-hover:translate-x-1 transition">→</span>
+          </a>
+
+          <a
+            href="https://wa.me/5569981087781?text=Ol%C3%A1%2C%20j%C3%A1%20sei%20o%20que%20preciso%20estruturar%20e%20quero%20implantar%20a%20infraestrutura%20sob%20medida%20da%20Spa.Scale%20na%20minha%20Arquitetura%20%2F%20Engenharia."
+            target="_blank"
+            rel="noopener noreferrer"
+            class="pearl-card group flex items-center justify-between rounded-xl p-5 transition"
+          >
+            <div>
+              <h3 class="font-gold-display text-base font-semibold text-[#f3d27a] group-hover:text-[#fff0bd]">Arquitetura &amp; Engenharia</h3>
+              <p class="mt-1 font-mono-tech text-[11px] uppercase tracking-wider text-[#dfb64a]">Projetos &amp; follow-up</p>
+            </div>
+            <span class="text-[#dfb64a] group-hover:translate-x-1 transition">→</span>
           </a>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- FOOTER -->
-  <footer class="border-t border-zinc-800/80 py-8">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-zinc-500 sm:flex-row">
-      <div class="font-mono-tech">SYNAPTICA // Arquitetura de Infraestrutura Comercial & IA</div>
+  <!-- RODAPE -->
+  <footer class="border-t border-amber-400/15 py-8">
+    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-[#b59238] sm:flex-row">
+      <div class="font-mono-tech">Spa.Scale // Infraestrutura vs. Ausência de Infraestrutura</div>
       <div>WhatsApp: +55 69 98108-7781</div>
     </div>
   </footer>
