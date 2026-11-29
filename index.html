@@ -1,33 +1,554 @@
-<!-- ... existing code ... -->
-              <!-- Barra Inferior de Integração -->
-              <div class="md:col-span-2 rounded border border-white/10 bg-surface px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <span class="text-xs font-semibold uppercase tracking-[0.15em] text-neutral-400">
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>SYNAPTYCA — Arquitetura Operacional, Setores Interligados, B2B &amp; B2C</title>
+  <meta name="description" content="Arquitetura operacional para executivos e founders: controle de custo fixo, aquisição calibrada, indexação semântica, triagem comercial e extração de LTV em operações B2B e B2C." />
+  <meta name="theme-color" content="#000000" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --font-display: 'Fraunces', Georgia, serif;
+      --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --bg: #000000;
+      --surface: #0e1013;
+      --ink: #f5f6f8;
+      --muted: #b0b6bf;
+      --line: #272b33;
+      --accent: #38bdf8;
+      --accent-ink: #04121a;
+      --btn-bg: #f5f6f8;
+      --btn-ink: #07080a;
+    }
+
+    /* Escala tonal progressiva: Preto puro (#000000) -> Carvão (#1a1c20) -> Ardósia quente (#b8bcc2) -> Branco (#ffffff) */
+    .t0 {
+      --bg: #000000;
+      --surface: #0c0e12;
+      --ink: #f5f6f8;
+      --muted: #b3b9c2;
+      --line: #262a32;
+      --accent: #38bdf8;
+      --accent-ink: #04121a;
+      --btn-bg: #f5f6f8;
+      --btn-ink: #07080a;
+    }
+
+    .t1 {
+      --bg: #1a1c20;
+      --surface: #23262c;
+      --ink: #f5f6f8;
+      --muted: #c4c9d1;
+      --line: #363b44;
+      --accent: #7dd3fc;
+      --accent-ink: #061822;
+      --btn-bg: #f5f6f8;
+      --btn-ink: #111317;
+    }
+
+    .t2 {
+      --bg: #b8bcc2;
+      --surface: #c8ccd1;
+      --ink: #0a0c0f;
+      --muted: #262b33;
+      --line: #8f959e;
+      --accent: #0369a1;
+      --accent-ink: #ffffff;
+      --btn-bg: #0a0c0f;
+      --btn-ink: #ffffff;
+    }
+
+    .t3 {
+      --bg: #ffffff;
+      --surface: #f4f5f7;
+      --ink: #0a0c0f;
+      --muted: #374151;
+      --line: #d1d5db;
+      --accent: #0284c7;
+      --accent-ink: #ffffff;
+      --btn-bg: #0a0c0f;
+      --btn-ink: #ffffff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 19px;
+      line-height: 1.72;
+      background-color: #000000;
+      color: #f5f6f8;
+      overflow-x: hidden;
+      padding: env(safe-area-inset-top) 0 env(safe-area-inset-bottom);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    header, section, footer {
+      background-color: var(--bg);
+      color: var(--ink);
+      transition: background-color 0.4s ease, color 0.4s ease, border-color 0.4s ease;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    ::selection {
+      background-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .wrap {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0 24px;
+    }
+
+    .font-editorial {
+      font-family: var(--font-display);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+    }
+
+    .eyebrow {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin: 0 0 18px;
+    }
+
+    .accent-rule {
+      width: 64px;
+      height: 2px;
+      background-color: var(--accent);
+      margin: 30px 0;
+    }
+
+    .btn-exec {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 54px;
+      padding: 15px 28px;
+      background-color: var(--btn-bg);
+      color: var(--btn-ink);
+      border: 1px solid var(--btn-bg);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-exec:hover {
+      background-color: var(--accent);
+      border-color: var(--accent);
+      color: var(--accent-ink);
+    }
+
+    .btn-exec-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      min-height: 54px;
+      padding: 15px 28px;
+      background-color: transparent;
+      color: var(--ink);
+      border: 1px solid var(--line);
+      border-radius: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      text-decoration: none;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-exec-ghost:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Botões dos 6 setores */
+    .sector-card-btn {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: left;
+      padding: 20px 22px;
+      border-radius: 8px;
+      border: 1px solid var(--line);
+      background-color: var(--surface);
+      color: var(--ink);
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .sector-card-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .sector-card-btn[aria-selected="true"] {
+      border-color: var(--accent);
+      box-shadow: inset 0 0 0 1px var(--accent);
+    }
+
+    .panel-fade {
+      transition: opacity 180ms ease, transform 180ms ease;
+    }
+
+    .panel-fade.is-updating {
+      opacity: 0.35;
+      transform: translateY(4px);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      * {
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Cabeçalho Institucional -->
+  <header class="t0 border-b border-[var(--line)] sticky top-0 z-40" data-tone>
+    <div class="wrap flex flex-wrap items-center justify-between gap-4 py-4">
+      <a href="#topo" class="flex items-center gap-3 no-underline">
+        <span class="inline-block h-2.5 w-2.5 rounded-sm bg-[var(--accent)]" aria-hidden="true"></span>
+        <span class="text-base font-bold tracking-[0.22em] uppercase">SYNAPTYCA</span>
+        <span class="hidden sm:inline-block text-xs font-medium tracking-widest text-[var(--muted)] border-l border-[var(--line)] pl-3">
+          SPA.div // M7 Equity
+        </span>
+      </a>
+
+      <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-[0.16em]">
+        <a href="#gargalos" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">Gargalos &amp; Solução</a>
+        <a href="#setores" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">6 Setores</a>
+        <a href="#canais-b2b-b2c" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">B2B &amp; B2C</a>
+        <a href="#diagnostico" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">Diagnóstico</a>
+      </nav>
+
+      <a
+        href="https://wa.me/5569981087781"
+        data-wa-route="header_direto"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="btn-exec !min-h-[44px] !py-2.5 !px-4 !text-xs"
+      >
+        WhatsApp Executivo
+      </a>
+    </div>
+  </header>
+
+  <main id="topo">
+    <!-- 1. ABERTURA EXECUTIVA / FOUNDER-TO-FOUNDER (PRETO PURO t0) -->
+    <section class="t0 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
+      <div class="wrap">
+        <p class="eyebrow">ARQUITETURA OPERACIONAL • EXECUTIVOS &amp; FOUNDERS</p>
+        <h1 class="font-editorial text-4xl sm:text-6xl lg:text-[4.1rem] leading-[1.08] max-w-4xl">
+          O custo fixo já dorme esperando você acordar. Rodar sem aquisição calibrada e LTV desenvolvido é o mesmo que não existir comercialmente.
+        </h1>
+        <div class="accent-rule"></div>
+        <p class="text-lg sm:text-xl text-[var(--muted)] max-w-3xl mb-10">
+          Antes mesmo de a operação abrir as portas, folha, contratos e estrutura fixa já estão na conta. Escalar não é comprar clique em casa desorganizada: é conectar <strong class="text-[var(--ink)] font-semibold">aquisição, triagem comercial, indexação semântica e extração de LTV</strong> em uma arquitetura única.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-4">
+          <a
+            href="https://wa.me/5569981087781"
+            data-wa-route="hero_diagnostico"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-exec"
+          >
+            <span>Agendar Diagnóstico • (69) 98108-7781</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <a href="#setores" class="btn-exec-ghost">
+            <span>Inspecionar os 6 Setores</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. GARGALOS OPERACIONAIS VS. ARQUITETURA SYNAPTYCA (CARVÃO t1) -->
+    <section id="gargalos" class="t1 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
+      <div class="wrap">
+        <p class="eyebrow">LEITURA DE GARGALO &amp; ENGENHARIA DE RECEITA</p>
+        <h2 class="font-editorial text-3xl sm:text-5xl leading-tight max-w-3xl mb-4">
+          Onde a margem vaza na operação — e como a arquitetura fecha cada brecha.
+        </h2>
+        <p class="text-[var(--muted)] max-w-3xl mb-12">
+          Sem visão de founder para founder, o mercado vende barulho enquanto a operação absorve custo fixo. Abaixo estão os quatro gargalos estruturais e a resposta arquitetural de cada frente.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+          <!-- Bloco 1 -->
+          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8">
+            <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
+              01 // AQUISIÇÃO E TRÁFEGO
+            </div>
+            <h3 class="text-xl font-bold mb-3">Gargalo: Anúncio em casa desorganizada financia ruído</h3>
+            <p class="text-base text-[var(--muted)] mb-5">
+              Comprar tráfego sem oferta clara, destino preparado e critério de perfil encarece o CAC e entope o comercial de curiosos fora de aderência.
+            </p>
+            <div class="pt-4 border-t border-[var(--line)]">
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--ink)] block mb-1">Solução Synaptyca:</span>
+              <p class="text-base text-[var(--muted)]">
+                Funil bem montado antes da mídia: o tráfego pago entra como motor previsível sobre estrutura pronta para qualificar e converter.
+              </p>
+            </div>
+          </article>
+
+          <!-- Bloco 2 -->
+          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8">
+            <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
+              02 // COMERCIAL E TRIAGEM
+            </div>
+            <h3 class="text-xl font-bold mb-3">Gargalo: Time comercial operando como filtro manual</h3>
+            <p class="text-base text-[var(--muted)] mb-5">
+              Sem triagem automatizada e continuidade fora do horário comercial, oportunidades esfriam e o vendedor gasta energia com atendimento repetitivo.
+            </p>
+            <div class="pt-4 border-t border-[var(--line)]">
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--ink)] block mb-1">Solução Synaptyca:</span>
+              <p class="text-base text-[var(--muted)]">
+                Triagem inteligente 24/7 que diagnostica perfil, organiza prioridade e entrega o lead mastigado para fechamento comercial.
+              </p>
+            </div>
+          </article>
+
+          <!-- Bloco 3 -->
+          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8">
+            <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
+              03 // DESCOBERTA ORGÂNICA
+            </div>
+            <h3 class="text-xl font-bold mb-3">Gargalo: Receita refém apenas de leilão de anúncio</h3>
+            <p class="text-base text-[var(--muted)] mb-5">
+              Quando a empresa depende exclusivamente de impulso pago, cada aumento no custo por clique corrói a margem e paralisa o crescimento.
+            </p>
+            <div class="pt-4 border-t border-[var(--line)]">
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--ink)] block mb-1">Solução Synaptyca:</span>
+              <p class="text-base text-[var(--muted)]">
+                Indexação semântica e páginas especializadas por intenção para capturar demanda orgânica contínua nos buscadores e sistemas de IA.
+              </p>
+            </div>
+          </article>
+
+          <!-- Bloco 4 -->
+          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8">
+            <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
+              04 // CARTEIRA E LTV
+            </div>
+            <h3 class="text-xl font-bold mb-3">Gargalo: Base parada e venda tratada como evento único</h3>
+            <p class="text-base text-[var(--muted)] mb-5">
+              Ignorar clientes antigos, retornos e leads que já passaram pela operação obriga a empresa a recomeçar do zero todo mês para pagar o custo fixo.
+            </p>
+            <div class="pt-4 border-t border-[var(--line)]">
+              <span class="text-xs font-bold uppercase tracking-wider text-[var(--ink)] block mb-1">Solução Synaptyca:</span>
+              <p class="text-base text-[var(--muted)]">
+                Reativação contínua de base, agendamento de retornos e expansão de LTV para diluir o CAC e multiplicar a margem líquida.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. SELETOR INTERATIVO DOS 6 SETORES OPERACIONAIS (CARVÃO / ARDÓSIA t1 -> t2) -->
+    <section id="setores" class="t1 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
+      <div class="wrap">
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div>
+            <p class="eyebrow">ARQUITETURA POR SETOR • 6 FRENTES INTEGRADAS</p>
+            <h2 class="font-editorial text-3xl sm:text-5xl leading-tight max-w-3xl">
+              Selecione o setor para abrir o diagnóstico e acionar o canal direto.
+            </h2>
+          </div>
+          <p class="text-base text-[var(--muted)] max-w-md">
+            Cada setor abaixo carrega sua tese executiva, leitura de gargalo, solução estrutural e botão direto para o WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong> com rastreamento ativo.
+          </p>
+        </div>
+
+        <!-- Grade com 6 Botões de Setor -->
+        <div role="tablist" aria-label="Setores operacionais" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+          <button
+            type="button"
+            role="tab"
+            aria-selected="true"
+            aria-controls="painel-setor-ativo"
+            id="tab-setor-01"
+            data-sector-key="aquisicao"
+            class="sector-card-btn"
+          >
+            <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 01</span>
+            <span class="text-lg font-bold">Aquisição &amp; Tráfego Pago</span>
+            <span class="text-sm text-[var(--muted)] mt-1">CAC calibrado, busca e mídia sobre casa pronta</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="painel-setor-ativo"
+            id="tab-setor-02"
+            data-sector-key="comercial"
+            class="sector-card-btn"
+          >
+            <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 02</span>
+            <span class="text-lg font-bold">Comercial &amp; Triagem</span>
+            <span class="text-sm text-[var(--muted)] mt-1">Qualificação 24/7, diagnóstico e fechamento</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="painel-setor-ativo"
+            id="tab-setor-03"
+            data-sector-key="retencao"
+            class="sector-card-btn"
+          >
+            <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 03</span>
+            <span class="text-lg font-bold">Retenção, Base &amp; LTV</span>
+            <span class="text-sm text-[var(--muted)] mt-1">Reativação de carteira, retornos e recorrência</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="painel-setor-ativo"
+            id="tab-setor-04"
+            data-sector-key="financas"
+            class="sector-card-btn"
+          >
+            <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 04</span>
+            <span class="text-lg font-bold">Operação &amp; Finanças</span>
+            <span class="text-sm text-[var(--muted)] mt-1">Controle de custo fixo, margem e capacidade</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="painel-setor-ativo"
+            id="tab-setor-05"
+            data-sector-key="b2b"
+            class="sector-card-btn"
+          >
+            <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 05</span>
+            <span class="text-lg font-bold">Operação B2B</span>
+            <span class="text-sm text-[var(--muted)] mt-1">Contratos, indústria, distribuição e contas recorrentes</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected="false"
+            aria-controls="painel-setor-ativo"
+            id="tab-setor-06"
+            data-sector-key="b2c"
+            class="sector-card-btn"
+          >
+            <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 06</span>
+            <span class="text-lg font-bold">Operação B2C</span>
+            <span class="text-sm text-[var(--muted)] mt-1">Clínicas, estética, odonto, agenda e recorrência</span>
+          </button>
+        </div>
+
+        <!-- Painel Detalhado do Setor Selecionado -->
+        <div
+          id="painel-setor-ativo"
+          role="tabpanel"
+          aria-labelledby="tab-setor-01"
+          class="panel-fade rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-10"
+        >
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <div class="lg:col-span-5 lg:border-r lg:border-[var(--line)] lg:pr-8">
+              <div id="sec-code" class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
+                SETOR 01 // AQUISIÇÃO E TRÁFEGO PAGO
+              </div>
+              <h3 id="sec-title" class="font-editorial text-3xl sm:text-4xl mb-4">
+                Aquisição &amp; Tráfego Pago
+              </h3>
+              <p id="sec-thesis" class="text-base text-[var(--muted)] mb-6">
+                Transforma mídia paga e busca orgânica em motor previsível de entrada, calibrado pela relação real entre custo de aquisição e valor acumulado do cliente.
+              </p>
+              <div class="rounded border border-[var(--line)] p-4">
+                <div class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] mb-1">
                   ROTA DE SINAL NO SISTEMA
-                </span>
-                <span id="sector-route" class="text-xs sm:text-sm font-mono text-white">
-                  Mídia &amp; Busca → Destino Estruturado → Triagem Comercial → Base / LTV
-                </span>
+                </div>
+                <div id="sec-route" class="text-xs sm:text-sm font-mono">
+                  Busca &amp; Mídia &rarr; Destino Semântico &rarr; Triagem &rarr; Comercial &amp; LTV
+                </div>
+              </div>
+            </div>
+
+            <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
+              <div class="rounded border border-[var(--line)] p-6">
+                <div class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] mb-2">
+                  O GARGALO NA OPERAÇÃO
+                </div>
+                <p id="sec-bottleneck" class="text-base text-[var(--muted)]">
+                  Investir em tráfego sem funil estruturado e sem leitura de LTV faz a empresa pagar caro por cliques desqualificados e depender de sorte no fechamento.
+                </p>
               </div>
 
-              <!-- Ação Direta por Setor no WhatsApp (69981087781) com Rastreamento Ativo -->
-              <div class="md:col-span-2 rounded border border-sky-400/30 bg-surface p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-                <div>
-                  <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-400 mb-1">
-                    CANAL DIRETO DO SETOR • (69) 98108-7781
-                  </div>
-                  <p id="sector-wa-helper" class="text-xs sm:text-sm text-neutral-300">
-                    Abre o WhatsApp com o setor selecionado, código de referência e origem UTM rastreada.
-                  </p>
+              <div class="rounded border border-[var(--line)] p-6">
+                <div class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] mb-2">
+                  A SOLUÇÃO SYNAPTYCA
                 </div>
+                <p id="sec-solution" class="text-base text-[var(--muted)]">
+                  Alinhamos oferta, indexação semântica e triagem automatizada antes de escalar mídia, garantindo previsibilidade de entrada e controle de CAC.
+                </p>
+              </div>
+
+              <div class="md:col-span-2 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[var(--line)]">
+                <div>
+                  <span class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] block">
+                    CANAL DIRETO DO SETOR • (69) 98108-7781
+                  </span>
+                  <span class="text-sm text-[var(--muted)]">
+                    Envia o setor selecionado + código único <strong class="text-[var(--ink)]">SYN-XXXX</strong> + parâmetros de origem.
+                  </span>
+                </div>
+
                 <a
-                  id="sector-whatsapp-btn"
+                  id="btn-setor-whatsapp"
                   href="https://wa.me/5569981087781"
+                  data-wa-route="setor_ativo"
                   target="_blank"
                   rel="noopener noreferrer"
-                  class="inline-flex items-center justify-center gap-2.5 shrink-0 rounded bg-sky-400 px-5 py-3 text-xs font-bold uppercase tracking-[0.15em] text-void hover:bg-sky-300 transition-colors"
+                  class="btn-exec shrink-0"
                 >
-                  <span id="sector-whatsapp-label">Chamar Setor no WhatsApp</span>
-                  <span aria-hidden="true">→</span>
+                  <span id="btn-setor-whatsapp-label">Acionar Setor no WhatsApp</span>
+                  <span aria-hidden="true">&rarr;</span>
                 </a>
               </div>
             </div>
@@ -36,60 +557,156 @@
       </div>
     </section>
 
-    <!-- 3. COMPARADOR LEVE DE ESTADO OPERACIONAL (FUNDO CLARO / ALTO CONTRASTE) -->
-<!-- ... existing code ... -->
-              <div class="md:col-span-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
-                <div class="space-y-1">
-                  <p id="diagnostic-feedback" class="text-xs sm:text-sm text-neutral-400" role="status" aria-live="polite">
-                    Preencha os campos para registrar o escopo inicial do diagnóstico.
-                  </p>
-                  <p id="diagnostic-tracking-meta" class="text-xs font-mono text-neutral-500">
-                    Código da sessão: aguardando geração • Origem: verificando UTMs
-                  </p>
-                </div>
-                <div class="flex flex-wrap items-center gap-3 shrink-0">
-                  <a
-                    id="diagnostic-whatsapp-link"
-                    href="https://wa.me/5569981087781"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center justify-center rounded border border-white/25 bg-panel px-5 py-3 text-xs font-bold uppercase tracking-[0.15em] text-white hover:border-sky-400 hover:text-sky-300 transition-colors"
-                  >
-                    Enviar no WhatsApp (69981087781) →
-                  </a>
-                  <button
-                    type="submit"
-                    class="inline-flex items-center justify-center rounded bg-sky-400 px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-void hover:bg-sky-300 transition-colors cursor-pointer"
-                  >
-                    Registrar Solicitação
-                  </button>
-                </div>
+    <!-- 4. BLOCO DUPLO B2B & B2C LADO A LADO (ARDÓSIA QUENTE t2) -->
+    <section id="canais-b2b-b2c" class="t2 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
+      <div class="wrap">
+        <p class="eyebrow">ARQUITETURA POR MODELO DE RECEITA • B2B &amp; B2C</p>
+        <h2 class="font-editorial text-3xl sm:text-5xl leading-tight max-w-4xl mb-4">
+          Duas dinâmicas comerciais, uma mesma disciplina operacional.
+        </h2>
+        <p class="text-[var(--muted)] max-w-3xl mb-12">
+          Operações B2B e B2C falham quando usam a mesma abordagem genérica. Selecione a frente da sua empresa para iniciar o alinhamento direto com contexto rastreado.
+        </p>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+          <!-- Card B2B -->
+          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 sm:p-10 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
+                FRENTE 01 // OPERAÇÃO B2B
               </div>
-            </form>
-          </div>
+              <h3 class="font-editorial text-3xl mb-4">
+                Contratos, Distribuidoras, Engenharia &amp; Empresas
+              </h3>
+              <p class="text-base text-[var(--muted)] mb-6">
+                Para operações de ciclo consultivo e ticket recorrente que não podem perder decisores por demora na resposta, falta de especificação técnica ou ausência de acompanhamento de carteira.
+              </p>
+              <ul class="space-y-3 text-base text-[var(--muted)] mb-8 list-disc pl-5">
+                <li><strong class="text-[var(--ink)]">Gargalo resolvido:</strong> dependência de indicação passiva e perda de contas corporativas por triagem lenta.</li>
+                <li><strong class="text-[var(--ink)]">Solução aplicada:</strong> posicionamento semântico por vertical, filtro de decisores e expansão de contratos na base.</li>
+              </ul>
+            </div>
+
+            <a
+              href="https://wa.me/5569981087781"
+              data-wa-route="operacao_b2b"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-exec w-full sm:w-auto self-start"
+            >
+              <span>Estruturar Operação B2B • (69) 98108-7781</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
+
+          <!-- Card B2C -->
+          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 sm:p-10 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
+                FRENTE 02 // OPERAÇÃO B2C
+              </div>
+              <h3 class="font-editorial text-3xl mb-4">
+                Clínicas, Odontologia, Estética &amp; Recorrência Local
+              </h3>
+              <p class="text-base text-[var(--muted)] mb-6">
+                Para negócios onde a recorrência já faz parte do serviço, mas cadeiras ficam ociosas e a carteira antiga esfria enquanto a clínica paga caro todo mês por paciente novo.
+              </p>
+              <ul class="space-y-3 text-base text-[var(--muted)] mb-8 list-disc pl-5">
+                <li><strong class="text-[var(--ink)]">Gargalo resolvido:</strong> recepção sobrecarregada, falta de retorno programado e LTV deixado na mesa.</li>
+                <li><strong class="text-[var(--ink)]">Solução aplicada:</strong> agente ativo na carteira, agendamento de sessões e captura orgânica local contínua.</li>
+              </ul>
+            </div>
+
+            <a
+              href="https://wa.me/5569981087781"
+              data-wa-route="operacao_b2c"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-exec w-full sm:w-auto self-start"
+            >
+              <span>Estruturar Operação B2C • (69) 98108-7781</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          </article>
         </div>
+      </div>
+    </section>
 
-        <!-- Linha Final do Rodapé -->
-<!-- ... existing code ... -->
-      const sectorTabs = document.querySelectorAll('.sector-tab');
-      const sectorPanel = document.getElementById('painel-setor');
-      const elCode = document.getElementById('sector-code');
-      const elTitle = document.getElementById('sector-title');
-      const elFunction = document.getElementById('sector-function');
-      const elMetric = document.getElementById('sector-metric');
-      const elBottleneck = document.getElementById('sector-bottleneck');
-      const elConnection = document.getElementById('sector-connection');
-      const elRoute = document.getElementById('sector-route');
-      const sectorWaBtn = document.getElementById('sector-whatsapp-btn');
-      const sectorWaLabel = document.getElementById('sector-whatsapp-label');
-      const diagWaLink = document.getElementById('diagnostic-whatsapp-link');
-      const diagTrackingMeta = document.getElementById('diagnostic-tracking-meta');
+    <!-- 5. FECHAMENTO EXECUTIVO & RASTREAMENTO DE ORIGEM (BRANCO PURO t3) -->
+    <section id="diagnostico" class="t3 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
+      <div class="wrap">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-7">
+            <p class="eyebrow">DIAGNÓSTICO DE ARQUITETURA OPERACIONAL</p>
+            <h2 class="font-editorial text-3xl sm:text-5xl leading-tight mb-5">
+              Estruture aquisição, triagem e LTV antes que o custo fixo dite o ritmo da sua empresa.
+            </h2>
+            <p class="text-lg text-[var(--muted)] mb-8">
+              Sem discurso de agência e sem promessa vazia. Mapeamos os gargalos entre seus setores, definimos a arquitetura B2B ou B2C adequada e conectamos entrada, conversão e retenção sob métricas reais.
+            </p>
 
-      // -----------------------------------------------------------------------
-      // RASTREAMENTO AUTOMÁTICO (UTM, CLICK IDS, POSIÇÃO, SESSÃO E CÓDIGO SYN)
-      // -----------------------------------------------------------------------
-      const WHATSAPP_NUMBER = '5569981087781';
-      const TRACKING_KEYS = [
+            <div class="flex flex-wrap items-center gap-4">
+              <a
+                href="https://wa.me/5569981087781"
+                data-wa-route="rodape_executivo"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-exec"
+              >
+                <span>Falar Direto no WhatsApp • (69) 98108-7781</span>
+                <span aria-hidden="true">&rarr;</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Painel transparente de rastreio ativo -->
+          <aside class="lg:col-span-5 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-7">
+            <div class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">
+              TELEMETRIA DE ORIGEM • ATIVA
+            </div>
+            <h3 class="text-lg font-bold mb-2">Rastreamento embarcado no link</h3>
+            <p class="text-sm text-[var(--muted)] mb-4">
+              Todos os botões desta página anexam automaticamente o setor/frente, o código único de sessão e os parâmetros UTM capturados da URL.
+            </p>
+            <div class="rounded border border-[var(--line)] bg-[var(--bg)] p-4 text-xs font-mono space-y-1.5 break-all">
+              <div><strong>Destino:</strong> +55 (69) 98108-7781</div>
+              <div><strong>Setor Ativo:</strong> <span id="telemetria-setor">Aquisição &amp; Tráfego Pago</span></div>
+              <div><strong>Ref. Sessão:</strong> <span id="telemetria-ref">SYN-0000</span></div>
+              <div><strong>Origem / UTM:</strong> <span id="telemetria-utm">direto</span></div>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Rodapé Limpo (BRANCO PURO t3) -->
+  <footer class="t3 py-8" data-tone>
+    <div class="wrap flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[var(--muted)]">
+      <div>
+        <strong class="text-[var(--ink)] tracking-wider uppercase">SYNAPTYCA</strong> · SPA.div // M7 Equity · Porto Velho, RO
+      </div>
+      <div class="flex flex-wrap items-center gap-4">
+        <a
+          href="https://wa.me/5569981087781"
+          data-wa-route="footer_link"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-semibold text-[var(--ink)] underline"
+        >
+          WhatsApp (69) 98108-7781
+        </a>
+        <span>&copy; <span id="ano-corrente">2026</span> Synaptyca</span>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      'use strict';
+
+      var WHATSAPP_NUMBER = '5569981087781';
+      var TRACKING_KEYS = [
         'utm_source',
         'utm_medium',
         'utm_campaign',
@@ -97,231 +714,275 @@
         'utm_term',
         'fbclid',
         'gclid',
-        'pos',
+        'pos'
       ];
 
-      let currentSectorKey = 'aquisicao';
-      let lastDiagnosticPayload = null;
+      // Atualiza ano corrente
+      var anoEl = document.getElementById('ano-corrente');
+      if (anoEl) {
+        anoEl.textContent = String(new Date().getFullYear());
+      }
+
+      // 1. Base de dados dos 6 setores operacionais
+      var SECTORS = {
+        aquisicao: {
+          tabId: 'tab-setor-01',
+          code: 'SETOR 01 // AQUISIÇÃO E TRÁFEGO PAGO',
+          title: 'Aquisição & Tráfego Pago',
+          thesis: 'Transforma mídia paga e busca orgânica em motor previsível de entrada, calibrado pela relação real entre custo de aquisição e valor acumulado do cliente.',
+          bottleneck: 'Investir em tráfego sem funil estruturado e sem leitura de LTV faz a empresa pagar caro por cliques desqualificados e depender de sorte no fechamento.',
+          solution: 'Alinhamos oferta, indexação semântica e triagem automatizada antes de escalar mídia, garantindo previsibilidade de entrada e controle de CAC.',
+          route: 'Busca & Mídia → Destino Semântico → Triagem → Comercial & LTV'
+        },
+        comercial: {
+          tabId: 'tab-setor-02',
+          code: 'SETOR 02 // COMERCIAL E TRIAGEM',
+          title: 'Comercial & Triagem',
+          thesis: 'Elimina o gargalo entre a chegada do contato e a proposta, organizando diagnóstico, prioridade e velocidade de resposta 24 horas por dia.',
+          bottleneck: 'Vendedores gastando tempo com leads sem perfil enquanto oportunidades reais esfriam fora do horário comercial ou sem acompanhamento.',
+          solution: 'Implantamos triagem comercial automatizada que filtra intenção, coleta contexto operacional e entrega o lead pronto para decisão.',
+          route: 'Entrada → Filtro & Diagnóstico 24/7 → Prioridade Comercial → Fechamento'
+        },
+        retencao: {
+          tabId: 'tab-setor-03',
+          code: 'SETOR 03 // RETENÇÃO, BASE E LTV',
+          title: 'Retenção, Base & LTV',
+          thesis: 'Extrai receita da carteira já conquistada e reativa leads antigos para que a empresa não dependa apenas da primeira venda para cobrir custos.',
+          bottleneck: 'Base parada sem cadência de retorno faz o custo de aquisição pesar sozinho e obriga a operação a caçar cliente novo todo mês.',
+          solution: 'Ativação contínua da carteira, agendamento de retornos e ofertas de continuidade ao longo da vida útil do cliente.',
+          route: 'Base & Carteira → Reativação Inteligente → Retorno / Recompra → Expansão de LTV'
+        },
+        financas: {
+          tabId: 'tab-setor-04',
+          code: 'SETOR 04 // OPERAÇÃO E FINANÇAS',
+          title: 'Operação & Finanças',
+          thesis: 'Protege a margem líquida conectando capacidade de entrega, previsibilidade de caixa e controle rigoroso do custo fixo.',
+          bottleneck: 'Custo fixo correndo todos os dias sem visibilidade de CAC, margem por canal e capacidade real de absorção da operação.',
+          solution: 'Arquitetura orientada a eficiência operacional: reduz retrabalho manual, estabiliza fluxo de receita e sustenta escala com margem.',
+          route: 'Capacidade & Custo Fixo → Fluxo Padronizado → Margem Líquida → Escala Segura'
+        },
+        b2b: {
+          tabId: 'tab-setor-05',
+          code: 'SETOR 05 // OPERAÇÃO B2B',
+          title: 'Operação B2B',
+          thesis: 'Estrutura aquisição e expansão para empresas que vendem contratos, projetos técnicos, distribuição ou fornecimento recorrente.',
+          bottleneck: 'Ciclos comerciais travados por falta de posicionamento técnico, triagem fraca de decisores e ausência de acompanhamento pós-proposta.',
+          solution: 'Páginas e indexação por vertical B2B, qualificação consultiva de contas e ativação sistemática de parceiros e compradores.',
+          route: 'Demanda Corporativa → Qualificação de Decisor → Proposta Técnica → Contrato Recorrente'
+        },
+        b2c: {
+          tabId: 'tab-setor-06',
+          code: 'SETOR 06 // OPERAÇÃO B2C',
+          title: 'Operação B2C',
+          thesis: 'Maximiza ocupação de agenda e recorrência em clínicas, odontologia, estética e serviços locais onde o cliente retorna ao longo do ano.',
+          bottleneck: 'Cadeiras e horários ociosos enquanto a recepção perde retornos da carteira e a clínica depende exclusivamente de anúncio.',
+          solution: 'Agente comercial focado em extrair LTV da carteira, agendar sessões/retornos e manter o lead ativo até a conversão.',
+          route: 'Intenção Local & Base → Agendamento Ativo → Sessões & Retornos → LTV Multiplicado'
+        }
+      };
+
+      var activeSectorKey = 'aquisicao';
+
+      // 2. Captura e persistência de UTMs e parâmetros de origem
+      function readSession(key) {
+        try {
+          return sessionStorage.getItem(key) || '';
+        } catch (e) {
+          return '';
+        }
+      }
+
+      function writeSession(key, val) {
+        try {
+          sessionStorage.setItem(key, val);
+        } catch (e) {}
+      }
 
       function generateSynCode() {
-        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
-        let suffix = '';
-        for (let i = 0; i < 4; i += 1) {
-          suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+        var chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        var code = '';
+        for (var i = 0; i < 4; i++) {
+          code += chars.charAt(Math.floor(Math.random() * chars.length));
         }
-        return `SYN-${suffix}`;
+        return 'SYN-' + code;
       }
 
-      function captureAndPersistTracking() {
-        const tracking = {};
-        let urlParams = null;
+      var searchParams = null;
+      try {
+        searchParams = new URLSearchParams(window.location.search);
+      } catch (e) {
+        searchParams = null;
+      }
 
-        try {
-          urlParams = new URLSearchParams(window.location.search);
-        } catch (err) {
-          urlParams = null;
+      var utmStore = {};
+      TRACKING_KEYS.forEach(function (key) {
+        var val = searchParams ? (searchParams.get(key) || '').trim() : '';
+        if (val) {
+          utmStore[key] = val;
+          writeSession('syn_' + key, val);
+        } else {
+          var saved = readSession('syn_' + key);
+          if (saved) {
+            utmStore[key] = saved;
+          }
         }
+      });
 
-        TRACKING_KEYS.forEach((key) => {
-          let value = '';
-          if (urlParams) {
-            const fromUrl = urlParams.get(key);
-            if (fromUrl && fromUrl.trim() !== '') {
-              value = fromUrl.trim();
-            }
-          }
+      var sessionRef = readSession('syn_session_ref');
+      if (!sessionRef) {
+        sessionRef = generateSynCode();
+        writeSession('syn_session_ref', sessionRef);
+      }
 
-          if (!value) {
-            try {
-              const saved = sessionStorage.getItem(`synaptyca_${key}`);
-              if (saved) value = saved;
-            } catch (err) {
-              // Ignora restrição de armazenamento de sessão
-            }
-          } else {
-            try {
-              sessionStorage.setItem(`synaptyca_${key}`, value);
-            } catch (err) {
-              // Ignora restrição de armazenamento de sessão
-            }
-          }
-
-          if (value) {
-            tracking[key] = value;
+      function formatOriginString() {
+        var parts = [];
+        TRACKING_KEYS.forEach(function (key) {
+          if (utmStore[key]) {
+            parts.push(key + ':' + utmStore[key]);
           }
         });
-
-        let refCode = '';
-        try {
-          refCode = sessionStorage.getItem('synaptyca_ref_code') || '';
-          if (!refCode) {
-            refCode = generateSynCode();
-            sessionStorage.setItem('synaptyca_ref_code', refCode);
-          }
-        } catch (err) {
-          refCode = generateSynCode();
-        }
-
-        return { params: tracking, refCode };
+        return parts.length > 0 ? parts.join(' | ') : 'direto';
       }
 
-      const sessionTracking = captureAndPersistTracking();
-
-      function formatTrackingLine(trackingObj) {
-        const entries = Object.entries(trackingObj.params || {});
-        const paramsText = entries.length > 0
-          ? entries.map(([k, v]) => `${k}=${v}`).join(' | ')
-          : 'direto / sem parâmetros UTM';
-        return `${paramsText} | ref=${trackingObj.refCode}`;
+      function getRouteLabel(routeKey) {
+        var sectorTitle = SECTORS[activeSectorKey] ? SECTORS[activeSectorKey].title : 'Aquisição & Tráfego Pago';
+        var labels = {
+          header_direto: 'Cabeçalho Executivo (' + sectorTitle + ')',
+          hero_diagnostico: 'Diagnóstico Executivo (' + sectorTitle + ')',
+          setor_ativo: 'Setor: ' + sectorTitle,
+          operacao_b2b: 'Operação B2B (Contratos & Empresas)',
+          operacao_b2c: 'Operação B2C (Clínicas & Recorrência)',
+          rodape_executivo: 'Diagnóstico Final (' + sectorTitle + ')',
+          footer_link: 'Rodapé Institucional (' + sectorTitle + ')'
+        };
+        return labels[routeKey] || sectorTitle;
       }
 
-      function buildWhatsAppMessage({ sectorTitle, diagnosticData }) {
-        const trackingSummary = formatTrackingLine(sessionTracking);
-        const lines = [
-          'Olá, vim pela arquitetura da SYNAPTYCA.',
-          `Setor selecionado: ${sectorTitle}`,
-          `Código de rastreio: ${sessionTracking.refCode}`,
-          `Origem / UTM: ${trackingSummary}`,
-        ];
+      function buildWhatsAppHref(routeKey) {
+        var clickRef = generateSynCode();
+        var frenteLabel = getRouteLabel(routeKey);
+        var originText = formatOriginString();
 
-        if (diagnosticData) {
-          lines.push(`Empresa/Setor: ${diagnosticData.empresa}`);
-          lines.push(`Gargalo principal: ${diagnosticData.gargalo}`);
-          lines.push(`Contato informado: ${diagnosticData.contato}`);
-        }
-
-        return lines.join('\n');
-      }
-
-      function buildWhatsAppUrl(options) {
-        const message = buildWhatsAppMessage(options);
-        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
-      }
-
-      function syncTrackingLinks() {
-        const activeSectorTitle = (sectorData[currentSectorKey] && sectorData[currentSectorKey].title) || 'Aquisição & Tráfego Pago';
-
-        if (sectorWaBtn) {
-          sectorWaBtn.setAttribute(
-            'href',
-            buildWhatsAppUrl({ sectorTitle: activeSectorTitle, diagnosticData: lastDiagnosticPayload })
-          );
-        }
-
-        if (sectorWaLabel) {
-          sectorWaLabel.textContent = `WhatsApp Setor (${activeSectorTitle})`;
-        }
-
-        if (diagWaLink) {
-          diagWaLink.setAttribute(
-            'href',
-            buildWhatsAppUrl({ sectorTitle: activeSectorTitle, diagnosticData: lastDiagnosticPayload })
-          );
-        }
-
-        if (diagTrackingMeta) {
-          diagTrackingMeta.textContent = `Rastreio ativo: ${formatTrackingLine(sessionTracking)} • Setor: ${activeSectorTitle}`;
-        }
-      }
-
-      if (sectorWaBtn) {
-        sectorWaBtn.addEventListener('click', () => {
-          syncTrackingLinks();
-        });
-      }
-
-      if (diagWaLink) {
-        diagWaLink.addEventListener('click', () => {
-          syncTrackingLinks();
-        });
-      }
-
-      function applySector(sectorKey) {
-        const item = sectorData[sectorKey];
-        if (!item) return;
-        currentSectorKey = sectorKey;
-
-        // Atualiza aparência e acessibilidade das abas
-        sectorTabs.forEach((tab) => {
-          const isSelected = tab.dataset.sector === sectorKey;
-          tab.setAttribute('aria-selected', String(isSelected));
-          const topLabel = tab.querySelector('div');
-
-          if (isSelected) {
-            tab.classList.remove('border-white/10', 'bg-void/60');
-            tab.classList.add('border-sky-400', 'bg-panel');
-            if (topLabel) {
-              topLabel.classList.remove('text-neutral-400');
-              topLabel.classList.add('text-sky-400');
-            }
-          } else {
-            tab.classList.remove('border-sky-400', 'bg-panel');
-            tab.classList.add('border-white/10', 'bg-void/60');
-            if (topLabel) {
-              topLabel.classList.remove('text-sky-400');
-              topLabel.classList.add('text-neutral-400');
-            }
-          }
-        });
-
-        const updateText = () => {
-          if (elCode) elCode.textContent = item.code;
-          if (elTitle) elTitle.textContent = item.title;
-          if (elFunction) elFunction.textContent = item.functionText;
-          if (elMetric) elMetric.textContent = item.metric;
-          if (elBottleneck) elBottleneck.textContent = item.bottleneck;
-          if (elConnection) elConnection.textContent = item.connection;
-          if (elRoute) elRoute.textContent = item.route;
-          if (sectorPanel) sectorPanel.setAttribute('aria-labelledby', `tab-${sectorKey}`);
-          syncTrackingLinks();
+        var introByRoute = {
+          operacao_b2b: 'Olá, vim pela arquitetura da SYNAPTYCA. Quero estruturar nossa Operação B2B (aquisição de decisores, triagem e contratos recorrentes).',
+          operacao_b2c: 'Olá, vim pela arquitetura da SYNAPTYCA. Quero estruturar nossa Operação B2C (agenda, ativação de carteira e extração de LTV).',
+          setor_ativo: 'Olá, vim pela arquitetura da SYNAPTYCA. Quero diagnosticar e estruturar o setor de ' + (SECTORS[activeSectorKey] ? SECTORS[activeSectorKey].title : 'Aquisição') + '.'
         };
 
-        if (sectorPanel && !prefersReducedMotion) {
-          sectorPanel.classList.add('is-swapping');
-          window.setTimeout(() => {
-            updateText();
-            sectorPanel.classList.remove('is-swapping');
-          }, 130);
+        var mainMessage = introByRoute[routeKey] ||
+          'Olá, vim pela arquitetura da SYNAPTYCA. Quero agendar um diagnóstico operacional para alinhar aquisição, triagem e LTV.';
+
+        var metaTag = '[Frente: ' + frenteLabel + ' | Ref: ' + clickRef + ' | Sessão: ' + sessionRef + ' | Origem: ' + originText + ']';
+        var fullMessage = mainMessage + '\n\n' + metaTag;
+
+        return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(fullMessage);
+      }
+
+      function updateTelemetryAndLinks() {
+        var sectorTitle = SECTORS[activeSectorKey] ? SECTORS[activeSectorKey].title : 'Aquisição & Tráfego Pago';
+        var elTelSetor = document.getElementById('telemetria-setor');
+        var elTelRef = document.getElementById('telemetria-ref');
+        var elTelUtm = document.getElementById('telemetria-utm');
+
+        if (elTelSetor) elTelSetor.textContent = sectorTitle;
+        if (elTelRef) elTelRef.textContent = sessionRef;
+        if (elTelUtm) elTelUtm.textContent = formatOriginString();
+
+        var waButtons = document.querySelectorAll('[data-wa-route]');
+        waButtons.forEach(function (btn) {
+          var route = btn.getAttribute('data-wa-route') || 'hero_diagnostico';
+          btn.setAttribute('href', buildWhatsAppHref(route));
+        });
+      }
+
+      // 3. Troca interativa entre os 6 setores
+      var sectorButtons = document.querySelectorAll('[data-sector-key]');
+      var panelEl = document.getElementById('painel-setor-ativo');
+      var elCode = document.getElementById('sec-code');
+      var elTitle = document.getElementById('sec-title');
+      var elThesis = document.getElementById('sec-thesis');
+      var elBottleneck = document.getElementById('sec-bottleneck');
+      var elSolution = document.getElementById('sec-solution');
+      var elRoute = document.getElementById('sec-route');
+      var elBtnLabel = document.getElementById('btn-setor-whatsapp-label');
+
+      function selectSector(sectorKey) {
+        var data = SECTORS[sectorKey];
+        if (!data) return;
+        activeSectorKey = sectorKey;
+
+        sectorButtons.forEach(function (btn) {
+          var isSelected = btn.getAttribute('data-sector-key') === sectorKey;
+          btn.setAttribute('aria-selected', String(isSelected));
+        });
+
+        var render = function () {
+          if (elCode) elCode.textContent = data.code;
+          if (elTitle) elTitle.textContent = data.title;
+          if (elThesis) elThesis.textContent = data.thesis;
+          if (elBottleneck) elBottleneck.textContent = data.bottleneck;
+          if (elSolution) elSolution.textContent = data.solution;
+          if (elRoute) elRoute.textContent = data.route;
+          if (elBtnLabel) elBtnLabel.textContent = 'WhatsApp • ' + data.title;
+          if (panelEl) panelEl.setAttribute('aria-labelledby', data.tabId);
+          updateTelemetryAndLinks();
+        };
+
+        if (panelEl) {
+          panelEl.classList.add('is-updating');
+          window.setTimeout(function () {
+            render();
+            panelEl.classList.remove('is-updating');
+          }, 120);
         } else {
-          updateText();
+          render();
         }
       }
 
-      sectorTabs.forEach((tab) => {
-        tab.addEventListener('click', () => {
-          applySector(tab.dataset.sector);
+      sectorButtons.forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var key = btn.getAttribute('data-sector-key');
+          selectSector(key);
         });
       });
 
-      syncTrackingLinks();
+      // Atualiza o código SYN-XXXX fresco no momento do clique em qualquer CTA
+      document.querySelectorAll('[data-wa-route]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          var route = btn.getAttribute('data-wa-route') || 'hero_diagnostico';
+          btn.setAttribute('href', buildWhatsAppHref(route));
+        });
+      });
 
-      // -----------------------------------------------------------------------
-      // 3. COMPARADOR LEVE DE ESTADO OPERACIONAL
-<!-- ... existing code ... -->
-            if (!empresaVal || !contatoVal) {
-              diagnosticFeedback.textContent = 'Informe a empresa/setor e um contato direto para registrar o diagnóstico.';
-              diagnosticFeedback.className = 'text-xs sm:text-sm text-rose-400';
-              return;
-            }
+      // 4. Transição tonal progressiva por rolagem (t0 preto -> t3 branco)
+      function updateScrollTones() {
+        var sections = [].slice.call(document.querySelectorAll('[data-tone]'));
+        var totalHeight = Math.max(document.documentElement.scrollHeight, 1);
 
-            const activeSectorTitle = (sectorData[currentSectorKey] && sectorData[currentSectorKey].title) || 'Aquisição & Tráfego Pago';
-            lastDiagnosticPayload = {
-              empresa: empresaVal,
-              gargalo: gargaloVal,
-              contato: contatoVal,
-            };
+        sections.forEach(function (el, index) {
+          var rect = el.getBoundingClientRect();
+          var centerY = rect.top + window.scrollY + rect.height / 2;
+          var ratio = centerY / totalHeight;
+          var tone = Math.min(3, Math.max(0, Math.floor(ratio * 4)));
 
-            syncTrackingLinks();
+          if (index === 0 || index === 1) tone = 0;
+          if (index === 2 || index === 3) tone = 1;
+          if (index === 4) tone = 2;
+          if (index >= 5) tone = 3;
 
-            diagnosticFeedback.textContent = `Escopo registrado para "${empresaVal}" — foco em: ${gargaloVal}. Contato: ${contatoVal} | Setor: ${activeSectorTitle} | Rastreio: ${formatTrackingLine(sessionTracking)}.`;
-            diagnosticFeedback.className = 'text-xs sm:text-sm text-sky-400';
-            diagnosticForm.reset();
-          } catch (err) {
-            diagnosticFeedback.textContent = 'Não foi possível processar o registro agora. Tente novamente.';
-            diagnosticFeedback.className = 'text-xs sm:text-sm text-rose-400';
-          }
+          var cleanClass = el.className.replace(/\bt[0-3]\b/g, '').replace(/\s+/g, ' ').trim();
+          el.className = cleanClass + ' t' + tone;
         });
       }
+
+      updateScrollTones();
+      window.addEventListener('load', updateScrollTones);
+      window.addEventListener('resize', updateScrollTones);
+      window.addEventListener('scroll', updateScrollTones, { passive: true });
+
+      // Inicializa estado padrão
+      selectSector('aquisicao');
+      updateTelemetryAndLinks();
     })();
   </script>
 </body>
