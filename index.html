@@ -1,346 +1,328 @@
-<!DOCTYPE html>
-<html lang="pt-BR" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Spa.Scale // Infraestrutura vs. Ausência de Infraestrutura</title>
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --pearl-bg: #07070a;
-      --pearl-surface: #0e0f14;
-      --gold-main: #dfb64a;
-      --gold-bright: #f3d27a;
-      --gold-muted: #b59238;
-      --pearl-line: rgba(223, 182, 74, 0.22);
-    }
+<!-- ... existing code ... -->
+              <!-- Barra Inferior de Integração -->
+              <div class="md:col-span-2 rounded border border-white/10 bg-surface px-5 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                <span class="text-xs font-semibold uppercase tracking-[0.15em] text-neutral-400">
+                  ROTA DE SINAL NO SISTEMA
+                </span>
+                <span id="sector-route" class="text-xs sm:text-sm font-mono text-white">
+                  Mídia &amp; Busca → Destino Estruturado → Triagem Comercial → Base / LTV
+                </span>
+              </div>
 
-    body {
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      background-color: var(--pearl-bg);
-      background-image:
-        radial-gradient(circle at 12% 8%, rgba(255, 255, 255, 0.08) 0%, transparent 42%),
-        radial-gradient(circle at 86% 18%, rgba(223, 182, 74, 0.08) 0%, transparent 48%),
-        radial-gradient(circle at 50% 78%, rgba(210, 214, 228, 0.05) 0%, transparent 55%),
-        linear-gradient(160deg, #07070a 0%, #0c0d12 45%, #060608 100%);
-      color: var(--gold-bright);
-      font-size: 16px;
-      line-height: 1.75;
-    }
-
-    .font-gold-display {
-      font-family: 'Cinzel', serif;
-    }
-
-    .font-mono-tech {
-      font-family: 'JetBrains Mono', monospace;
-    }
-
-    .pearl-card {
-      background:
-        linear-gradient(135deg, rgba(255, 255, 255, 0.045) 0%, rgba(223, 182, 74, 0.025) 48%, rgba(255, 255, 255, 0.015) 100%),
-        var(--pearl-surface);
-      border: 1px solid var(--pearl-line);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
-    }
-
-    .pearl-card:hover {
-      border-color: rgba(243, 210, 122, 0.52);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.14),
-        0 12px 32px -12px rgba(223, 182, 74, 0.18);
-    }
-  </style>
-</head>
-<body class="antialiased selection:bg-amber-400/25 selection:text-amber-200">
-
-  <!-- TOPO -->
-  <header class="sticky top-0 z-50 border-b border-amber-400/15 bg-[#07070a]/85 backdrop-blur-md">
-    <div class="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
-      <a href="#" class="font-gold-display text-base font-bold tracking-widest text-[#f3d27a]">
-        Spa<span class="text-[#dfb64a]">.</span>Scale
-      </a>
-      <nav class="hidden items-center gap-6 text-xs font-medium text-[#c5a44c] md:flex">
-        <a href="#contraste" class="hover:text-[#f3d27a] transition">Infra vs. Ausência</a>
-        <a href="#engenharia" class="hover:text-[#f3d27a] transition">Engenharia</a>
-        <a href="#exemplos" class="hover:text-[#f3d27a] transition">Casos Sob Medida</a>
-        <a href="#instalacao" class="hover:text-[#f3d27a] transition">Instalação</a>
-        <a href="#acao" class="hover:text-[#f3d27a] transition">Acionar Agente</a>
-      </nav>
-      <a href="#acao" class="rounded border border-[#dfb64a]/50 bg-[#dfb64a]/10 px-4 py-2 font-mono-tech text-xs font-medium text-[#f3d27a] hover:bg-[#dfb64a]/20 transition">
-        Falar com o Agente
-      </a>
-    </div>
-  </header>
-
-  <!-- HERO -->
-  <section class="border-b border-amber-400/15 py-20 md:py-28">
-    <div class="mx-auto max-w-6xl px-6">
-      <div class="mb-6 inline-flex items-center gap-2 rounded border border-[#dfb64a]/30 bg-[#111218]/90 px-3 py-1 font-mono-tech text-xs text-[#dfb64a]">
-        <span class="h-1.5 w-1.5 rounded-full bg-[#f3d27a]"></span>
-        Spa.Scale · Infraestrutura Comercial Sob Medida · Casa Pronta para Tráfego Pago
-      </div>
-
-      <h1 class="max-w-4xl font-gold-display text-3xl font-semibold tracking-wide text-[#f3d27a] sm:text-5xl md:text-6xl leading-[1.15]">
-        O que separa uma operação que escala daquela que sangra no improviso é <span class="text-[#dfb64a]">ter infraestrutura.</span>
-      </h1>
-
-      <p class="mt-6 max-w-2xl text-base leading-relaxed text-[#d9be75] md:text-lg">
-        Na <strong class="font-semibold text-[#f7e29c]">Spa.Scale</strong>, a diferença não está em postar mais ou jogar dinheiro no escuro: está em ter <strong class="font-semibold text-[#f7e29c]">infraestrutura montada sob medida</strong> — funis subnichados, casa pronta para tráfego pago, setores conectados e agente que reage ao contexto na conversa — versus a <strong class="font-semibold text-[#f7e29c]">ausência de infraestrutura</strong> que desperdiça leads das 18h às 08h e nos feriados.
-      </p>
-
-      <div class="mt-10 flex flex-wrap items-center gap-4">
-        <a href="#acao" class="rounded bg-[#dfb64a] px-6 py-3.5 text-sm font-semibold text-[#07070a] hover:bg-[#f3d27a] transition">
-          Iniciar Conversa com o Agente →
-        </a>
-        <a href="#contraste" class="rounded border border-[#dfb64a]/40 bg-[#101117]/80 px-6 py-3.5 text-sm font-medium text-[#f3d27a] hover:border-[#f3d27a] transition">
-          Ver Infra vs. Ausência de Infra
-        </a>
-      </div>
-
-      <div class="mt-16 grid grid-cols-1 gap-6 border-t border-amber-400/15 pt-10 sm:grid-cols-3">
-        <div class="pearl-card rounded-xl p-6 transition">
-          <div class="font-mono-tech text-lg font-semibold text-[#f3d27a]">18h às 08h + Feriados</div>
-          <p class="mt-2 text-sm leading-relaxed text-[#cbb067]">
-            Sem infraestrutura, o lead noturno ou de feriado espera na fila e esfria. Com ela, o agente responde e conduz na hora.
-          </p>
-        </div>
-        <div class="pearl-card rounded-xl p-6 transition">
-          <div class="font-mono-tech text-lg font-semibold text-[#f3d27a]">Funis Subnichados</div>
-          <p class="mt-2 text-sm leading-relaxed text-[#cbb067]">
-            Sem funis subnichados, o tráfego pago cai num funil genérico. Com eles, cada perfil entra no caminho certo antes da escala.
-          </p>
-        </div>
-        <div class="pearl-card rounded-xl p-6 transition">
-          <div class="font-mono-tech text-lg font-semibold text-[#f3d27a]">Ticket &amp; Follow-up</div>
-          <p class="mt-2 text-sm leading-relaxed text-[#cbb067]">
-            Agente fechando vendas com aumento de ticket e follow-up ativo de alta recorrência ou baixa cadência.
-          </p>
+              <!-- Ação Direta por Setor no WhatsApp (69981087781) com Rastreamento Ativo -->
+              <div class="md:col-span-2 rounded border border-sky-400/30 bg-surface p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div>
+                  <div class="text-[11px] font-semibold uppercase tracking-[0.18em] text-sky-400 mb-1">
+                    CANAL DIRETO DO SETOR • (69) 98108-7781
+                  </div>
+                  <p id="sector-wa-helper" class="text-xs sm:text-sm text-neutral-300">
+                    Abre o WhatsApp com o setor selecionado, código de referência e origem UTM rastreada.
+                  </p>
+                </div>
+                <a
+                  id="sector-whatsapp-btn"
+                  href="https://wa.me/5569981087781"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center justify-center gap-2.5 shrink-0 rounded bg-sky-400 px-5 py-3 text-xs font-bold uppercase tracking-[0.15em] text-void hover:bg-sky-300 transition-colors"
+                >
+                  <span id="sector-whatsapp-label">Chamar Setor no WhatsApp</span>
+                  <span aria-hidden="true">→</span>
+                </a>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- INFRAESTRUTURA VS AUSENCIA DE INFRAESTRUTURA -->
-  <section id="contraste" class="border-b border-amber-400/15 py-20">
-    <div class="mx-auto max-w-6xl px-6">
-      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#dfb64a]">// Tese Central · Spa.Scale</span>
-      <h2 class="mt-3 max-w-3xl font-gold-display text-2xl font-semibold tracking-wide text-[#f3d27a] md:text-4xl">
-        Infraestrutura vs. ausência de infraestrutura
-      </h2>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[#cbb067]">
-        Veja o que acontece na prática quando uma empresa opera sem base estruturada em comparação a ter um sistema coordenado sob medida.
-      </p>
-
-      <div class="mt-12 grid grid-cols-1 gap-8 md:grid-cols-2">
-        <!-- AUSENCIA DE INFRAESTRUTURA -->
-        <div class="pearl-card rounded-xl p-8 transition">
-          <div class="font-mono-tech text-xs uppercase tracking-wider text-[#b59238]">CENÁRIO A // AUSÊNCIA DE INFRAESTRUTURA</div>
-          <h3 class="mt-3 font-gold-display text-xl font-semibold text-[#e6c56b]">
-            O que se perde sem arquitetura
-          </h3>
-          <ul class="mt-5 space-y-4 text-sm leading-relaxed text-[#c4aa63]">
-            <li>
-              <strong class="text-[#f3d27a]">Perda das 18h às 08h e feriados:</strong> mensagens acumuladas fora do horário comercial esfriam enquanto a equipe está fora.
-            </li>
-            <li>
-              <strong class="text-[#f3d27a]">Falta de funis subnichados:</strong> tráfego pago entra sem filtro de intenção, misturando curioso com comprador real.
-            </li>
-            <li>
-              <strong class="text-[#f3d27a]">Setores desconectados:</strong> cada área opera solta, com retrabalho, cobrança interna e ninguém assumindo o seu ponto exato.
-            </li>
-            <li>
-              <strong class="text-[#f3d27a]">Follow-up abandonado:</strong> sem cadência automática, oportunidades de alta recorrência ou baixa cadência se perdem no caminho.
-            </li>
-          </ul>
+    <!-- 3. COMPARADOR LEVE DE ESTADO OPERACIONAL (FUNDO CLARO / ALTO CONTRASTE) -->
+<!-- ... existing code ... -->
+              <div class="md:col-span-3 flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-2">
+                <div class="space-y-1">
+                  <p id="diagnostic-feedback" class="text-xs sm:text-sm text-neutral-400" role="status" aria-live="polite">
+                    Preencha os campos para registrar o escopo inicial do diagnóstico.
+                  </p>
+                  <p id="diagnostic-tracking-meta" class="text-xs font-mono text-neutral-500">
+                    Código da sessão: aguardando geração • Origem: verificando UTMs
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center gap-3 shrink-0">
+                  <a
+                    id="diagnostic-whatsapp-link"
+                    href="https://wa.me/5569981087781"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="inline-flex items-center justify-center rounded border border-white/25 bg-panel px-5 py-3 text-xs font-bold uppercase tracking-[0.15em] text-white hover:border-sky-400 hover:text-sky-300 transition-colors"
+                  >
+                    Enviar no WhatsApp (69981087781) →
+                  </a>
+                  <button
+                    type="submit"
+                    class="inline-flex items-center justify-center rounded bg-sky-400 px-6 py-3 text-xs font-bold uppercase tracking-[0.16em] text-void hover:bg-sky-300 transition-colors cursor-pointer"
+                  >
+                    Registrar Solicitação
+                  </button>
+                </div>
+              </div>
+            </form>
+          </div>
         </div>
 
-        <!-- COM INFRAESTRUTURA SPA.SCALE -->
-        <div class="pearl-card rounded-xl p-8 transition">
-          <div class="font-mono-tech text-xs uppercase tracking-wider text-[#f3d27a]">CENÁRIO B // INFRAESTRUTURA SPA.SCALE</div>
-          <h3 class="mt-3 font-gold-display text-xl font-semibold text-[#f3d27a]">
-            O que passa a operar com sistema
-          </h3>
-          <ul class="mt-5 space-y-4 text-sm leading-relaxed text-[#dec379]">
-            <li>
-              <strong class="text-[#f7e29c]">Cobertura contínua 24/7:</strong> triagem, qualificação e fechamento ativos inclusive das 18h às 08h, fins de semana e feriados.
-            </li>
-            <li>
-              <strong class="text-[#f7e29c]">Casa pronta para tráfego pago:</strong> funis subnichados e rastreamento alinhados antes de acelerar o investimento em mídia.
-            </li>
-            <li>
-              <strong class="text-[#f7e29c]">Conexão limpa entre setores:</strong> cada setor faz o seu papel no fluxo, sem atrito nem sobreposição de tarefas.
-            </li>
-            <li>
-              <strong class="text-[#f7e29c]">Aumento de ticket e cadência:</strong> agente conduz o fechamento expandindo o ticket e mantém o follow-up em ciclos curtos ou longos.
-            </li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
+        <!-- Linha Final do Rodapé -->
+<!-- ... existing code ... -->
+      const sectorTabs = document.querySelectorAll('.sector-tab');
+      const sectorPanel = document.getElementById('painel-setor');
+      const elCode = document.getElementById('sector-code');
+      const elTitle = document.getElementById('sector-title');
+      const elFunction = document.getElementById('sector-function');
+      const elMetric = document.getElementById('sector-metric');
+      const elBottleneck = document.getElementById('sector-bottleneck');
+      const elConnection = document.getElementById('sector-connection');
+      const elRoute = document.getElementById('sector-route');
+      const sectorWaBtn = document.getElementById('sector-whatsapp-btn');
+      const sectorWaLabel = document.getElementById('sector-whatsapp-label');
+      const diagWaLink = document.getElementById('diagnostic-whatsapp-link');
+      const diagTrackingMeta = document.getElementById('diagnostic-tracking-meta');
 
-  <!-- ENGENHARIA E SETORES -->
-  <section id="engenharia" class="border-b border-amber-400/15 py-20">
-    <div class="mx-auto max-w-6xl px-6">
-      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#dfb64a]">// Arquitetura &amp; Setores</span>
-      <h2 class="mt-3 max-w-3xl font-gold-display text-2xl font-semibold tracking-wide text-[#f3d27a] md:text-4xl">
-        Cada setor fazendo o seu com agente fechando e expandindo ticket
-      </h2>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[#cbb067]">
-        A Spa.Scale organiza a entrada, a conversa e o pós-venda para que nenhuma etapa dependa de improviso ou de cobrar colega.
-      </p>
+      // -----------------------------------------------------------------------
+      // RASTREAMENTO AUTOMÁTICO (UTM, CLICK IDS, POSIÇÃO, SESSÃO E CÓDIGO SYN)
+      // -----------------------------------------------------------------------
+      const WHATSAPP_NUMBER = '5569981087781';
+      const TRACKING_KEYS = [
+        'utm_source',
+        'utm_medium',
+        'utm_campaign',
+        'utm_content',
+        'utm_term',
+        'fbclid',
+        'gclid',
+        'pos',
+      ];
 
-      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-        <div class="pearl-card rounded-xl p-7 transition">
-          <div class="font-mono-tech text-xs text-[#dfb64a]">01 // CAPTAÇÃO SUBNICHADA</div>
-          <h3 class="mt-3 font-gold-display text-lg font-semibold text-[#f3d27a]">Funis &amp; Casa para Tráfego Pago</h3>
-          <p class="mt-3 text-sm leading-relaxed text-[#cbb067]">
-            Direciona o lead por subnicho e necessidade real, preparando a base para o tráfego pago converter com mais eficiência.
-          </p>
-        </div>
+      let currentSectorKey = 'aquisicao';
+      let lastDiagnosticPayload = null;
 
-        <div class="pearl-card rounded-xl p-7 transition">
-          <div class="font-mono-tech text-xs text-[#dfb64a]">02 // FECHAMENTO &amp; TICKET</div>
-          <h3 class="mt-3 font-gold-display text-lg font-semibold text-[#f3d27a]">Agente com Aumento de Ticket</h3>
-          <p class="mt-3 text-sm leading-relaxed text-[#cbb067]">
-            Atua no atendimento e no fechamento comercial, apresentando upgrades, complementos e planos que elevam o ticket médio.
-          </p>
-        </div>
+      function generateSynCode() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let suffix = '';
+        for (let i = 0; i < 4; i += 1) {
+          suffix += chars.charAt(Math.floor(Math.random() * chars.length));
+        }
+        return `SYN-${suffix}`;
+      }
 
-        <div class="pearl-card rounded-xl p-7 transition">
-          <div class="font-mono-tech text-xs text-[#dfb64a]">03 // CADÊNCIA &amp; AUTONOMIA</div>
-          <h3 class="mt-3 font-gold-display text-lg font-semibold text-[#f3d27a]">Follow-up Curto e Longo</h3>
-          <p class="mt-3 text-sm leading-relaxed text-[#cbb067]">
-            Sustenta follow-up de alta recorrência ou baixa cadência enquanto entrega cada demanda pronta ao setor correspondente.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+      function captureAndPersistTracking() {
+        const tracking = {};
+        let urlParams = null;
 
-  <!-- EXEMPLOS SOB MEDIDA -->
-  <section id="exemplos" class="border-b border-amber-400/15 py-20">
-    <div class="mx-auto max-w-6xl px-6">
-      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#dfb64a]">// Exemplos Práticos · Sob Medida</span>
-      <h2 class="mt-3 max-w-3xl font-gold-display text-2xl font-semibold tracking-wide text-[#f3d27a] md:text-4xl">
-        Alta recorrência e baixa cadência em operações reais
-      </h2>
-      <p class="mt-4 max-w-3xl text-base leading-relaxed text-[#cbb067]">
-        Estes exemplos ilustram como a infraestrutura se adapta a diferentes ciclos de venda — <strong class="font-semibold text-[#f7e29c]">cada operação é montada sob medida</strong> para o seu negócio.
-      </p>
+        try {
+          urlParams = new URLSearchParams(window.location.search);
+        } catch (err) {
+          urlParams = null;
+        }
 
-      <div class="mt-12 grid grid-cols-1 gap-6 md:grid-cols-3">
-        <div class="pearl-card rounded-xl p-7 transition">
-          <div class="font-mono-tech text-xs text-[#dfb64a]">EXEMPLO · BAIXA CADÊNCIA</div>
-          <h3 class="mt-2 font-gold-display text-xl font-semibold text-[#f3d27a]">Imobiliárias</h3>
-          <p class="mt-3 text-sm leading-relaxed text-[#cbb067]">
-            Funis por perfil de imóvel, atendimento imediato fora do expediente e follow-up contínuo durante ciclos longos de decisão e crédito.
-          </p>
-        </div>
+        TRACKING_KEYS.forEach((key) => {
+          let value = '';
+          if (urlParams) {
+            const fromUrl = urlParams.get(key);
+            if (fromUrl && fromUrl.trim() !== '') {
+              value = fromUrl.trim();
+            }
+          }
 
-        <div class="pearl-card rounded-xl p-7 transition">
-          <div class="font-mono-tech text-xs text-[#dfb64a]">EXEMPLO · RECORRÊNCIA &amp; TICKET</div>
-          <h3 class="mt-2 font-gold-display text-xl font-semibold text-[#f3d27a]">Seguradoras</h3>
-          <p class="mt-3 text-sm leading-relaxed text-[#cbb067]">
-            Cotação ágil 24/7, fechamento com aumento de ticket em coberturas adicionais e régua automática de renovação e expansão.
-          </p>
-        </div>
+          if (!value) {
+            try {
+              const saved = sessionStorage.getItem(`synaptyca_${key}`);
+              if (saved) value = saved;
+            } catch (err) {
+              // Ignora restrição de armazenamento de sessão
+            }
+          } else {
+            try {
+              sessionStorage.setItem(`synaptyca_${key}`, value);
+            } catch (err) {
+              // Ignora restrição de armazenamento de sessão
+            }
+          }
 
-        <div class="pearl-card rounded-xl p-7 transition">
-          <div class="font-mono-tech text-xs text-[#dfb64a]">EXEMPLO · GIRO &amp; RECOMPRA</div>
-          <h3 class="mt-2 font-gold-display text-xl font-semibold text-[#f3d27a]">Garagens</h3>
-          <p class="mt-3 text-sm leading-relaxed text-[#cbb067]">
-            Triagem de propostas e trocas à noite e em feriados, fechamento com aumento de ticket em serviços/garantias e follow-up de recompra.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+          if (value) {
+            tracking[key] = value;
+          }
+        });
 
-  <!-- PASSO A PASSO DE INSTALACAO -->
-  <section id="instalacao" class="border-b border-amber-400/15 py-20">
-    <div class="mx-auto max-w-6xl px-6">
-      <span class="font-mono-tech text-xs uppercase tracking-widest text-[#dfb64a]">// Passo a Passo Definido</span>
-      <h2 class="mt-3 max-w-3xl font-gold-display text-2xl font-semibold tracking-wide text-[#f3d27a] md:text-4xl">
-        Tecnologia com passo a passo definido para instalação
-      </h2>
-      <p class="mt-4 max-w-2xl text-base leading-relaxed text-[#cbb067]">
-        Embora cada operação seja montada sob medida, a instalação segue etapas técnicas claras do início ao go-live.
-      </p>
+        let refCode = '';
+        try {
+          refCode = sessionStorage.getItem('synaptyca_ref_code') || '';
+          if (!refCode) {
+            refCode = generateSynCode();
+            sessionStorage.setItem('synaptyca_ref_code', refCode);
+          }
+        } catch (err) {
+          refCode = generateSynCode();
+        }
 
-      <div class="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4">
-        <div class="pearl-card rounded-xl p-6 transition">
-          <div class="font-mono-tech text-xs text-[#dfb64a]">PASSO 01</div>
-          <h3 class="mt-2 font-gold-display text-base font-semibold text-[#f3d27a]">Diagnóstico Sob Medida</h3>
-          <p class="mt-2 text-sm leading-relaxed text-[#cbb067]">
-            Mapeamos perdas das 18h às 08h e feriados, fronteiras entre setores e base para tráfego pago.
-          </p>
-        </div>
+        return { params: tracking, refCode };
+      }
 
-        <div class="pearl-card rounded-xl p-6 transition">
-          <div class="font-mono-tech text-xs text-[#dfb64a]">PASSO 02</div>
-          <h3 class="mt-2 font-gold-display text-base font-semibold text-[#f3d27a]">Funis Subnichados</h3>
-          <p class="mt-2 text-sm leading-relaxed text-[#cbb067]">
-            Estruturamos os funis por subnicho e deixamos a casa pronta para tráfego pago.
-          </p>
-        </div>
+      const sessionTracking = captureAndPersistTracking();
 
-        <div class="pearl-card rounded-xl p-6 transition">
-          <div class="font-mono-tech text-xs text-[#dfb64a]">PASSO 03</div>
-          <h3 class="mt-2 font-gold-display text-base font-semibold text-[#f3d27a]">Agente &amp; Follow-up</h3>
-          <p class="mt-2 text-sm leading-relaxed text-[#cbb067]">
-            Configuramos o agente para fechar com aumento de ticket e rodar follow-up recorrente ou espaçado.
-          </p>
-        </div>
+      function formatTrackingLine(trackingObj) {
+        const entries = Object.entries(trackingObj.params || {});
+        const paramsText = entries.length > 0
+          ? entries.map(([k, v]) => `${k}=${v}`).join(' | ')
+          : 'direto / sem parâmetros UTM';
+        return `${paramsText} | ref=${trackingObj.refCode}`;
+      }
 
-        <div class="pearl-card rounded-xl p-6 transition">
-          <div class="font-mono-tech text-xs text-[#dfb64a]">PASSO 04</div>
-          <h3 class="mt-2 font-gold-display text-base font-semibold text-[#f3d27a]">Ativação Coordenada</h3>
-          <p class="mt-2 text-sm leading-relaxed text-[#cbb067]">
-            Integramos as etapas à operação e colocamos a infraestrutura em funcionamento.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
+      function buildWhatsAppMessage({ sectorTitle, diagnosticData }) {
+        const trackingSummary = formatTrackingLine(sessionTracking);
+        const lines = [
+          'Olá, vim pela arquitetura da SYNAPTYCA.',
+          `Setor selecionado: ${sectorTitle}`,
+          `Código de rastreio: ${sessionTracking.refCode}`,
+          `Origem / UTM: ${trackingSummary}`,
+        ];
 
-  <!-- CTA UNICA PARA O AGENTE -->
-  <section id="acao" class="py-24">
-    <div class="mx-auto max-w-4xl px-6">
-      <div class="pearl-card rounded-2xl p-8 md:p-12 text-center md:text-left">
-        <span class="font-mono-tech text-xs uppercase tracking-widest text-[#dfb64a]">// Condução Direta · Agente Spa.Scale</span>
-        <h2 class="mt-3 font-gold-display text-2xl font-semibold tracking-wide text-[#f3d27a] md:text-4xl">
-          O agente assume a leitura do cenário a partir da primeira mensagem
-        </h2>
-        <p class="mt-4 max-w-2xl text-base leading-relaxed text-[#cbb067]">
-          Sem menu engessado: você entra na conversa sabendo o que quer estruturar, e o agente conduz a qualificação, o contexto da sua operação e o direcionamento do escopo sob medida.
-        </p>
+        if (diagnosticData) {
+          lines.push(`Empresa/Setor: ${diagnosticData.empresa}`);
+          lines.push(`Gargalo principal: ${diagnosticData.gargalo}`);
+          lines.push(`Contato informado: ${diagnosticData.contato}`);
+        }
 
-        <div class="mt-8">
-          <a
-            href="https://wa.me/5569981087781?text=Ol%C3%A1%2C%20quero%20estruturar%20a%20infraestrutura%20sob%20medida%20da%20Spa.Scale%20na%20minha%20opera%C3%A7%C3%A3o."
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center justify-center rounded bg-[#dfb64a] px-7 py-4 text-sm font-semibold text-[#07070a] hover:bg-[#f3d27a] transition"
-          >
-            Chamar no WhatsApp →
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
+        return lines.join('\n');
+      }
 
-  <!-- RODAPE -->
-  <footer class="border-t border-amber-400/15 py-8">
-    <div class="mx-auto flex max-w-6xl flex-col items-center justify-between gap-4 px-6 text-xs text-[#b59238] sm:flex-row">
-      <div class="font-mono-tech">Spa.Scale // Infraestrutura vs. Ausência de Infraestrutura</div>
-      <div>WhatsApp: +55 69 98108-7781</div>
-    </div>
-  </footer>
+      function buildWhatsAppUrl(options) {
+        const message = buildWhatsAppMessage(options);
+        return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      }
 
+      function syncTrackingLinks() {
+        const activeSectorTitle = (sectorData[currentSectorKey] && sectorData[currentSectorKey].title) || 'Aquisição & Tráfego Pago';
+
+        if (sectorWaBtn) {
+          sectorWaBtn.setAttribute(
+            'href',
+            buildWhatsAppUrl({ sectorTitle: activeSectorTitle, diagnosticData: lastDiagnosticPayload })
+          );
+        }
+
+        if (sectorWaLabel) {
+          sectorWaLabel.textContent = `WhatsApp Setor (${activeSectorTitle})`;
+        }
+
+        if (diagWaLink) {
+          diagWaLink.setAttribute(
+            'href',
+            buildWhatsAppUrl({ sectorTitle: activeSectorTitle, diagnosticData: lastDiagnosticPayload })
+          );
+        }
+
+        if (diagTrackingMeta) {
+          diagTrackingMeta.textContent = `Rastreio ativo: ${formatTrackingLine(sessionTracking)} • Setor: ${activeSectorTitle}`;
+        }
+      }
+
+      if (sectorWaBtn) {
+        sectorWaBtn.addEventListener('click', () => {
+          syncTrackingLinks();
+        });
+      }
+
+      if (diagWaLink) {
+        diagWaLink.addEventListener('click', () => {
+          syncTrackingLinks();
+        });
+      }
+
+      function applySector(sectorKey) {
+        const item = sectorData[sectorKey];
+        if (!item) return;
+        currentSectorKey = sectorKey;
+
+        // Atualiza aparência e acessibilidade das abas
+        sectorTabs.forEach((tab) => {
+          const isSelected = tab.dataset.sector === sectorKey;
+          tab.setAttribute('aria-selected', String(isSelected));
+          const topLabel = tab.querySelector('div');
+
+          if (isSelected) {
+            tab.classList.remove('border-white/10', 'bg-void/60');
+            tab.classList.add('border-sky-400', 'bg-panel');
+            if (topLabel) {
+              topLabel.classList.remove('text-neutral-400');
+              topLabel.classList.add('text-sky-400');
+            }
+          } else {
+            tab.classList.remove('border-sky-400', 'bg-panel');
+            tab.classList.add('border-white/10', 'bg-void/60');
+            if (topLabel) {
+              topLabel.classList.remove('text-sky-400');
+              topLabel.classList.add('text-neutral-400');
+            }
+          }
+        });
+
+        const updateText = () => {
+          if (elCode) elCode.textContent = item.code;
+          if (elTitle) elTitle.textContent = item.title;
+          if (elFunction) elFunction.textContent = item.functionText;
+          if (elMetric) elMetric.textContent = item.metric;
+          if (elBottleneck) elBottleneck.textContent = item.bottleneck;
+          if (elConnection) elConnection.textContent = item.connection;
+          if (elRoute) elRoute.textContent = item.route;
+          if (sectorPanel) sectorPanel.setAttribute('aria-labelledby', `tab-${sectorKey}`);
+          syncTrackingLinks();
+        };
+
+        if (sectorPanel && !prefersReducedMotion) {
+          sectorPanel.classList.add('is-swapping');
+          window.setTimeout(() => {
+            updateText();
+            sectorPanel.classList.remove('is-swapping');
+          }, 130);
+        } else {
+          updateText();
+        }
+      }
+
+      sectorTabs.forEach((tab) => {
+        tab.addEventListener('click', () => {
+          applySector(tab.dataset.sector);
+        });
+      });
+
+      syncTrackingLinks();
+
+      // -----------------------------------------------------------------------
+      // 3. COMPARADOR LEVE DE ESTADO OPERACIONAL
+<!-- ... existing code ... -->
+            if (!empresaVal || !contatoVal) {
+              diagnosticFeedback.textContent = 'Informe a empresa/setor e um contato direto para registrar o diagnóstico.';
+              diagnosticFeedback.className = 'text-xs sm:text-sm text-rose-400';
+              return;
+            }
+
+            const activeSectorTitle = (sectorData[currentSectorKey] && sectorData[currentSectorKey].title) || 'Aquisição & Tráfego Pago';
+            lastDiagnosticPayload = {
+              empresa: empresaVal,
+              gargalo: gargaloVal,
+              contato: contatoVal,
+            };
+
+            syncTrackingLinks();
+
+            diagnosticFeedback.textContent = `Escopo registrado para "${empresaVal}" — foco em: ${gargaloVal}. Contato: ${contatoVal} | Setor: ${activeSectorTitle} | Rastreio: ${formatTrackingLine(sessionTracking)}.`;
+            diagnosticFeedback.className = 'text-xs sm:text-sm text-sky-400';
+            diagnosticForm.reset();
+          } catch (err) {
+            diagnosticFeedback.textContent = 'Não foi possível processar o registro agora. Tente novamente.';
+            diagnosticFeedback.className = 'text-xs sm:text-sm text-rose-400';
+          }
+        });
+      }
+    })();
+  </script>
 </body>
 </html>
