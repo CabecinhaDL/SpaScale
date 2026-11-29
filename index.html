@@ -12,6 +12,10 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <style>
+    /* =========================================================================
+       ESCALA TONAL PROGRESSIVA:
+       t0 (#000000) -> t1 (#1a1c20) -> t2 (#b8bcc2) -> t3 (#ffffff)
+       ========================================================================= */
     :root {
       --font-display: 'Fraunces', Georgia, serif;
       --font-sans: 'Inter', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
@@ -26,7 +30,6 @@
       --btn-ink: #07080a;
     }
 
-    /* Escala tonal progressiva: Preto puro (#000000) -> Carvão (#1a1c20) -> Ardósia quente (#b8bcc2) -> Branco (#ffffff) */
     .t0 {
       --bg: #000000;
       --surface: #0c0e12;
@@ -224,6 +227,27 @@
       transform: translateY(4px);
     }
 
+    /* Expansão inline no mobile (<1024px) logo abaixo do setor clicado */
+    .mobile-sector-drawer {
+      display: none;
+      margin-top: 12px;
+      padding: 18px;
+      border-radius: 8px;
+      border: 1px solid var(--accent);
+      background-color: var(--surface);
+      color: var(--ink);
+    }
+
+    .mobile-sector-drawer.is-open {
+      display: block;
+    }
+
+    @media (min-width: 1024px) {
+      .mobile-sector-drawer {
+        display: none !important;
+      }
+    }
+
     @media (prefers-reduced-motion: reduce) {
       html {
         scroll-behavior: auto;
@@ -309,7 +333,6 @@
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <!-- Bloco 1 -->
           <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8">
             <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
               01 // AQUISIÇÃO E TRÁFEGO
@@ -326,7 +349,6 @@
             </div>
           </article>
 
-          <!-- Bloco 2 -->
           <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8">
             <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
               02 // COMERCIAL E TRIAGEM
@@ -343,7 +365,6 @@
             </div>
           </article>
 
-          <!-- Bloco 3 -->
           <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8">
             <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
               03 // DESCOBERTA ORGÂNICA
@@ -360,7 +381,6 @@
             </div>
           </article>
 
-          <!-- Bloco 4 -->
           <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8">
             <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
               04 // CARTEIRA E LTV
@@ -380,7 +400,7 @@
       </div>
     </section>
 
-    <!-- 3. SELETOR INTERATIVO DOS 6 SETORES OPERACIONAIS (CARVÃO / ARDÓSIA t1 -> t2) -->
+    <!-- 3. SELETOR INTERATIVO DOS 6 SETORES OPERACIONAIS -->
     <section id="setores" class="t1 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
       <div class="wrap">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -391,103 +411,127 @@
             </h2>
           </div>
           <p class="text-base text-[var(--muted)] max-w-md">
-            Cada setor abaixo carrega sua tese executiva, leitura de gargalo, solução estrutural e botão direto para o WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong> com rastreamento ativo.
+            No mobile, tocar no setor abre um bloco de reforço logo abaixo do item escolhido com CTA direto para o WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong>. No desktop, atualiza o painel completo abaixo.
           </p>
         </div>
 
         <!-- Grade com 6 Botões de Setor -->
         <div role="tablist" aria-label="Setores operacionais" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-          <button
-            type="button"
-            role="tab"
-            aria-selected="true"
-            aria-controls="painel-setor-ativo"
-            id="tab-setor-01"
-            data-sector-key="aquisicao"
-            class="sector-card-btn"
-          >
-            <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 01</span>
-            <span class="text-lg font-bold">Aquisição &amp; Tráfego Pago</span>
-            <span class="text-sm text-[var(--muted)] mt-1">CAC calibrado, busca e mídia sobre casa pronta</span>
-          </button>
+          <div class="flex flex-col">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="true"
+              aria-expanded="true"
+              aria-controls="painel-setor-ativo"
+              id="tab-setor-01"
+              data-sector-key="aquisicao"
+              class="sector-card-btn w-full"
+            >
+              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 01</span>
+              <span class="text-lg font-bold">Aquisição &amp; Tráfego Pago</span>
+              <span class="text-sm text-[var(--muted)] mt-1">CAC calibrado, busca e mídia sobre casa pronta</span>
+            </button>
+            <div id="mobile-drawer-aquisicao" data-mobile-drawer="aquisicao" class="mobile-sector-drawer is-open"></div>
+          </div>
 
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="painel-setor-ativo"
-            id="tab-setor-02"
-            data-sector-key="comercial"
-            class="sector-card-btn"
-          >
-            <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 02</span>
-            <span class="text-lg font-bold">Comercial &amp; Triagem</span>
-            <span class="text-sm text-[var(--muted)] mt-1">Qualificação 24/7, diagnóstico e fechamento</span>
-          </button>
+          <div class="flex flex-col">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-expanded="false"
+              aria-controls="painel-setor-ativo"
+              id="tab-setor-02"
+              data-sector-key="comercial"
+              class="sector-card-btn w-full"
+            >
+              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 02</span>
+              <span class="text-lg font-bold">Comercial &amp; Triagem</span>
+              <span class="text-sm text-[var(--muted)] mt-1">Qualificação 24/7, diagnóstico e fechamento</span>
+            </button>
+            <div id="mobile-drawer-comercial" data-mobile-drawer="comercial" class="mobile-sector-drawer"></div>
+          </div>
 
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="painel-setor-ativo"
-            id="tab-setor-03"
-            data-sector-key="retencao"
-            class="sector-card-btn"
-          >
-            <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 03</span>
-            <span class="text-lg font-bold">Retenção, Base &amp; LTV</span>
-            <span class="text-sm text-[var(--muted)] mt-1">Reativação de carteira, retornos e recorrência</span>
-          </button>
+          <div class="flex flex-col">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-expanded="false"
+              aria-controls="painel-setor-ativo"
+              id="tab-setor-03"
+              data-sector-key="retencao"
+              class="sector-card-btn w-full"
+            >
+              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 03</span>
+              <span class="text-lg font-bold">Retenção, Base &amp; LTV</span>
+              <span class="text-sm text-[var(--muted)] mt-1">Reativação de carteira, retornos e recorrência</span>
+            </button>
+            <div id="mobile-drawer-retencao" data-mobile-drawer="retencao" class="mobile-sector-drawer"></div>
+          </div>
 
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="painel-setor-ativo"
-            id="tab-setor-04"
-            data-sector-key="financas"
-            class="sector-card-btn"
-          >
-            <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 04</span>
-            <span class="text-lg font-bold">Operação &amp; Finanças</span>
-            <span class="text-sm text-[var(--muted)] mt-1">Controle de custo fixo, margem e capacidade</span>
-          </button>
+          <div class="flex flex-col">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-expanded="false"
+              aria-controls="painel-setor-ativo"
+              id="tab-setor-04"
+              data-sector-key="financas"
+              class="sector-card-btn w-full"
+            >
+              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 04</span>
+              <span class="text-lg font-bold">Operação &amp; Finanças</span>
+              <span class="text-sm text-[var(--muted)] mt-1">Controle de custo fixo, margem e capacidade</span>
+            </button>
+            <div id="mobile-drawer-financas" data-mobile-drawer="financas" class="mobile-sector-drawer"></div>
+          </div>
 
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="painel-setor-ativo"
-            id="tab-setor-05"
-            data-sector-key="b2b"
-            class="sector-card-btn"
-          >
-            <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 05</span>
-            <span class="text-lg font-bold">Operação B2B</span>
-            <span class="text-sm text-[var(--muted)] mt-1">Contratos, indústria, distribuição e contas recorrentes</span>
-          </button>
+          <div class="flex flex-col">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-expanded="false"
+              aria-controls="painel-setor-ativo"
+              id="tab-setor-05"
+              data-sector-key="b2b"
+              class="sector-card-btn w-full"
+            >
+              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 05</span>
+              <span class="text-lg font-bold">Operação B2B</span>
+              <span class="text-sm text-[var(--muted)] mt-1">Contratos, indústria, distribuição e contas recorrentes</span>
+            </button>
+            <div id="mobile-drawer-b2b" data-mobile-drawer="b2b" class="mobile-sector-drawer"></div>
+          </div>
 
-          <button
-            type="button"
-            role="tab"
-            aria-selected="false"
-            aria-controls="painel-setor-ativo"
-            id="tab-setor-06"
-            data-sector-key="b2c"
-            class="sector-card-btn"
-          >
-            <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 06</span>
-            <span class="text-lg font-bold">Operação B2C</span>
-            <span class="text-sm text-[var(--muted)] mt-1">Clínicas, estética, odonto, agenda e recorrência</span>
-          </button>
+          <div class="flex flex-col">
+            <button
+              type="button"
+              role="tab"
+              aria-selected="false"
+              aria-expanded="false"
+              aria-controls="painel-setor-ativo"
+              id="tab-setor-06"
+              data-sector-key="b2c"
+              class="sector-card-btn w-full"
+            >
+              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 06</span>
+              <span class="text-lg font-bold">Operação B2C</span>
+              <span class="text-sm text-[var(--muted)] mt-1">Clínicas, estética, odonto, agenda e recorrência</span>
+            </button>
+            <div id="mobile-drawer-b2c" data-mobile-drawer="b2c" class="mobile-sector-drawer"></div>
+          </div>
         </div>
 
-        <!-- Painel Detalhado do Setor Selecionado -->
+        <!-- Painel Detalhado do Setor Selecionado (Desktop) -->
         <div
           id="painel-setor-ativo"
           role="tabpanel"
           aria-labelledby="tab-setor-01"
-          class="panel-fade rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-10"
+          class="panel-fade hidden lg:block rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-10"
         >
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-5 lg:border-r lg:border-[var(--line)] lg:pr-8">
@@ -497,8 +541,11 @@
               <h3 id="sec-title" class="font-editorial text-3xl sm:text-4xl mb-4">
                 Aquisição &amp; Tráfego Pago
               </h3>
-              <p id="sec-thesis" class="text-base text-[var(--muted)] mb-6">
+              <p id="sec-thesis" class="text-base text-[var(--muted)] mb-4">
                 Transforma mídia paga e busca orgânica em motor previsível de entrada, calibrado pela relação real entre custo de aquisição e valor acumulado do cliente.
+              </p>
+              <p id="sec-reinforcement" class="text-sm font-medium text-[var(--ink)] mb-6">
+                Reforço de consciência: antes de aumentar verba de anúncio, a operação precisa de destino coerente e critério de entrada.
               </p>
               <div class="rounded border border-[var(--line)] p-4">
                 <div class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] mb-1">
@@ -569,7 +616,6 @@
         </p>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <!-- Card B2B -->
           <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 sm:p-10 flex flex-col justify-between">
             <div>
               <div class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
@@ -599,7 +645,6 @@
             </a>
           </article>
 
-          <!-- Card B2C -->
           <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 sm:p-10 flex flex-col justify-between">
             <div>
               <div class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
@@ -659,7 +704,6 @@
             </div>
           </div>
 
-          <!-- Painel transparente de rastreio ativo -->
           <aside class="lg:col-span-5 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-7">
             <div class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">
               TELEMETRIA DE ORIGEM • ATIVA
@@ -717,19 +761,18 @@
         'pos'
       ];
 
-      // Atualiza ano corrente
       var anoEl = document.getElementById('ano-corrente');
       if (anoEl) {
         anoEl.textContent = String(new Date().getFullYear());
       }
 
-      // 1. Base de dados dos 6 setores operacionais
       var SECTORS = {
         aquisicao: {
           tabId: 'tab-setor-01',
           code: 'SETOR 01 // AQUISIÇÃO E TRÁFEGO PAGO',
           title: 'Aquisição & Tráfego Pago',
           thesis: 'Transforma mídia paga e busca orgânica em motor previsível de entrada, calibrado pela relação real entre custo de aquisição e valor acumulado do cliente.',
+          reinforcement: 'Reforço de consciência: antes de aumentar verba de anúncio, a operação precisa de destino coerente e critério de entrada. Tráfego sem estrutura acelera perda de margem; tráfego sobre casa pronta transforma intenção em pipeline previsível.',
           bottleneck: 'Investir em tráfego sem funil estruturado e sem leitura de LTV faz a empresa pagar caro por cliques desqualificados e depender de sorte no fechamento.',
           solution: 'Alinhamos oferta, indexação semântica e triagem automatizada antes de escalar mídia, garantindo previsibilidade de entrada e controle de CAC.',
           route: 'Busca & Mídia → Destino Semântico → Triagem → Comercial & LTV'
@@ -739,6 +782,7 @@
           code: 'SETOR 02 // COMERCIAL E TRIAGEM',
           title: 'Comercial & Triagem',
           thesis: 'Elimina o gargalo entre a chegada do contato e a proposta, organizando diagnóstico, prioridade e velocidade de resposta 24 horas por dia.',
+          reinforcement: 'Reforço de consciência: quando o comercial atua como filtro manual e responde tarde, o lead esfria ou toma decisão com quem respondeu primeiro. Triagem estruturada devolve foco ao fechamento real e protege o tempo da equipe.',
           bottleneck: 'Vendedores gastando tempo com leads sem perfil enquanto oportunidades reais esfriam fora do horário comercial ou sem acompanhamento.',
           solution: 'Implantamos triagem comercial automatizada que filtra intenção, coleta contexto operacional e entrega o lead pronto para decisão.',
           route: 'Entrada → Filtro & Diagnóstico 24/7 → Prioridade Comercial → Fechamento'
@@ -748,6 +792,7 @@
           code: 'SETOR 03 // RETENÇÃO, BASE E LTV',
           title: 'Retenção, Base & LTV',
           thesis: 'Extrai receita da carteira já conquistada e reativa leads antigos para que a empresa não dependa apenas da primeira venda para cobrir custos.',
+          reinforcement: 'Reforço de consciência: o cliente que já confiou na sua empresa ou demonstrou interesse antes tem menor fricção e maior potencial de retorno. Sem rotina de reativação e LTV, a operação recomeça do zero todo mês.',
           bottleneck: 'Base parada sem cadência de retorno faz o custo de aquisição pesar sozinho e obriga a operação a caçar cliente novo todo mês.',
           solution: 'Ativação contínua da carteira, agendamento de retornos e ofertas de continuidade ao longo da vida útil do cliente.',
           route: 'Base & Carteira → Reativação Inteligente → Retorno / Recompra → Expansão de LTV'
@@ -757,6 +802,7 @@
           code: 'SETOR 04 // OPERAÇÃO E FINANÇAS',
           title: 'Operação & Finanças',
           thesis: 'Protege a margem líquida conectando capacidade de entrega, previsibilidade de caixa e controle rigoroso do custo fixo.',
+          reinforcement: 'Reforço de consciência: o boleto fixo roda todo dia independentemente do humor do mercado. Quando operação e finanças caminham integradas ao funil, cada decisão de escala respeita margem, capacidade real e estabilidade de caixa.',
           bottleneck: 'Custo fixo correndo todos os dias sem visibilidade de CAC, margem por canal e capacidade real de absorção da operação.',
           solution: 'Arquitetura orientada a eficiência operacional: reduz retrabalho manual, estabiliza fluxo de receita e sustenta escala com margem.',
           route: 'Capacidade & Custo Fixo → Fluxo Padronizado → Margem Líquida → Escala Segura'
@@ -766,6 +812,7 @@
           code: 'SETOR 05 // OPERAÇÃO B2B',
           title: 'Operação B2B',
           thesis: 'Estrutura aquisição e expansão para empresas que vendem contratos, projetos técnicos, distribuição ou fornecimento recorrente.',
+          reinforcement: 'Reforço de consciência: em B2B, o decisor avalia clareza técnica, confiabilidade e continuidade antes de avançar. Estruturar o fluxo reduz ciclos travados, melhora a qualidade das reuniões e consolida contratos recorrentes.',
           bottleneck: 'Ciclos comerciais travados por falta de posicionamento técnico, triagem fraca de decisores e ausência de acompanhamento pós-proposta.',
           solution: 'Páginas e indexação por vertical B2B, qualificação consultiva de contas e ativação sistemática de parceiros e compradores.',
           route: 'Demanda Corporativa → Qualificação de Decisor → Proposta Técnica → Contrato Recorrente'
@@ -775,6 +822,7 @@
           code: 'SETOR 06 // OPERAÇÃO B2C',
           title: 'Operação B2C',
           thesis: 'Maximiza ocupação de agenda e recorrência em clínicas, odontologia, estética e serviços locais onde o cliente retorna ao longo do ano.',
+          reinforcement: 'Reforço de consciência: em operações B2C e clínicas, perder retornos e deixar agenda aberta pesa tanto quanto o custo do anúncio. Organizar entrada, confirmação e recorrência eleva o aproveitamento diário sem inflar custo fixo.',
           bottleneck: 'Cadeiras e horários ociosos enquanto a recepção perde retornos da carteira e a clínica depende exclusivamente de anúncio.',
           solution: 'Agente comercial focado em extrair LTV da carteira, agendar sessões/retornos e manter o lead ativo até a conversão.',
           route: 'Intenção Local & Base → Agendamento Ativo → Sessões & Retornos → LTV Multiplicado'
@@ -783,7 +831,6 @@
 
       var activeSectorKey = 'aquisicao';
 
-      // 2. Captura e persistência de UTMs e parâmetros de origem
       function readSession(key) {
         try {
           return sessionStorage.getItem(key) || '';
@@ -844,8 +891,8 @@
         return parts.length > 0 ? parts.join(' | ') : 'direto';
       }
 
-      function getRouteLabel(routeKey) {
-        var sectorTitle = SECTORS[activeSectorKey] ? SECTORS[activeSectorKey].title : 'Aquisição & Tráfego Pago';
+      function getRouteLabel(routeKey, sectorTitleOverride) {
+        var sectorTitle = sectorTitleOverride || (SECTORS[activeSectorKey] ? SECTORS[activeSectorKey].title : 'Aquisição & Tráfego Pago');
         var labels = {
           header_direto: 'Cabeçalho Executivo (' + sectorTitle + ')',
           hero_diagnostico: 'Diagnóstico Executivo (' + sectorTitle + ')',
@@ -858,15 +905,16 @@
         return labels[routeKey] || sectorTitle;
       }
 
-      function buildWhatsAppHref(routeKey) {
+      function buildTrackedHrefForSector(sectorKey, routeKey) {
         var clickRef = generateSynCode();
-        var frenteLabel = getRouteLabel(routeKey);
+        var sectorObj = SECTORS[sectorKey] || SECTORS.aquisicao;
+        var frenteLabel = getRouteLabel(routeKey, sectorObj.title);
         var originText = formatOriginString();
 
         var introByRoute = {
           operacao_b2b: 'Olá, vim pela arquitetura da SYNAPTYCA. Quero estruturar nossa Operação B2B (aquisição de decisores, triagem e contratos recorrentes).',
           operacao_b2c: 'Olá, vim pela arquitetura da SYNAPTYCA. Quero estruturar nossa Operação B2C (agenda, ativação de carteira e extração de LTV).',
-          setor_ativo: 'Olá, vim pela arquitetura da SYNAPTYCA. Quero diagnosticar e estruturar o setor de ' + (SECTORS[activeSectorKey] ? SECTORS[activeSectorKey].title : 'Aquisição') + '.'
+          setor_ativo: 'Olá, vim pela arquitetura da SYNAPTYCA. Quero diagnosticar e estruturar o setor de ' + sectorObj.title + '.'
         };
 
         var mainMessage = introByRoute[routeKey] ||
@@ -876,6 +924,47 @@
         var fullMessage = mainMessage + '\n\n' + metaTag;
 
         return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(fullMessage);
+      }
+
+      function buildWhatsAppHref(routeKey) {
+        return buildTrackedHrefForSector(activeSectorKey, routeKey);
+      }
+
+      function renderMobileSectorDrawer(sectorKey) {
+        var drawer = document.querySelector('[data-mobile-drawer="' + sectorKey + '"]');
+        var data = SECTORS[sectorKey];
+        if (!drawer || !data) return;
+
+        var waHref = buildTrackedHrefForSector(sectorKey, 'setor_ativo');
+        var originText = formatOriginString();
+
+        drawer.innerHTML =
+          '<div class="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[var(--accent)] mb-1.5">' + data.code + '</div>' +
+          '<h4 class="font-editorial text-2xl mb-2.5">' + data.title + '</h4>' +
+          '<p class="text-sm font-medium text-[var(--ink)] mb-3">' + data.reinforcement + '</p>' +
+          '<div class="space-y-2.5 text-sm text-[var(--muted)] border-t border-[var(--line)] pt-3 mb-4">' +
+            '<p><strong class="text-[var(--ink)]">Gargalo:</strong> ' + data.bottleneck + '</p>' +
+            '<p><strong class="text-[var(--ink)]">Solução:</strong> ' + data.solution + '</p>' +
+            '<p class="font-mono text-xs text-[var(--accent)]">' + data.route + '</p>' +
+            '<p class="font-mono text-[11px] text-[var(--muted)] break-all">Sessão: ' + sessionRef + ' | Origem: ' + originText + '</p>' +
+          '</div>' +
+          '<a href="' + waHref + '" data-wa-sector="' + sectorKey + '" target="_blank" rel="noopener noreferrer" class="btn-exec w-full">' +
+            '<span>WhatsApp • ' + data.title + '</span>' +
+            '<span aria-hidden="true">&rarr;</span>' +
+          '</a>';
+
+        var mobileWaLink = drawer.querySelector('[data-wa-sector]');
+        if (mobileWaLink) {
+          mobileWaLink.addEventListener('click', function () {
+            mobileWaLink.setAttribute('href', buildTrackedHrefForSector(sectorKey, 'setor_ativo'));
+          });
+        }
+      }
+
+      function syncAllMobileDrawers() {
+        Object.keys(SECTORS).forEach(function (key) {
+          renderMobileSectorDrawer(key);
+        });
       }
 
       function updateTelemetryAndLinks() {
@@ -893,39 +982,61 @@
           var route = btn.getAttribute('data-wa-route') || 'hero_diagnostico';
           btn.setAttribute('href', buildWhatsAppHref(route));
         });
+
+        syncAllMobileDrawers();
       }
 
-      // 3. Troca interativa entre os 6 setores
       var sectorButtons = document.querySelectorAll('[data-sector-key]');
       var panelEl = document.getElementById('painel-setor-ativo');
       var elCode = document.getElementById('sec-code');
       var elTitle = document.getElementById('sec-title');
       var elThesis = document.getElementById('sec-thesis');
+      var elReinforcement = document.getElementById('sec-reinforcement');
       var elBottleneck = document.getElementById('sec-bottleneck');
       var elSolution = document.getElementById('sec-solution');
       var elRoute = document.getElementById('sec-route');
       var elBtnLabel = document.getElementById('btn-setor-whatsapp-label');
 
-      function selectSector(sectorKey) {
+      function selectSector(sectorKey, shouldScrollMobile) {
         var data = SECTORS[sectorKey];
         if (!data) return;
         activeSectorKey = sectorKey;
 
         sectorButtons.forEach(function (btn) {
-          var isSelected = btn.getAttribute('data-sector-key') === sectorKey;
+          var key = btn.getAttribute('data-sector-key');
+          var isSelected = key === sectorKey;
           btn.setAttribute('aria-selected', String(isSelected));
+          btn.setAttribute('aria-expanded', String(isSelected));
+
+          var drawer = document.querySelector('[data-mobile-drawer="' + key + '"]');
+          if (drawer) {
+            if (isSelected) {
+              renderMobileSectorDrawer(key);
+              drawer.classList.add('is-open');
+            } else {
+              drawer.classList.remove('is-open');
+            }
+          }
         });
 
         var render = function () {
           if (elCode) elCode.textContent = data.code;
           if (elTitle) elTitle.textContent = data.title;
           if (elThesis) elThesis.textContent = data.thesis;
+          if (elReinforcement) elReinforcement.textContent = data.reinforcement;
           if (elBottleneck) elBottleneck.textContent = data.bottleneck;
           if (elSolution) elSolution.textContent = data.solution;
           if (elRoute) elRoute.textContent = data.route;
           if (elBtnLabel) elBtnLabel.textContent = 'WhatsApp • ' + data.title;
           if (panelEl) panelEl.setAttribute('aria-labelledby', data.tabId);
           updateTelemetryAndLinks();
+
+          if (shouldScrollMobile && window.innerWidth < 1024) {
+            var activeDrawer = document.querySelector('[data-mobile-drawer="' + sectorKey + '"]');
+            if (activeDrawer) {
+              activeDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+          }
         };
 
         if (panelEl) {
@@ -942,11 +1053,10 @@
       sectorButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
           var key = btn.getAttribute('data-sector-key');
-          selectSector(key);
+          selectSector(key, true);
         });
       });
 
-      // Atualiza o código SYN-XXXX fresco no momento do clique em qualquer CTA
       document.querySelectorAll('[data-wa-route]').forEach(function (btn) {
         btn.addEventListener('click', function () {
           var route = btn.getAttribute('data-wa-route') || 'hero_diagnostico';
@@ -954,7 +1064,6 @@
         });
       });
 
-      // 4. Transição tonal progressiva por rolagem (t0 preto -> t3 branco)
       function updateScrollTones() {
         var sections = [].slice.call(document.querySelectorAll('[data-tone]'));
         var totalHeight = Math.max(document.documentElement.scrollHeight, 1);
@@ -980,8 +1089,7 @@
       window.addEventListener('resize', updateScrollTones);
       window.addEventListener('scroll', updateScrollTones, { passive: true });
 
-      // Inicializa estado padrão
-      selectSector('aquisicao');
+      selectSector('aquisicao', false);
       updateTelemetryAndLinks();
     })();
   </script>
