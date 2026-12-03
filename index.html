@@ -462,11 +462,11 @@
           <div>
             <p class="eyebrow">INFRAESTRUTURA POR OPERAÇÃO • ESCOLHA SEU SEGMENTO</p>
             <h2 class="font-editorial text-3xl sm:text-5xl leading-tight max-w-3xl">
-              Toque no seu segmento para abrir a arquitetura e iniciar no WhatsApp.
+              Toque no seu segmento para abrir a explicação e o CTA no WhatsApp.
             </h2>
           </div>
           <p class="text-base text-[var(--muted)] max-w-md">
-            Cada operação recebe funis subnichados e agentes calibrados para o seu ciclo de venda — com disparo direto para o WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong>.
+            Ao tocar em qualquer segmento (como <strong class="text-[var(--ink)]">B2B</strong>), a tela rola automaticamente até a explicação completa e o botão de CTA direto para o WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong>.
           </p>
         </div>
 
@@ -561,7 +561,7 @@
               class="profile-card-btn w-full"
             >
               <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SEGMENTO 05 • EMPRESA PARA EMPRESA</span>
-              <span class="text-lg font-bold">Operações B2B</span>
+              <span class="text-lg font-bold">B2B</span>
               <span class="text-sm text-[var(--muted)] mt-1">Qualificação de decisores, coleta de escopo e reunião comercial</span>
             </button>
             <div id="mobile-drawer-b2b" data-mobile-drawer="b2b" class="mobile-profile-drawer"></div>
@@ -580,7 +580,7 @@
               class="profile-card-btn w-full"
             >
               <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SEGMENTO 06 • CONSUMIDOR FINAL</span>
-              <span class="text-lg font-bold">Operações B2C</span>
+              <span class="text-lg font-bold">B2C</span>
               <span class="text-sm text-[var(--muted)] mt-1">Alto volume triado 24/7 no WhatsApp sem fila de espera</span>
             </button>
             <div id="mobile-drawer-b2c" data-mobile-drawer="b2c" class="mobile-profile-drawer"></div>
@@ -728,7 +728,7 @@
         >
           WhatsApp (69) 98108-7781
         </a>
-        <span>&copy; <span id="ano-corrente">2027</span></span>
+        <span>&copy; <span id="ano-corrente">2026</span></span>
       </div>
     </div>
   </footer>
@@ -810,8 +810,8 @@
         b2b: {
           tabId: 'tab-prof-05',
           code: 'SEGMENTO 05 // OPERAÇÕES B2B (EMPRESA PARA EMPRESA)',
-          title: 'Operações B2B',
-          telemetryLabel: 'Operações B2B',
+          title: 'B2B',
+          telemetryLabel: 'B2B',
           summary: 'Pipeline comercial para empresas que vendem contratos, serviços recorrentes ou fornecimento técnico para outras empresas.',
           reinforcement: 'Resultado na mesa: identificação rápida do decisor, levantamento do porte/demanda e agendamento direto na agenda comercial.',
           why: 'Ciclo comercial travado por demora no primeiro contato, falta de filtro de porte da empresa compradora e perda de timing na cotação.',
@@ -823,8 +823,8 @@
         b2c: {
           tabId: 'tab-prof-06',
           code: 'SEGMENTO 06 // OPERAÇÕES B2C (CONSUMIDOR FINAL)',
-          title: 'Operações B2C',
-          telemetryLabel: 'Operações B2C',
+          title: 'B2C',
+          telemetryLabel: 'B2C',
           summary: 'Infraestrutura para negócios de atendimento direto ao consumidor que precisam absorver alto volume de mensagens sem perder conversão.',
           reinforcement: 'Resultado na mesa: resposta em segundos 24/7, separação entre curioso e comprador pronto e aceleração de giro de caixa.',
           why: 'Leads vindos de busca local ou anúncios esperando minutos ou horas por resposta e fechando com o concorrente mais rápido.',
@@ -991,7 +991,31 @@
       var elRoute = document.getElementById('prof-route');
       var elBtnLabel = document.getElementById('btn-perfil-whatsapp-label');
 
-      function selectProfile(profileKey, shouldScrollMobile) {
+      function scrollToExplanation(profileKey) {
+        var headerEl = document.querySelector('header');
+        var headerOffset = headerEl ? headerEl.getBoundingClientRect().height + 18 : 90;
+        var prefersReduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var scrollBehavior = prefersReduced ? 'auto' : 'smooth';
+
+        if (window.innerWidth >= 1024 && desktopPanel) {
+          var panelTop = desktopPanel.getBoundingClientRect().top + window.scrollY - headerOffset;
+          window.scrollTo({
+            top: Math.max(0, panelTop),
+            behavior: scrollBehavior
+          });
+        } else {
+          var activeDrawer = document.querySelector('[data-mobile-drawer="' + profileKey + '"]');
+          if (activeDrawer) {
+            var drawerTop = activeDrawer.getBoundingClientRect().top + window.scrollY - headerOffset;
+            window.scrollTo({
+              top: Math.max(0, drawerTop),
+              behavior: scrollBehavior
+            });
+          }
+        }
+      }
+
+      function selectProfile(profileKey, shouldScroll) {
         var prof = PROFILES[profileKey];
         if (!prof) return;
         activeProfileKey = profileKey;
@@ -1025,11 +1049,8 @@
           if (desktopPanel) desktopPanel.setAttribute('aria-labelledby', prof.tabId);
           refreshTelemetryAndLinks();
 
-          if (shouldScrollMobile && window.innerWidth < 1024) {
-            var activeDrawer = document.querySelector('[data-mobile-drawer="' + profileKey + '"]');
-            if (activeDrawer) {
-              activeDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-            }
+          if (shouldScroll) {
+            scrollToExplanation(profileKey);
           }
         };
 
