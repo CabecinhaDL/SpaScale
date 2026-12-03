@@ -3,13 +3,38 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>SYNAPTYCA — Arquitetura Operacional, Setores Interligados, B2B &amp; B2C</title>
-  <meta name="description" content="Arquitetura operacional para executivos e founders: controle de custo fixo, aquisição calibrada, indexação semântica, triagem comercial e extração de LTV em operações B2B e B2C." />
+  <title>SYNAPTICA // Arquitetura de Captação, Triagem IA &amp; Escala em Vendas Complexas</title>
+  <meta name="description" content="Infraestrutura comercial ponta a ponta da Synaptica: sites subnichados, Google Meu Negócio com indexação semântica e agentes de IA 24/7 no WhatsApp para Odontologia, Advocacia e Engenharia. Casa pronta para escalar com tráfego pago." />
   <meta name="theme-color" content="#000000" />
   <script src="https://cdn.tailwindcss.com"></script>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Schema.org: Indexação Semântica do Ecossistema Matriz -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "Synaptica",
+    "description": "Infraestrutura comercial de captação subnichada, indexação semântica local, agentes de triagem por IA no WhatsApp e preparação de base para escala em tráfego pago.",
+    "areaServed": {
+      "@type": "City",
+      "name": "Porto Velho",
+      "containedInPlace": {
+        "@type": "State",
+        "name": "Rondônia"
+      }
+    },
+    "knowsAbout": [
+      "Captação para Odontologia de Alto Ticket e Parceria Laboratorial",
+      "Pré-triagem Jurídica para Escritórios de Advocacia",
+      "Pipeline Comercial para Engenharia e Projetos Técnicos",
+      "Indexação Semântica Local e Google Meu Negócio",
+      "Agentes de IA para WhatsApp"
+    ]
+  }
+  </script>
 
   <style>
     /* =========================================================================
@@ -194,13 +219,13 @@
       color: var(--accent);
     }
 
-    /* Botões dos 6 setores */
-    .sector-card-btn {
+    /* Cartões de seleção de nicho */
+    .profile-card-btn {
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       text-align: left;
-      padding: 20px 22px;
+      padding: 22px 24px;
       border-radius: 8px;
       border: 1px solid var(--line);
       background-color: var(--surface);
@@ -209,11 +234,11 @@
       transition: border-color 0.2s ease, background-color 0.2s ease, transform 0.2s ease;
     }
 
-    .sector-card-btn:hover {
+    .profile-card-btn:hover {
       border-color: var(--accent);
     }
 
-    .sector-card-btn[aria-selected="true"] {
+    .profile-card-btn[aria-selected="true"] {
       border-color: var(--accent);
       box-shadow: inset 0 0 0 1px var(--accent);
     }
@@ -227,23 +252,23 @@
       transform: translateY(4px);
     }
 
-    /* Expansão inline no mobile (<1024px) logo abaixo do setor clicado */
-    .mobile-sector-drawer {
+    /* Gaveta inline mobile (<1024px) */
+    .mobile-profile-drawer {
       display: none;
       margin-top: 12px;
-      padding: 18px;
+      padding: 20px;
       border-radius: 8px;
       border: 1px solid var(--accent);
       background-color: var(--surface);
       color: var(--ink);
     }
 
-    .mobile-sector-drawer.is-open {
+    .mobile-profile-drawer.is-open {
       display: block;
     }
 
     @media (min-width: 1024px) {
-      .mobile-sector-drawer {
+      .mobile-profile-drawer {
         display: none !important;
       }
     }
@@ -260,22 +285,22 @@
 </head>
 
 <body>
-  <!-- Cabeçalho Institucional -->
+  <!-- Cabeçalho -->
   <header class="t0 border-b border-[var(--line)] sticky top-0 z-40" data-tone>
     <div class="wrap flex flex-wrap items-center justify-between gap-4 py-4">
       <a href="#topo" class="flex items-center gap-3 no-underline">
         <span class="inline-block h-2.5 w-2.5 rounded-sm bg-[var(--accent)]" aria-hidden="true"></span>
-        <span class="text-base font-bold tracking-[0.22em] uppercase">SYNAPTYCA</span>
+        <span class="text-base font-bold tracking-[0.22em] uppercase">SYNAPTICA</span>
         <span class="hidden sm:inline-block text-xs font-medium tracking-widest text-[var(--muted)] border-l border-[var(--line)] pl-3">
-          SPA.div // M7 Equity
+          Infraestrutura &amp; Triagem IA
         </span>
       </a>
 
       <nav aria-label="Navegação principal" class="hidden md:flex items-center gap-7 text-xs font-semibold uppercase tracking-[0.16em]">
-        <a href="#gargalos" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">Gargalos &amp; Solução</a>
-        <a href="#setores" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">6 Setores</a>
-        <a href="#canais-b2b-b2c" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">B2B &amp; B2C</a>
-        <a href="#diagnostico" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">Diagnóstico</a>
+        <a href="#frentes" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">Frentes Complexas</a>
+        <a href="#motor" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">Motor de 4 Camadas</a>
+        <a href="#diagnostico-nicho" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">Selecionar Nicho</a>
+        <a href="#fechamento" class="text-[var(--muted)] hover:text-[var(--ink)] no-underline">Diagnóstico</a>
       </nav>
 
       <a
@@ -285,154 +310,232 @@
         rel="noopener noreferrer"
         class="btn-exec !min-h-[44px] !py-2.5 !px-4 !text-xs"
       >
-        WhatsApp Executivo
+        Chamar no WhatsApp
       </a>
     </div>
   </header>
 
   <main id="topo">
-    <!-- 1. ABERTURA EXECUTIVA / FOUNDER-TO-FOUNDER (PRETO PURO t0) -->
+    <!-- 1. HERO EDITORIAL (PRETO PURO t0) -->
     <section class="t0 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
       <div class="wrap">
-        <p class="eyebrow">ARQUITETURA OPERACIONAL • EXECUTIVOS &amp; FOUNDERS</p>
+        <p class="eyebrow">INFRAESTRUTURA COMERCIAL • VENDAS COMPLEXAS &amp; ALTO TICKET</p>
         <h1 class="font-editorial text-4xl sm:text-6xl lg:text-[4.1rem] leading-[1.08] max-w-4xl">
-          O custo fixo já dorme esperando você acordar. Rodar sem aquisição calibrada e LTV desenvolvido é o mesmo que não existir comercialmente.
+          Estruturamos a casa para captar, triar e escalar com tráfego pago.
         </h1>
         <div class="accent-rule"></div>
         <p class="text-lg sm:text-xl text-[var(--muted)] max-w-3xl mb-10">
-          Antes mesmo de a operação abrir as portas, folha, contratos e estrutura fixa já estão na conta. Escalar não é comprar clique em casa desorganizada: é conectar <strong class="text-[var(--ink)] font-semibold">aquisição, triagem comercial, indexação semântica e extração de LTV</strong> em uma arquitetura única.
+          Não vendemos post solto nem ferramenta isolada. Integramos <strong class="text-[var(--ink)] font-semibold">sites subnichados, Google Meu Negócio com indexação semântica e agentes de IA 24/7 no WhatsApp</strong> para filtrar curiosos e entregar reuniões prontas para fechamento na sua mesa.
         </p>
 
         <div class="flex flex-wrap items-center gap-4">
-          <a
-            href="https://wa.me/5569981087781"
-            data-wa-route="hero_diagnostico"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="btn-exec"
-          >
-            <span>Agendar Diagnóstico • (69) 98108-7781</span>
+          <a href="#diagnostico-nicho" class="btn-exec">
+            <span>Selecionar Minha Operação</span>
             <span aria-hidden="true">&rarr;</span>
           </a>
-          <a href="#setores" class="btn-exec-ghost">
-            <span>Inspecionar os 6 Setores</span>
+          <a href="#frentes" class="btn-exec-ghost">
+            <span>Ver Arquitetura por Nicho</span>
           </a>
         </div>
       </div>
     </section>
 
-    <!-- 2. GARGALOS OPERACIONAIS VS. ARQUITETURA SYNAPTYCA (CARVÃO t1) -->
-    <section id="gargalos" class="t1 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
+    <!-- 2. AS 3 FRENTES DE VENDAS COMPLEXAS (CARVÃO t1) -->
+    <section id="frentes" class="t1 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
       <div class="wrap">
-        <p class="eyebrow">LEITURA DE GARGALO &amp; ENGENHARIA DE RECEITA</p>
+        <p class="eyebrow">ARQUITETURA SUBNICHADA • CICLO LONGO &amp; ALTA MARGEM</p>
         <h2 class="font-editorial text-3xl sm:text-5xl leading-tight max-w-3xl mb-4">
-          Onde a margem vaza na operação — e como a arquitetura fecha cada brecha.
+          Um funil dedicado para cada perfil de decisão comercial.
         </h2>
         <p class="text-[var(--muted)] max-w-3xl mb-12">
-          Sem visão de founder para founder, o mercado vende barulho enquanto a operação absorve custo fixo. Abaixo estão os quatro gargalos estruturais e a resposta arquitetural de cada frente.
+          Operações de alto valor exigem posicionamento preciso, linguagem técnica e triagem que respeita o tempo do especialista antes mesmo de acelerar o tráfego pago.
         </p>
 
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8">
-            <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
-              01 // AQUISIÇÃO E TRÁFEGO
-            </div>
-            <h3 class="text-xl font-bold mb-3">Gargalo: Anúncio em casa desorganizada financia ruído</h3>
-            <p class="text-base text-[var(--muted)] mb-5">
-              Comprar tráfego sem oferta clara, destino preparado e critério de perfil encarece o CAC e entope o comercial de curiosos fora de aderência.
-            </p>
-            <div class="pt-4 border-t border-[var(--line)]">
-              <span class="text-xs font-bold uppercase tracking-wider text-[var(--ink)] block mb-1">Solução Synaptyca:</span>
-              <p class="text-base text-[var(--muted)]">
-                Funil bem montado antes da mídia: o tráfego pago entra como motor previsível sobre estrutura pronta para qualificar e converter.
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+          <!-- Frente 01: Odontologia -->
+          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
+                FRENTE 01 // REABILITAÇÃO ORAL
+              </div>
+              <h3 class="font-editorial text-2xl sm:text-3xl text-[var(--ink)] mb-3">
+                Odontologia &amp; Parceria Laboratorial
+              </h3>
+              <p class="text-base text-[var(--muted)] mb-6">
+                Você entra com a cadeira e a técnica clínica; nossa estrutura traz o paciente qualificado e a retaguarda protética integrada.
               </p>
+              <ul class="space-y-2.5 text-base text-[var(--muted)] mb-8 list-disc pl-5">
+                <li><strong class="text-[var(--ink)]">Captação Subnichada:</strong> sites e GMN focados em protocolos, implantes e porcelanas.</li>
+                <li><strong class="text-[var(--ink)]">Triagem Clínica 24/7:</strong> agente no WhatsApp identifica o caso e agenda direto na cadeira.</li>
+                <li><strong class="text-[var(--ink)]">Base para Tráfego Pago:</strong> casa pronta para escalar sem desperdício com curioso.</li>
+              </ul>
             </div>
+
+            <a
+              href="https://wa.me/5569981087781"
+              data-wa-route="card_odontologia"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-exec w-full"
+            >
+              <span>Aplicar na Minha Clínica</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
           </article>
 
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8">
-            <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
-              02 // COMERCIAL E TRIAGEM
-            </div>
-            <h3 class="text-xl font-bold mb-3">Gargalo: Time comercial operando como filtro manual</h3>
-            <p class="text-base text-[var(--muted)] mb-5">
-              Sem triagem automatizada e continuidade fora do horário comercial, oportunidades esfriam e o vendedor gasta energia com atendimento repetitivo.
-            </p>
-            <div class="pt-4 border-t border-[var(--line)]">
-              <span class="text-xs font-bold uppercase tracking-wider text-[var(--ink)] block mb-1">Solução Synaptyca:</span>
-              <p class="text-base text-[var(--muted)]">
-                Triagem inteligente 24/7 que diagnostica perfil, organiza prioridade e entrega o lead triado para fechamento comercial.
+          <!-- Frente 02: Advocacia -->
+          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
+                FRENTE 02 // BANCAS JURÍDICAS
+              </div>
+              <h3 class="font-editorial text-2xl sm:text-3xl text-[var(--ink)] mb-3">
+                Escritórios de Advocacia
+              </h3>
+              <p class="text-base text-[var(--muted)] mb-6">
+                Pare de perder horas filtrando consulta gratuita no WhatsApp. Receba na mesa apenas reuniões com casos reais e aderentes.
               </p>
+              <ul class="space-y-2.5 text-base text-[var(--muted)] mb-8 list-disc pl-5">
+                <li><strong class="text-[var(--ink)]">Posicionamento Semântico:</strong> sites subnichados e GMN nas áreas mais rentáveis da banca.</li>
+                <li><strong class="text-[var(--ink)]">Pré-Triagem Jurídica 24/7:</strong> agente filtra natureza da demanda, urgência e perfil.</li>
+                <li><strong class="text-[var(--ink)]">Base para Tráfego Pago:</strong> estrutura preparada para escalar com rastreio por especialidade.</li>
+              </ul>
             </div>
+
+            <a
+              href="https://wa.me/5569981087781"
+              data-wa-route="card_advocacia"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-exec w-full"
+            >
+              <span>Aplicar no Meu Escritório</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
           </article>
 
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8">
-            <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
-              03 // DESCOBERTA ORGÂNICA
-            </div>
-            <h3 class="text-xl font-bold mb-3">Gargalo: Receita refém apenas de leilão de anúncio</h3>
-            <p class="text-base text-[var(--muted)] mb-5">
-              Quando a empresa depende exclusivamente de impulso pago, cada aumento no custo por clique corrói a margem e paralisa o crescimento.
-            </p>
-            <div class="pt-4 border-t border-[var(--line)]">
-              <span class="text-xs font-bold uppercase tracking-wider text-[var(--ink)] block mb-1">Solução Synaptyca:</span>
-              <p class="text-base text-[var(--muted)]">
-                Indexação semântica e páginas especializadas por intenção para capturar demanda orgânica contínua nos buscadores e sistemas de IA.
+          <!-- Frente 03: Engenharia -->
+          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 flex flex-col justify-between">
+            <div>
+              <div class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
+                FRENTE 03 // PROJETOS TÉCNICOS
+              </div>
+              <h3 class="font-editorial text-2xl sm:text-3xl text-[var(--ink)] mb-3">
+                Engenharia &amp; Laudos Técnicos
+              </h3>
+              <p class="text-base text-[var(--muted)] mb-6">
+                Do primeiro clique na busca até o escopo técnico pronto para proposta comercial — sem deixar o cliente esfriar na cotação.
               </p>
+              <ul class="space-y-2.5 text-base text-[var(--muted)] mb-8 list-disc pl-5">
+                <li><strong class="text-[var(--ink)]">Captação Técnica:</strong> sites subnichados e GMN para obras, laudos e regularizações.</li>
+                <li><strong class="text-[var(--ink)]">Coleta de Escopo 24/7:</strong> agente levanta metragem, prazo e especificações antes da reunião.</li>
+                <li><strong class="text-[var(--ink)]">Base para Tráfego Pago:</strong> malha estruturada para escalar contratos corporativos e obras.</li>
+              </ul>
             </div>
-          </article>
 
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 sm:p-8">
-            <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
-              04 // CARTEIRA E LTV
-            </div>
-            <h3 class="text-xl font-bold mb-3">Gargalo: Base parada e venda tratada como evento único</h3>
-            <p class="text-base text-[var(--muted)] mb-5">
-              Ignorar clientes antigos, retornos e leads que já passaram pela operação obriga a empresa a recomeçar do zero todo mês para pagar o custo fixo.
-            </p>
-            <div class="pt-4 border-t border-[var(--line)]">
-              <span class="text-xs font-bold uppercase tracking-wider text-[var(--ink)] block mb-1">Solução Synaptyca:</span>
-              <p class="text-base text-[var(--muted)]">
-                Reativação contínua de base, agendamento de retornos e expansão de LTV para diluir o CAC e multiplicar a margem líquida.
-              </p>
-            </div>
+            <a
+              href="https://wa.me/5569981087781"
+              data-wa-route="card_engenharia"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-exec w-full"
+            >
+              <span>Aplicar na Minha Operação</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. SELETOR INTERATIVO DOS 6 SETORES OPERACIONAIS -->
-    <section id="setores" class="t1 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
+    <!-- 3. O MOTOR CENTRAL DE 4 CAMADAS (CARVÃO t1) -->
+    <section id="motor" class="t1 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
+      <div class="wrap">
+        <p class="eyebrow">ECOSSISTEMA MATRIZ • ENGENHARIA COMERCIAL PONTA A PONTA</p>
+        <h2 class="font-editorial text-3xl sm:text-5xl leading-tight max-w-3xl mb-4">
+          As quatro camadas que sustentam o fechamento previsível.
+        </h2>
+        <p class="text-[var(--muted)] max-w-3xl mb-12">
+          Antes de investir um real em tráfego pago, organizamos a captura, a indexação semântica e a triagem individual por frente ou vendedor.
+        </p>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7">
+            <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
+              01 // CAPTAÇÃO &amp; SEMÂNTICA
+            </div>
+            <h3 class="text-xl font-bold mb-3">Sites Subnichados + GMN</h3>
+            <p class="text-base text-[var(--muted)]">
+              Domínio da primeira busca local alinhado à intenção real de compra na sua região.
+            </p>
+          </article>
+
+          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7">
+            <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
+              02 // TRIAGEM IA 24/7
+            </div>
+            <h3 class="text-xl font-bold mb-3">Um Agente por Frente</h3>
+            <p class="text-base text-[var(--muted)]">
+              Resposta em segundos no WhatsApp qualificando escopo, urgência e capacidade de investimento.
+            </p>
+          </article>
+
+          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7">
+            <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
+              03 // MESA DE FECHAMENTO
+            </div>
+            <h3 class="text-xl font-bold mb-3">Reunião Pré-Qualificada</h3>
+            <p class="text-base text-[var(--muted)]">
+              O decisor recebe o briefing organizado e o agendamento pronto para focar apenas no fechamento.
+            </p>
+          </article>
+
+          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7">
+            <div class="text-xs font-mono font-semibold uppercase tracking-[0.18em] text-[var(--accent)] mb-3">
+              04 // TRÁFEGO PAGO
+            </div>
+            <h3 class="text-xl font-bold mb-3">Escala Sem Desperdício</h3>
+            <p class="text-base text-[var(--muted)]">
+              Com a casa arrumada e o filtro ativo, o tráfego pago multiplica demanda sem queimar verba.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. SELETOR INTERATIVO POR NICHO COM PAINEL EDITORIAL (ARDÓSIA QUENTE t2) -->
+    <section id="diagnostico-nicho" class="t2 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
       <div class="wrap">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
           <div>
-            <p class="eyebrow">ARQUITETURA POR SETOR • 6 FRENTES INTEGRADAS</p>
+            <p class="eyebrow">SELETOR POR OPERAÇÃO • DIAGNÓSTICO NO WHATSAPP</p>
             <h2 class="font-editorial text-3xl sm:text-5xl leading-tight max-w-3xl">
-              Selecione o setor para abrir o diagnóstico e acionar o canal direto.
+              Selecione sua frente para abrir o escopo e iniciar no WhatsApp.
             </h2>
           </div>
           <p class="text-base text-[var(--muted)] max-w-md">
-            No mobile, tocar no setor abre um bloco de reforço logo abaixo do item escolhido com CTA direto para o WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong>. No desktop, atualiza o painel completo abaixo.
+            Ao selecionar sua área, preparamos o contexto exato do funil e enviamos com rastreamento direto para o WhatsApp <strong class="text-[var(--ink)]">(69) 98108-7781</strong>.
           </p>
         </div>
 
-        <!-- Grade com 6 Botões de Setor -->
-        <div role="tablist" aria-label="Setores operacionais" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
+        <!-- 3 Cartões Selecionáveis -->
+        <div role="tablist" aria-label="Frentes de atuação Synaptica" class="grid grid-cols-1 lg:grid-cols-3 gap-4 mb-8">
           <div class="flex flex-col">
             <button
               type="button"
               role="tab"
               aria-selected="true"
               aria-expanded="true"
-              aria-controls="painel-setor-ativo"
-              id="tab-setor-01"
-              data-sector-key="aquisicao"
-              class="sector-card-btn w-full"
+              aria-controls="painel-perfil-ativo"
+              id="tab-prof-01"
+              data-profile-key="odontologia"
+              class="profile-card-btn w-full"
             >
-              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 01</span>
-              <span class="text-lg font-bold">Aquisição &amp; Tráfego Pago</span>
-              <span class="text-sm text-[var(--muted)] mt-1">CAC calibrado, busca e mídia sobre casa pronta</span>
+              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">FRENTE 01 • ALTO TICKET</span>
+              <span class="text-lg font-bold">Odontologia &amp; Lab</span>
+              <span class="text-sm text-[var(--muted)] mt-1">Protocolos, implantes, porcelanas e retaguarda protética</span>
             </button>
-            <div id="mobile-drawer-aquisicao" data-mobile-drawer="aquisicao" class="mobile-sector-drawer is-open"></div>
+            <div id="mobile-drawer-odontologia" data-mobile-drawer="odontologia" class="mobile-profile-drawer is-open"></div>
           </div>
 
           <div class="flex flex-col">
@@ -441,16 +544,16 @@
               role="tab"
               aria-selected="false"
               aria-expanded="false"
-              aria-controls="painel-setor-ativo"
-              id="tab-setor-02"
-              data-sector-key="comercial"
-              class="sector-card-btn w-full"
+              aria-controls="painel-perfil-ativo"
+              id="tab-prof-02"
+              data-profile-key="advocacia"
+              class="profile-card-btn w-full"
             >
-              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 02</span>
-              <span class="text-lg font-bold">Comercial &amp; Triagem</span>
-              <span class="text-sm text-[var(--muted)] mt-1">Qualificação 24/7, diagnóstico e fechamento</span>
+              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">FRENTE 02 • BANCAS</span>
+              <span class="text-lg font-bold">Escritórios de Advocacia</span>
+              <span class="text-sm text-[var(--muted)] mt-1">Busca local semântica e pré-triagem jurídica 24/7</span>
             </button>
-            <div id="mobile-drawer-comercial" data-mobile-drawer="comercial" class="mobile-sector-drawer"></div>
+            <div id="mobile-drawer-advocacia" data-mobile-drawer="advocacia" class="mobile-profile-drawer"></div>
           </div>
 
           <div class="flex flex-col">
@@ -459,100 +562,46 @@
               role="tab"
               aria-selected="false"
               aria-expanded="false"
-              aria-controls="painel-setor-ativo"
-              id="tab-setor-03"
-              data-sector-key="retencao"
-              class="sector-card-btn w-full"
+              aria-controls="painel-perfil-ativo"
+              id="tab-prof-03"
+              data-profile-key="engenharia"
+              class="profile-card-btn w-full"
             >
-              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 03</span>
-              <span class="text-lg font-bold">Retenção, Base &amp; LTV</span>
-              <span class="text-sm text-[var(--muted)] mt-1">Reativação de carteira, retornos e recorrência</span>
+              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">FRENTE 03 • CICLO LONGO</span>
+              <span class="text-lg font-bold">Engenharia &amp; Projetos</span>
+              <span class="text-sm text-[var(--muted)] mt-1">Captação técnica e coleta de escopo automatizada</span>
             </button>
-            <div id="mobile-drawer-retencao" data-mobile-drawer="retencao" class="mobile-sector-drawer"></div>
-          </div>
-
-          <div class="flex flex-col">
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-expanded="false"
-              aria-controls="painel-setor-ativo"
-              id="tab-setor-04"
-              data-sector-key="financas"
-              class="sector-card-btn w-full"
-            >
-              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 04</span>
-              <span class="text-lg font-bold">Operação &amp; Finanças</span>
-              <span class="text-sm text-[var(--muted)] mt-1">Controle de custo fixo, margem e capacidade</span>
-            </button>
-            <div id="mobile-drawer-financas" data-mobile-drawer="financas" class="mobile-sector-drawer"></div>
-          </div>
-
-          <div class="flex flex-col">
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-expanded="false"
-              aria-controls="painel-setor-ativo"
-              id="tab-setor-05"
-              data-sector-key="b2b"
-              class="sector-card-btn w-full"
-            >
-              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 05</span>
-              <span class="text-lg font-bold">Operação B2B</span>
-              <span class="text-sm text-[var(--muted)] mt-1">Contratos, indústria, distribuição e contas recorrentes</span>
-            </button>
-            <div id="mobile-drawer-b2b" data-mobile-drawer="b2b" class="mobile-sector-drawer"></div>
-          </div>
-
-          <div class="flex flex-col">
-            <button
-              type="button"
-              role="tab"
-              aria-selected="false"
-              aria-expanded="false"
-              aria-controls="painel-setor-ativo"
-              id="tab-setor-06"
-              data-sector-key="b2c"
-              class="sector-card-btn w-full"
-            >
-              <span class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">SETOR 06</span>
-              <span class="text-lg font-bold">Operação B2C</span>
-              <span class="text-sm text-[var(--muted)] mt-1">Clínicas, estética, odonto, agenda e recorrência</span>
-            </button>
-            <div id="mobile-drawer-b2c" data-mobile-drawer="b2c" class="mobile-sector-drawer"></div>
+            <div id="mobile-drawer-engenharia" data-mobile-drawer="engenharia" class="mobile-profile-drawer"></div>
           </div>
         </div>
 
-        <!-- Painel Detalhado do Setor Selecionado (Desktop) -->
+        <!-- Painel Desktop -->
         <div
-          id="painel-setor-ativo"
+          id="painel-perfil-ativo"
           role="tabpanel"
-          aria-labelledby="tab-setor-01"
+          aria-labelledby="tab-prof-01"
           class="panel-fade hidden lg:block rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-10"
         >
           <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div class="lg:col-span-5 lg:border-r lg:border-[var(--line)] lg:pr-8">
-              <div id="sec-code" class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
-                SETOR 01 // AQUISIÇÃO E TRÁFEGO PAGO
+              <div id="prof-code" class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-2">
+                FRENTE 01 // ODONTOLOGIA &amp; PARCERIA LABORATORIAL
               </div>
-              <h3 id="sec-title" class="font-editorial text-3xl sm:text-4xl mb-4">
-                Aquisição &amp; Tráfego Pago
+              <h3 id="prof-title" class="font-editorial text-3xl sm:text-4xl mb-4">
+                Odontologia &amp; Lab
               </h3>
-              <p id="sec-thesis" class="text-base text-[var(--muted)] mb-4">
-                Transforma mídia paga e busca orgânica em motor previsível de entrada, calibrado pela relação real entre custo de aquisição e valor acumulado do cliente.
+              <p id="prof-summary" class="text-base text-[var(--muted)] mb-4">
+                Você entra com a cadeira e a técnica clínica; nossa estrutura traz o paciente qualificado para reabilitação oral e a retaguarda protética integrada.
               </p>
-              <p id="sec-reinforcement" class="text-sm font-medium text-[var(--ink)] mb-6">
-                Reforço de consciência: antes de aumentar verba de anúncio, a operação precisa de destino coerente e critério de entrada.
+              <p id="prof-reinforcement" class="text-sm font-bold text-[var(--ink)] mb-6">
+                Resultado na mesa: paciente chega na avaliação consciente do tratamento, encurtando o ciclo de fechamento de alto ticket.
               </p>
               <div class="rounded border border-[var(--line)] p-4">
                 <div class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] mb-1">
-                  ROTA DE SINAL NO SISTEMA
+                  FLUXO DA OPERAÇÃO
                 </div>
-                <div id="sec-route" class="text-xs sm:text-sm font-mono">
-                  Busca &amp; Mídia &rarr; Destino Semântico &rarr; Triagem &rarr; Comercial &amp; LTV
+                <div id="prof-route" class="text-xs sm:text-sm font-mono">
+                  Busca Local &rarr; Triagem IA 24/7 &rarr; Cadeira &amp; Lab &rarr; Escala Tráfego
                 </div>
               </div>
             </div>
@@ -560,41 +609,41 @@
             <div class="lg:col-span-7 grid grid-cols-1 md:grid-cols-2 gap-6">
               <div class="rounded border border-[var(--line)] p-6">
                 <div class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] mb-2">
-                  O GARGALO NA OPERAÇÃO
+                  GARGALO QUE ELIMINAMOS
                 </div>
-                <p id="sec-bottleneck" class="text-base text-[var(--muted)]">
-                  Investir em tráfego sem funil estruturado e sem leitura de LTV faz a empresa pagar caro por cliques desqualificados e depender de sorte no fechamento.
+                <p id="prof-why" class="text-base text-[var(--muted)]">
+                  Cadeira ociosa ou agenda tomada por avaliações de baixo retorno enquanto pacientes prontos para protocolos e implantes esfriam no atendimento manual.
                 </p>
               </div>
 
               <div class="rounded border border-[var(--line)] p-6">
                 <div class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] mb-2">
-                  A SOLUÇÃO SYNAPTYCA
+                  ARQUITETURA IMPLANTADA
                 </div>
-                <p id="sec-solution" class="text-base text-[var(--muted)]">
-                  Alinhamos oferta, indexação semântica e triagem automatizada antes de escalar mídia, garantindo previsibilidade de entrada e controle de CAC.
+                <p id="prof-how" class="text-base text-[var(--muted)]">
+                  Sites subnichados + GMN com indexação semântica, agente de triagem clínica-comercial no WhatsApp e base estruturada para escalar com tráfego pago.
                 </p>
               </div>
 
               <div class="md:col-span-2 pt-2 flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-t border-[var(--line)]">
                 <div>
                   <span class="text-xs font-bold uppercase tracking-[0.16em] text-[var(--accent)] block">
-                    CANAL DIRETO DO SETOR • (69) 98108-7781
+                    WHATSAPP DIRETO • (69) 98108-7781
                   </span>
                   <span class="text-sm text-[var(--muted)]">
-                    Envia o setor selecionado + código único <strong class="text-[var(--ink)]">SYN-XXXX</strong> + parâmetros de origem.
+                    Dispara o diagnóstico da frente + código <strong class="text-[var(--ink)]">SYN-XXXX</strong> + UTMs da visita.
                   </span>
                 </div>
 
                 <a
-                  id="btn-setor-whatsapp"
+                  id="btn-perfil-whatsapp"
                   href="https://wa.me/5569981087781"
-                  data-wa-route="setor_ativo"
+                  data-wa-route="perfil_ativo"
                   target="_blank"
                   rel="noopener noreferrer"
                   class="btn-exec shrink-0"
                 >
-                  <span id="btn-setor-whatsapp-label">Acionar Setor no WhatsApp</span>
+                  <span id="btn-perfil-whatsapp-label">Diagnosticar Minha Clínica</span>
                   <span aria-hidden="true">&rarr;</span>
                 </a>
               </div>
@@ -604,101 +653,28 @@
       </div>
     </section>
 
-    <!-- 4. BLOCO DUPLO B2B & B2C LADO A LADO (ARDÓSIA QUENTE t2) -->
-    <section id="canais-b2b-b2c" class="t2 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
-      <div class="wrap">
-        <p class="eyebrow">ARQUITETURA POR MODELO DE RECEITA • B2B &amp; B2C</p>
-        <h2 class="font-editorial text-3xl sm:text-5xl leading-tight max-w-4xl mb-4">
-          Duas dinâmicas comerciais, uma mesma disciplina operacional.
-        </h2>
-        <p class="text-[var(--muted)] max-w-3xl mb-12">
-          Operações B2B e B2C falham quando usam a mesma abordagem genérica. Selecione a frente da sua empresa para iniciar o alinhamento direto com contexto rastreado.
-        </p>
-
-        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 sm:p-10 flex flex-col justify-between">
-            <div>
-              <div class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
-                FRENTE 01 // OPERAÇÃO B2B
-              </div>
-              <h3 class="font-editorial text-3xl mb-4">
-                Contratos, Distribuidoras, Engenharia &amp; Empresas
-              </h3>
-              <p class="text-base text-[var(--muted)] mb-6">
-                Para operações de ciclo consultivo e ticket recorrente que não podem perder decisores por demora na resposta, falta de especificação técnica ou ausência de acompanhamento de carteira.
-              </p>
-              <ul class="space-y-3 text-base text-[var(--muted)] mb-8 list-disc pl-5">
-                <li><strong class="text-[var(--ink)]">Gargalo resolvido:</strong> dependência de indicação passiva e perda de contas corporativas por triagem lenta.</li>
-                <li><strong class="text-[var(--ink)]">Solução aplicada:</strong> posicionamento semântico por vertical, filtro de decisores e expansão de contratos na base.</li>
-              </ul>
-            </div>
-
-            <a
-              href="https://wa.me/5569981087781"
-              data-wa-route="operacao_b2b"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-exec w-full sm:w-auto self-start"
-            >
-              <span>Estruturar Operação B2B • (69) 98108-7781</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          </article>
-
-          <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 sm:p-10 flex flex-col justify-between">
-            <div>
-              <div class="text-xs font-mono font-bold uppercase tracking-[0.2em] text-[var(--accent)] mb-3">
-                FRENTE 02 // OPERAÇÃO B2C
-              </div>
-              <h3 class="font-editorial text-3xl mb-4">
-                Clínicas, Odontologia, Estética &amp; Recorrência Local
-              </h3>
-              <p class="text-base text-[var(--muted)] mb-6">
-                Para negócios onde a recorrência já faz parte do serviço, mas cadeiras ficam ociosas e a carteira antiga esfria enquanto a clínica paga caro todo mês por paciente novo.
-              </p>
-              <ul class="space-y-3 text-base text-[var(--muted)] mb-8 list-disc pl-5">
-                <li><strong class="text-[var(--ink)]">Gargalo resolvido:</strong> recepção sobrecarregada, falta de retorno programado e LTV deixado na mesa.</li>
-                <li><strong class="text-[var(--ink)]">Solução aplicada:</strong> agente ativo na carteira, agendamento de sessões e captura orgânica local contínua.</li>
-              </ul>
-            </div>
-
-            <a
-              href="https://wa.me/5569981087781"
-              data-wa-route="operacao_b2c"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-exec w-full sm:w-auto self-start"
-            >
-              <span>Estruturar Operação B2C • (69) 98108-7781</span>
-              <span aria-hidden="true">&rarr;</span>
-            </a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- 5. FECHAMENTO EXECUTIVO & RASTREAMENTO DE ORIGEM (BRANCO PURO t3) -->
-    <section id="diagnostico" class="t3 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
+    <!-- 5. FECHAMENTO & TELEMETRIA ATIVA (BRANCO PURO t3) -->
+    <section id="fechamento" class="t3 py-20 sm:py-28 border-b border-[var(--line)]" data-tone>
       <div class="wrap">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
           <div class="lg:col-span-7">
-            <p class="eyebrow">DIAGNÓSTICO DE ARQUITETURA OPERACIONAL</p>
+            <p class="eyebrow">DIAGNÓSTICO DE OPERAÇÃO • SYNAPTICA</p>
             <h2 class="font-editorial text-3xl sm:text-5xl leading-tight mb-5">
-              Estruture aquisição, triagem e LTV antes que o custo fixo dite o ritmo da sua empresa.
+              Prepare a casa antes de acelerar o tráfego pago.
             </h2>
             <p class="text-lg text-[var(--muted)] mb-8">
-              Sem discurso de agência e sem promessa vazia. Mapeamos os gargalos entre seus setores, definimos a arquitetura B2B ou B2C adequada e conectamos entrada, conversão e retenção sob métricas reais.
+              Agende o diagnóstico da sua operação e veja como implantar o ecossistema de sites subnichados, GMN e agentes de triagem 24/7 na sua mesa comercial.
             </p>
 
             <div class="flex flex-wrap items-center gap-4">
               <a
                 href="https://wa.me/5569981087781"
-                data-wa-route="rodape_executivo"
+                data-wa-route="fechamento_principal"
                 target="_blank"
                 rel="noopener noreferrer"
                 class="btn-exec"
               >
-                <span>Falar Direto no WhatsApp • (69) 98108-7781</span>
+                <span>Solicitar Diagnóstico • (69) 98108-7781</span>
                 <span aria-hidden="true">&rarr;</span>
               </a>
             </div>
@@ -706,17 +682,17 @@
 
           <aside class="lg:col-span-5 rounded-lg border border-[var(--line)] bg-[var(--surface)] p-6 sm:p-7">
             <div class="text-xs font-mono font-bold uppercase tracking-[0.18em] text-[var(--accent)] mb-2">
-              TELEMETRIA DE ORIGEM • ATIVA
+              RASTREAMENTO ATIVO • ECOSSISTEMA SYNAPTICA
             </div>
-            <h3 class="text-lg font-bold mb-2">Rastreamento embarcado no link</h3>
+            <h3 class="text-lg font-bold mb-2">Telemetria capturada na sessão</h3>
             <p class="text-sm text-[var(--muted)] mb-4">
-              Todos os botões desta página anexam automaticamente o setor/frente, o código único de sessão e os parâmetros UTM capturados da URL.
+              Cada disparo gera código <strong class="text-[var(--ink)]">SYN-XXXX</strong> e preserva UTMs (`utm_source`, `utm_medium`, `utm_campaign`, `utm_content`, `utm_term`, `fbclid`, `gclid`) no `sessionStorage`.
             </p>
             <div class="rounded border border-[var(--line)] bg-[var(--bg)] p-4 text-xs font-mono space-y-1.5 break-all">
-              <div><strong>Destino:</strong> +55 (69) 98108-7781</div>
-              <div><strong>Setor Ativo:</strong> <span id="telemetria-setor">Aquisição &amp; Tráfego Pago</span></div>
-              <div><strong>Ref. Sessão:</strong> <span id="telemetria-ref">SYN-0000</span></div>
-              <div><strong>Origem / UTM:</strong> <span id="telemetria-utm">direto</span></div>
+              <div><strong>WhatsApp:</strong> +55 (69) 98108-7781</div>
+              <div><strong>Frente Ativa:</strong> <span id="tel-perfil">Odontologia &amp; Lab</span></div>
+              <div><strong>Ref. Sessão:</strong> <span id="tel-ref">SYN-0000</span></div>
+              <div><strong>Origem / UTM:</strong> <span id="tel-utm">direto</span></div>
             </div>
           </aside>
         </div>
@@ -724,11 +700,11 @@
     </section>
   </main>
 
-  <!-- Rodapé Limpo (BRANCO PURO t3) -->
+  <!-- Rodapé (BRANCO PURO t3) -->
   <footer class="t3 py-8" data-tone>
     <div class="wrap flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[var(--muted)]">
       <div>
-        <strong class="text-[var(--ink)] tracking-wider uppercase">SYNAPTYCA</strong> · SPA.div // M7 Equity · Porto Velho, RO
+        <strong class="text-[var(--ink)] tracking-wider uppercase">SYNAPTICA</strong> · Infraestrutura de Captação, Triagem e Conversão
       </div>
       <div class="flex flex-wrap items-center gap-4">
         <a
@@ -740,7 +716,7 @@
         >
           WhatsApp (69) 98108-7781
         </a>
-        <span>&copy; <span id="ano-corrente">2026</span> Synaptyca</span>
+        <span>&copy; <span id="ano-corrente">2027</span></span>
       </div>
     </div>
   </footer>
@@ -766,70 +742,49 @@
         anoEl.textContent = String(new Date().getFullYear());
       }
 
-      var SECTORS = {
-        aquisicao: {
-          tabId: 'tab-setor-01',
-          code: 'SETOR 01 // AQUISIÇÃO E TRÁFEGO PAGO',
-          title: 'Aquisição & Tráfego Pago',
-          thesis: 'Transforma mídia paga e busca orgânica em motor previsível de entrada, calibrado pela relação real entre custo de aquisição e valor acumulado do cliente.',
-          reinforcement: 'Reforço de consciência: antes de aumentar verba de anúncio, a operação precisa de destino coerente e critério de entrada. Tráfego sem estrutura acelera perda de margem; tráfego sobre casa pronta transforma intenção em pipeline previsível.',
-          bottleneck: 'Investir em tráfego sem funil estruturado e sem leitura de LTV faz a empresa pagar caro por cliques desqualificados e depender de sorte no fechamento.',
-          solution: 'Alinhamos oferta, indexação semântica e triagem automatizada antes de escalar mídia, garantindo previsibilidade de entrada e controle de CAC.',
-          route: 'Busca & Mídia → Destino Semântico → Triagem → Comercial & LTV'
+      var PROFILES = {
+        odontologia: {
+          tabId: 'tab-prof-01',
+          code: 'FRENTE 01 // ODONTOLOGIA & PARCERIA LABORATORIAL',
+          title: 'Odontologia & Lab',
+          telemetryLabel: 'Odontologia & Parceria Laboratorial',
+          summary: 'Você entra com a cadeira e a técnica clínica; nossa estrutura traz o paciente qualificado para reabilitação oral e a retaguarda protética integrada.',
+          reinforcement: 'Resultado na mesa: paciente chega na avaliação consciente do tratamento, encurtando o ciclo de fechamento de alto ticket.',
+          why: 'Cadeira ociosa ou agenda tomada por avaliações de baixo retorno enquanto pacientes prontos para protocolos e implantes esfriam no atendimento manual.',
+          how: 'Sites subnichados + GMN com indexação semântica, agente de triagem clínica-comercial no WhatsApp e base estruturada para escalar com tráfego pago.',
+          route: 'Busca Local → Triagem IA 24/7 → Cadeira & Lab → Escala Tráfego',
+          ctaText: 'Diagnosticar Minha Clínica',
+          message: 'Olá! Atuo na área de Odontologia e quero entender como funciona a infraestrutura da Synaptica para protocolos, implantes e parceria laboratorial.'
         },
-        comercial: {
-          tabId: 'tab-setor-02',
-          code: 'SETOR 02 // COMERCIAL E TRIAGEM',
-          title: 'Comercial & Triagem',
-          thesis: 'Elimina o gargalo entre a chegada do contato e a proposta, organizando diagnóstico, prioridade e velocidade de resposta 24 horas por dia.',
-          reinforcement: 'Reforço de consciência: quando o comercial atua como filtro manual e responde tarde, o lead esfria ou toma decisão com quem respondeu primeiro. Triagem estruturada devolve foco ao fechamento real e protege o tempo da equipe.',
-          bottleneck: 'Vendedores gastando tempo com leads sem perfil enquanto oportunidades reais esfriam fora do horário comercial ou sem acompanhamento.',
-          solution: 'Implantamos triagem comercial automatizada que filtra intenção, coleta contexto operacional e entrega o lead pronto para decisão.',
-          route: 'Entrada → Filtro & Diagnóstico 24/7 → Prioridade Comercial → Fechamento'
+        advocacia: {
+          tabId: 'tab-prof-02',
+          code: 'FRENTE 02 // ESCRITÓRIOS DE ADVOCACIA',
+          title: 'Escritórios de Advocacia',
+          telemetryLabel: 'Escritórios de Advocacia',
+          summary: 'Pare de perder horas filtrando consulta gratuita no WhatsApp. Receba na mesa apenas reuniões com casos reais e aderentes à sua banca.',
+          reinforcement: 'Resultado na mesa: mais tempo dedicado a contratos e honorários, com menos desgaste operacional no atendimento inicial.',
+          why: 'Sócios e especialistas gastando tempo produtivo respondendo dúvidas gratuitas ou perdendo causas urgentes por demora na triagem.',
+          how: 'Sites subnichados e GMN dominando buscas nas áreas mais rentáveis, agente de pré-triagem jurídica 24/7 e base pronta para tráfego pago.',
+          route: 'Busca Jurídica → Pré-Triagem IA 24/7 → Consulta Qualificada',
+          ctaText: 'Diagnosticar Meu Escritório',
+          message: 'Olá! Tenho escritório de Advocacia e quero ver como funciona a estrutura de busca local e pré-triagem jurídica no WhatsApp.'
         },
-        retencao: {
-          tabId: 'tab-setor-03',
-          code: 'SETOR 03 // RETENÇÃO, BASE E LTV',
-          title: 'Retenção, Base & LTV',
-          thesis: 'Extrai receita da carteira já conquistada e reativa leads antigos para que a empresa não dependa apenas da primeira venda para cobrir custos.',
-          reinforcement: 'Reforço de consciência: o cliente que já confiou na sua empresa ou demonstrou interesse antes tem menor fricção e maior potencial de retorno. Sem rotina de reativação e LTV, a operação recomeça do zero todo mês.',
-          bottleneck: 'Base parada sem cadência de retorno faz o custo de aquisição pesar sozinho e obriga a operação a caçar cliente novo todo mês.',
-          solution: 'Ativação contínua da carteira, agendamento de retornos e ofertas de continuidade ao longo da vida útil do cliente.',
-          route: 'Base & Carteira → Reativação Inteligente → Retorno / Recompra → Expansão de LTV'
-        },
-        financas: {
-          tabId: 'tab-setor-04',
-          code: 'SETOR 04 // OPERAÇÃO E FINANÇAS',
-          title: 'Operação & Finanças',
-          thesis: 'Protege a margem líquida conectando capacidade de entrega, previsibilidade de caixa e controle rigoroso do custo fixo.',
-          reinforcement: 'Reforço de consciência: o boleto fixo roda todo dia independentemente do humor do mercado. Quando operação e finanças caminham integradas ao funil, cada decisão de escala respeita margem, capacidade real e estabilidade de caixa.',
-          bottleneck: 'Custo fixo correndo todos os dias sem visibilidade de CAC, margem por canal e capacidade real de absorção da operação.',
-          solution: 'Arquitetura orientada a eficiência operacional: reduz retrabalho manual, estabiliza fluxo de receita e sustenta escala com margem.',
-          route: 'Capacidade & Custo Fixo → Fluxo Padronizado → Margem Líquida → Escala Segura'
-        },
-        b2b: {
-          tabId: 'tab-setor-05',
-          code: 'SETOR 05 // OPERAÇÃO B2B',
-          title: 'Operação B2B',
-          thesis: 'Estrutura aquisição e expansão para empresas que vendem contratos, projetos técnicos, distribuição ou fornecimento recorrente.',
-          reinforcement: 'Reforço de consciência: em B2B, o decisor avalia clareza técnica, confiabilidade e continuidade antes de avançar. Estruturar o fluxo reduz ciclos travados, melhora a qualidade das reuniões e consolida contratos recorrentes.',
-          bottleneck: 'Ciclos comerciais travados por falta de posicionamento técnico, triagem fraca de decisores e ausência de acompanhamento pós-proposta.',
-          solution: 'Páginas e indexação por vertical B2B, qualificação consultiva de contas e ativação sistemática de parceiros e compradores.',
-          route: 'Demanda Corporativa → Qualificação de Decisor → Proposta Técnica → Contrato Recorrente'
-        },
-        b2c: {
-          tabId: 'tab-setor-06',
-          code: 'SETOR 06 // OPERAÇÃO B2C',
-          title: 'Operação B2C',
-          thesis: 'Maximiza ocupação de agenda e recorrência em clínicas, odontologia, estética e serviços locais onde o cliente retorna ao longo do ano.',
-          reinforcement: 'Reforço de consciência: em operações B2C e clínicas, perder retornos e deixar agenda aberta pesa tanto quanto o custo do anúncio. Organizar entrada, confirmação e recorrência eleva o aproveitamento diário sem inflar custo fixo.',
-          bottleneck: 'Cadeiras e horários ociosos enquanto a recepção perde retornos da carteira e a clínica depende exclusivamente de anúncio.',
-          solution: 'Agente comercial focado em extrair LTV da carteira, agendar sessões/retornos e manter o lead ativo até a conversão.',
-          route: 'Intenção Local & Base → Agendamento Ativo → Sessões & Retornos → LTV Multiplicado'
+        engenharia: {
+          tabId: 'tab-prof-03',
+          code: 'FRENTE 03 // ENGENHARIA & PROJETOS TÉCNICOS',
+          title: 'Engenharia & Projetos',
+          telemetryLabel: 'Engenharia & Projetos Técnicos',
+          summary: 'Do primeiro clique na busca até o escopo técnico pronto para proposta comercial — sem deixar o cliente esfriar na cotação.',
+          reinforcement: 'Resultado na mesa: menos tempo orçando demanda sem perfil e maior conversão em obras, laudos e contratos corporativos.',
+          why: 'Em projetos e regularizações, o cliente cota com vários profissionais ao mesmo tempo; quem demora ou não coleta o escopo certo perde o contrato.',
+          how: 'Captação subnichada por especialidade, agente no WhatsApp coletando metragem, prazo e especificações 24/7 e casa pronta para tráfego pago.',
+          route: 'Busca Técnica → Coleta de Escopo IA → Proposta Comercial',
+          ctaText: 'Diagnosticar Minha Operação',
+          message: 'Olá! Atuo com Engenharia e quero entender como funciona o pipeline de captação e briefing técnico automatizado para projetos e obras.'
         }
       };
 
-      var activeSectorKey = 'aquisicao';
+      var activeProfileKey = 'odontologia';
 
       function readSession(key) {
         try {
@@ -866,19 +821,19 @@
         var val = searchParams ? (searchParams.get(key) || '').trim() : '';
         if (val) {
           utmStore[key] = val;
-          writeSession('syn_' + key, val);
+          writeSession('synaptica_' + key, val);
         } else {
-          var saved = readSession('syn_' + key);
+          var saved = readSession('synaptica_' + key);
           if (saved) {
             utmStore[key] = saved;
           }
         }
       });
 
-      var sessionRef = readSession('syn_session_ref');
+      var sessionRef = readSession('synaptica_session_ref');
       if (!sessionRef) {
         sessionRef = generateSynCode();
-        writeSession('syn_session_ref', sessionRef);
+        writeSession('synaptica_session_ref', sessionRef);
       }
 
       function formatOriginString() {
@@ -891,127 +846,126 @@
         return parts.length > 0 ? parts.join(' | ') : 'direto';
       }
 
-      function getRouteLabel(routeKey, sectorTitleOverride) {
-        var sectorTitle = sectorTitleOverride || (SECTORS[activeSectorKey] ? SECTORS[activeSectorKey].title : 'Aquisição & Tráfego Pago');
-        var labels = {
-          header_direto: 'Cabeçalho Executivo (' + sectorTitle + ')',
-          hero_diagnostico: 'Diagnóstico Executivo (' + sectorTitle + ')',
-          setor_ativo: 'Setor: ' + sectorTitle,
-          operacao_b2b: 'Operação B2B (Contratos & Empresas)',
-          operacao_b2c: 'Operação B2C (Clínicas & Recorrência)',
-          rodape_executivo: 'Diagnóstico Final (' + sectorTitle + ')',
-          footer_link: 'Rodapé Institucional (' + sectorTitle + ')'
-        };
-        return labels[routeKey] || sectorTitle;
-      }
-
-      function buildTrackedHrefForSector(sectorKey, routeKey) {
+      function buildTrackedUrl(profileKey, routeKey) {
         var clickRef = generateSynCode();
-        var sectorObj = SECTORS[sectorKey] || SECTORS.aquisicao;
-        var frenteLabel = getRouteLabel(routeKey, sectorObj.title);
+        var prof = PROFILES[profileKey] || PROFILES.odontologia;
         var originText = formatOriginString();
 
-        var introByRoute = {
-          operacao_b2b: 'Olá, vim pela arquitetura da SYNAPTYCA. Quero estruturar nossa Operação B2B (aquisição de decisores, triagem e contratos recorrentes).',
-          operacao_b2c: 'Olá, vim pela arquitetura da SYNAPTYCA. Quero estruturar nossa Operação B2C (agenda, ativação de carteira e extração de LTV).',
-          setor_ativo: 'Olá, vim pela arquitetura da SYNAPTYCA. Quero diagnosticar e estruturar o setor de ' + sectorObj.title + '.'
+        var customByRoute = {
+          card_odontologia: PROFILES.odontologia.message,
+          card_advocacia: PROFILES.advocacia.message,
+          card_engenharia: PROFILES.engenharia.message,
+          header_direto: 'Olá! Vi a arquitetura da Synaptica e quero entender como implantar a estrutura na minha operação.',
+          fechamento_principal: 'Olá! Quero agendar um diagnóstico da Synaptica (' + prof.telemetryLabel + ') pelo WhatsApp.',
+          footer_link: 'Olá! Vim pelo site da Synaptica e quero atendimento pelo WhatsApp.'
         };
 
-        var mainMessage = introByRoute[routeKey] ||
-          'Olá, vim pela arquitetura da SYNAPTYCA. Quero agendar um diagnóstico operacional para alinhar aquisição, triagem e LTV.';
+        var activeNicheLabel = routeKey === 'card_odontologia'
+          ? PROFILES.odontologia.telemetryLabel
+          : routeKey === 'card_advocacia'
+            ? PROFILES.advocacia.telemetryLabel
+            : routeKey === 'card_engenharia'
+              ? PROFILES.engenharia.telemetryLabel
+              : prof.telemetryLabel;
 
-        var metaTag = '[Frente: ' + frenteLabel + ' | Ref: ' + clickRef + ' | Sessão: ' + sessionRef + ' | Origem: ' + originText + ']';
-        var fullMessage = mainMessage + '\n\n' + metaTag;
+        var mainText = customByRoute[routeKey] || prof.message;
+        var metaText = '[Frente: ' + activeNicheLabel + ' | Rota: ' + routeKey + ' | Ref: ' + clickRef + ' | Sessão: ' + sessionRef + ' | Origem: ' + originText + ']';
 
-        return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(fullMessage);
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({
+          event: 'synaptica_lead_whatsapp',
+          lead_niche: activeNicheLabel,
+          cta_location: routeKey,
+          ref_code: clickRef,
+          session_ref: sessionRef,
+          utm_source: utmStore.utm_source || 'direto',
+          utm_campaign: utmStore.utm_campaign || 'sem_campanha'
+        });
+
+        return 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(mainText + '\n\n' + metaText);
       }
 
-      function buildWhatsAppHref(routeKey) {
-        return buildTrackedHrefForSector(activeSectorKey, routeKey);
-      }
+      function renderMobileDrawer(profileKey) {
+        var drawer = document.querySelector('[data-mobile-drawer="' + profileKey + '"]');
+        var prof = PROFILES[profileKey];
+        if (!drawer || !prof) return;
 
-      function renderMobileSectorDrawer(sectorKey) {
-        var drawer = document.querySelector('[data-mobile-drawer="' + sectorKey + '"]');
-        var data = SECTORS[sectorKey];
-        if (!drawer || !data) return;
-
-        var waHref = buildTrackedHrefForSector(sectorKey, 'setor_ativo');
+        var waUrl = buildTrackedUrl(profileKey, 'perfil_mobile');
         var originText = formatOriginString();
 
         drawer.innerHTML =
-          '<div class="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[var(--accent)] mb-1.5">' + data.code + '</div>' +
-          '<h4 class="font-editorial text-2xl mb-2.5">' + data.title + '</h4>' +
-          '<p class="text-sm font-medium text-[var(--ink)] mb-3">' + data.reinforcement + '</p>' +
-          '<div class="space-y-2.5 text-sm text-[var(--muted)] border-t border-[var(--line)] pt-3 mb-4">' +
-            '<p><strong class="text-[var(--ink)]">Gargalo:</strong> ' + data.bottleneck + '</p>' +
-            '<p><strong class="text-[var(--ink)]">Solução:</strong> ' + data.solution + '</p>' +
-            '<p class="font-mono text-xs text-[var(--accent)]">' + data.route + '</p>' +
+          '<div class="text-xs font-mono font-bold uppercase tracking-[0.16em] text-[var(--accent)] mb-1.5">' + prof.code + '</div>' +
+          '<h4 class="font-editorial text-2xl mb-2">' + prof.title + '</h4>' +
+          '<p class="text-sm font-bold text-[var(--ink)] mb-3">' + prof.reinforcement + '</p>' +
+          '<div class="space-y-2 text-sm text-[var(--muted)] border-t border-[var(--line)] pt-3 mb-4">' +
+            '<p><strong class="text-[var(--ink)]">Gargalo eliminado:</strong> ' + prof.why + '</p>' +
+            '<p><strong class="text-[var(--ink)]">Arquitetura implantada:</strong> ' + prof.how + '</p>' +
+            '<p class="font-mono text-xs text-[var(--accent)]">' + prof.route + '</p>' +
             '<p class="font-mono text-[11px] text-[var(--muted)] break-all">Sessão: ' + sessionRef + ' | Origem: ' + originText + '</p>' +
           '</div>' +
-          '<a href="' + waHref + '" data-wa-sector="' + sectorKey + '" target="_blank" rel="noopener noreferrer" class="btn-exec w-full">' +
-            '<span>WhatsApp • ' + data.title + '</span>' +
+          '<a href="' + waUrl + '" data-wa-mobile-profile="' + profileKey + '" target="_blank" rel="noopener noreferrer" class="btn-exec w-full">' +
+            '<span>' + prof.ctaText + '</span>' +
             '<span aria-hidden="true">&rarr;</span>' +
           '</a>';
 
-        var mobileWaLink = drawer.querySelector('[data-wa-sector]');
-        if (mobileWaLink) {
-          mobileWaLink.addEventListener('click', function () {
-            mobileWaLink.setAttribute('href', buildTrackedHrefForSector(sectorKey, 'setor_ativo'));
+        var mobileLink = drawer.querySelector('[data-wa-mobile-profile]');
+        if (mobileLink) {
+          mobileLink.addEventListener('click', function () {
+            mobileLink.setAttribute('href', buildTrackedUrl(profileKey, 'perfil_mobile'));
           });
         }
       }
 
       function syncAllMobileDrawers() {
-        Object.keys(SECTORS).forEach(function (key) {
-          renderMobileSectorDrawer(key);
+        Object.keys(PROFILES).forEach(function (key) {
+          renderMobileDrawer(key);
         });
       }
 
-      function updateTelemetryAndLinks() {
-        var sectorTitle = SECTORS[activeSectorKey] ? SECTORS[activeSectorKey].title : 'Aquisição & Tráfego Pago';
-        var elTelSetor = document.getElementById('telemetria-setor');
-        var elTelRef = document.getElementById('telemetria-ref');
-        var elTelUtm = document.getElementById('telemetria-utm');
+      function refreshTelemetryAndLinks() {
+        var prof = PROFILES[activeProfileKey] || PROFILES.odontologia;
+        var elTelPerfil = document.getElementById('tel-perfil');
+        var elTelRef = document.getElementById('tel-ref');
+        var elTelUtm = document.getElementById('tel-utm');
 
-        if (elTelSetor) elTelSetor.textContent = sectorTitle;
+        if (elTelPerfil) elTelPerfil.textContent = prof.telemetryLabel;
         if (elTelRef) elTelRef.textContent = sessionRef;
         if (elTelUtm) elTelUtm.textContent = formatOriginString();
 
-        var waButtons = document.querySelectorAll('[data-wa-route]');
-        waButtons.forEach(function (btn) {
-          var route = btn.getAttribute('data-wa-route') || 'hero_diagnostico';
-          btn.setAttribute('href', buildWhatsAppHref(route));
+        document.querySelectorAll('[data-wa-route]').forEach(function (btn) {
+          var route = btn.getAttribute('data-wa-route') || 'fechamento_principal';
+          btn.setAttribute('href', buildTrackedUrl(activeProfileKey, route));
         });
 
         syncAllMobileDrawers();
       }
 
-      var sectorButtons = document.querySelectorAll('[data-sector-key]');
-      var panelEl = document.getElementById('painel-setor-ativo');
-      var elCode = document.getElementById('sec-code');
-      var elTitle = document.getElementById('sec-title');
-      var elThesis = document.getElementById('sec-thesis');
-      var elReinforcement = document.getElementById('sec-reinforcement');
-      var elBottleneck = document.getElementById('sec-bottleneck');
-      var elSolution = document.getElementById('sec-solution');
-      var elRoute = document.getElementById('sec-route');
-      var elBtnLabel = document.getElementById('btn-setor-whatsapp-label');
+      var profileButtons = document.querySelectorAll('[data-profile-key]');
+      var desktopPanel = document.getElementById('painel-perfil-ativo');
+      var elCode = document.getElementById('prof-code');
+      var elTitle = document.getElementById('prof-title');
+      var elSummary = document.getElementById('prof-summary');
+      var elReinforcement = document.getElementById('prof-reinforcement');
+      var elWhy = document.getElementById('prof-why');
+      var elHow = document.getElementById('prof-how');
+      var elRoute = document.getElementById('prof-route');
+      var elBtnLabel = document.getElementById('btn-perfil-whatsapp-label');
 
-      function selectSector(sectorKey, shouldScrollMobile) {
-        var data = SECTORS[sectorKey];
-        if (!data) return;
-        activeSectorKey = sectorKey;
+      function selectProfile(profileKey, shouldScrollMobile) {
+        var prof = PROFILES[profileKey];
+        if (!prof) return;
+        activeProfileKey = profileKey;
 
-        sectorButtons.forEach(function (btn) {
-          var key = btn.getAttribute('data-sector-key');
-          var isSelected = key === sectorKey;
-          btn.setAttribute('aria-selected', String(isSelected));
-          btn.setAttribute('aria-expanded', String(isSelected));
+        profileButtons.forEach(function (btn) {
+          var key = btn.getAttribute('data-profile-key');
+          var isSel = key === profileKey;
+          btn.setAttribute('aria-selected', String(isSel));
+          btn.setAttribute('aria-expanded', String(isSel));
 
           var drawer = document.querySelector('[data-mobile-drawer="' + key + '"]');
           if (drawer) {
-            if (isSelected) {
-              renderMobileSectorDrawer(key);
+            if (isSel) {
+              renderMobileDrawer(key);
               drawer.classList.add('is-open');
             } else {
               drawer.classList.remove('is-open');
@@ -1019,48 +973,48 @@
           }
         });
 
-        var render = function () {
-          if (elCode) elCode.textContent = data.code;
-          if (elTitle) elTitle.textContent = data.title;
-          if (elThesis) elThesis.textContent = data.thesis;
-          if (elReinforcement) elReinforcement.textContent = data.reinforcement;
-          if (elBottleneck) elBottleneck.textContent = data.bottleneck;
-          if (elSolution) elSolution.textContent = data.solution;
-          if (elRoute) elRoute.textContent = data.route;
-          if (elBtnLabel) elBtnLabel.textContent = 'WhatsApp • ' + data.title;
-          if (panelEl) panelEl.setAttribute('aria-labelledby', data.tabId);
-          updateTelemetryAndLinks();
+        var applyPanel = function () {
+          if (elCode) elCode.textContent = prof.code;
+          if (elTitle) elTitle.textContent = prof.title;
+          if (elSummary) elSummary.textContent = prof.summary;
+          if (elReinforcement) elReinforcement.textContent = prof.reinforcement;
+          if (elWhy) elWhy.textContent = prof.why;
+          if (elHow) elHow.textContent = prof.how;
+          if (elRoute) elRoute.textContent = prof.route;
+          if (elBtnLabel) elBtnLabel.textContent = prof.ctaText;
+          if (desktopPanel) desktopPanel.setAttribute('aria-labelledby', prof.tabId);
+          refreshTelemetryAndLinks();
 
           if (shouldScrollMobile && window.innerWidth < 1024) {
-            var activeDrawer = document.querySelector('[data-mobile-drawer="' + sectorKey + '"]');
+            var activeDrawer = document.querySelector('[data-mobile-drawer="' + profileKey + '"]');
             if (activeDrawer) {
               activeDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
             }
           }
         };
 
-        if (panelEl) {
-          panelEl.classList.add('is-updating');
+        if (desktopPanel) {
+          desktopPanel.classList.add('is-updating');
           window.setTimeout(function () {
-            render();
-            panelEl.classList.remove('is-updating');
+            applyPanel();
+            desktopPanel.classList.remove('is-updating');
           }, 120);
         } else {
-          render();
+          applyPanel();
         }
       }
 
-      sectorButtons.forEach(function (btn) {
+      profileButtons.forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var key = btn.getAttribute('data-sector-key');
-          selectSector(key, true);
+          var key = btn.getAttribute('data-profile-key');
+          selectProfile(key, true);
         });
       });
 
       document.querySelectorAll('[data-wa-route]').forEach(function (btn) {
         btn.addEventListener('click', function () {
-          var route = btn.getAttribute('data-wa-route') || 'hero_diagnostico';
-          btn.setAttribute('href', buildWhatsAppHref(route));
+          var route = btn.getAttribute('data-wa-route') || 'fechamento_principal';
+          btn.setAttribute('href', buildTrackedUrl(activeProfileKey, route));
         });
       });
 
@@ -1074,10 +1028,10 @@
           var ratio = centerY / totalHeight;
           var tone = Math.min(3, Math.max(0, Math.floor(ratio * 4)));
 
-          if (index === 0 || index === 1) tone = 0;
-          if (index === 2 || index === 3) tone = 1;
-          if (index === 4) tone = 2;
-          if (index >= 5) tone = 3;
+          if (index === 0) tone = 0;
+          if (index === 1 || index === 2) tone = 1;
+          if (index === 3) tone = 2;
+          if (index >= 4) tone = 3;
 
           var cleanClass = el.className.replace(/\bt[0-3]\b/g, '').replace(/\s+/g, ' ').trim();
           el.className = cleanClass + ' t' + tone;
@@ -1089,8 +1043,8 @@
       window.addEventListener('resize', updateScrollTones);
       window.addEventListener('scroll', updateScrollTones, { passive: true });
 
-      selectSector('aquisicao', false);
-      updateTelemetryAndLinks();
+      selectProfile('odontologia', false);
+      refreshTelemetryAndLinks();
     })();
   </script>
 </body>
