@@ -15,6 +15,7 @@
   <meta property="og:type" content="website" />
   <meta property="og:locale" content="pt_BR" />
   <meta property="og:site_name" content="Synaptica" />
+  <meta property="og:url" content="https://synaptica.com.br/" />
   <meta property="og:title" content="SYNAPTICA // Infraestrutura Comercial de Captação, Triagem IA &amp; Escala" />
   <meta property="og:description" content="Estruturamos a casa para captar, triar no WhatsApp 24/7 e escalar com tráfego pago em Garagens, Consultórios, Clínicas, Escritórios, B2B e B2C." />
   <meta name="twitter:card" content="summary_large_image" />
@@ -26,18 +27,33 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400;9..144,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
-  <!-- Arquitetura Semântica (SEO + GEO + AEO) -->
+  <!-- Arquitetura Semântica (SEO + GEO + AEO + LocalBusiness + sameAs) -->
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@graph": [
       {
-        "@type": "ProfessionalService",
+        "@type": ["ProfessionalService", "LocalBusiness"],
         "@id": "https://synaptica.com.br/#organization",
         "name": "Synaptica",
-        "alternateName": "Synaptica — Infraestrutura Comercial & Triagem IA",
-        "description": "Infraestrutura comercial completa de captação subnichada, indexação semântica local no Google Meu Negócio, agentes de triagem por IA 24/7 no WhatsApp e estruturação da casa para escala com tráfego pago.",
+        "alternateName": [
+          "Synaptica — Infraestrutura Comercial & Triagem IA",
+          "Synaptica Rondônia"
+        ],
+        "url": "https://synaptica.com.br/",
         "telephone": "+55-69-98108-7781",
+        "description": "Infraestrutura comercial completa de captação subnichada, indexação semântica local no Google Meu Negócio, agentes de triagem por IA 24/7 no WhatsApp e estruturação da casa para escala com tráfego pago.",
+        "address": {
+          "@type": "PostalAddress",
+          "addressLocality": "Porto Velho",
+          "addressRegion": "RO",
+          "addressCountry": "BR"
+        },
+        "sameAs": [
+          "https://synaptica.com.br/autonomos-executivos",
+          "https://www.instagram.com/spa.imobi/",
+          "https://wa.me/5569981087781"
+        ],
         "areaServed": [
           {
             "@type": "City",
@@ -369,7 +385,6 @@
       text-decoration: underline;
     }
 
-    /* Botões seletivos por segmento */
     .profile-card-btn {
       display: flex;
       flex-direction: column;
@@ -402,7 +417,6 @@
       transform: translateY(4px);
     }
 
-    /* Gaveta inline mobile (<1024px) */
     .mobile-profile-drawer {
       display: none;
       margin-top: 12px;
@@ -435,7 +449,6 @@
 </head>
 
 <body>
-  <!-- Cabeçalho -->
   <header class="t0 border-b border-[var(--line)] sticky top-0 z-40" data-tone>
     <div class="wrap flex flex-wrap items-center justify-between gap-4 py-4">
       <a href="#topo" class="flex items-center gap-3 no-underline">
@@ -466,7 +479,6 @@
   </header>
 
   <main id="topo">
-    <!-- 1. HERO: VENDA DIRETA DE INFRAESTRUTURA (PRETO PURO t0) -->
     <section class="t0 py-20 sm:py-28 border-b border-[var(--line)]" data-tone aria-labelledby="hero-heading">
       <div class="wrap">
         <p class="eyebrow">INFRAESTRUTURA COMERCIAL • CAPTAÇÃO, TRIAGEM 24/7 &amp; CONVERSÃO</p>
@@ -490,7 +502,6 @@
       </div>
     </section>
 
-    <!-- 2. O QUE ENTREGAMOS NA INFRAESTRUTURA (CARVÃO t1) -->
     <section id="arquitetura" class="t1 py-20 sm:py-28 border-b border-[var(--line)]" data-tone aria-labelledby="arquitetura-heading">
       <div class="wrap">
         <p class="eyebrow">VENDA DE INFRAESTRUTURA • ENGENHARIA DE AQUISIÇÃO</p>
@@ -514,7 +525,7 @@
                 Construímos ativos locais e subnichados alinhados à intenção real de busca do cliente, posicionando sua empresa na primeira pesquisa antes do concorrente.
               </p>
             </div>
-            <a href="#motor" class="inline-link-internal">Ver camada de captação <span aria-hidden="true">&rarr;</span></a>
+            <a href="#motor" class="inline-link-internal">Ver camada de captação subnichada <span aria-hidden="true">&rarr;</span></a>
           </article>
 
           <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 flex flex-col justify-between">
@@ -529,7 +540,7 @@
                 Cada frente comercial ganha seu próprio funil e agente no WhatsApp 24/7 — qualificando urgência, perfil, orçamento e entregando o cliente pronto para fechar.
               </p>
             </div>
-            <a href="#segmentos" class="inline-link-internal">Ver aplicação por segmento <span aria-hidden="true">&rarr;</span></a>
+            <a href="#segmentos" class="inline-link-internal">Ver aplicação por segmento comercial <span aria-hidden="true">&rarr;</span></a>
           </article>
 
           <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-8 flex flex-col justify-between">
@@ -544,13 +555,12 @@
                 Com os funis separados, o rastreio ativo e o agente filtrando curiosos, cada real investido em tráfego pago vira oportunidade real na mesa comercial.
               </p>
             </div>
-            <a href="#fechamento" class="inline-link-internal">Solicitar diagnóstico <span aria-hidden="true">&rarr;</span></a>
+            <a href="#fechamento" class="inline-link-internal">Solicitar diagnóstico de estrutura <span aria-hidden="true">&rarr;</span></a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 3. AS 4 CAMADAS DO MOTOR SYNAPTICA (CARVÃO t1) -->
     <section id="motor" class="t1 py-20 sm:py-28 border-b border-[var(--line)]" data-tone aria-labelledby="motor-heading">
       <div class="wrap">
         <p class="eyebrow">ECOSSISTEMA MATRIZ • PONTA A PONTA</p>
@@ -558,7 +568,7 @@
           Como a infraestrutura opera dentro da sua empresa.
         </h2>
         <p class="text-[var(--muted)] max-w-3xl mb-12">
-          Quatro camadas integradas para transformar busca local e campanhas pagas em agendamento, visita ou fechamento direto, conectando <a href="#arquitetura" class="text-[var(--accent)] underline">os três pilares</a>, <a href="#segmentos" class="text-[var(--accent)] underline">os funis por segmento</a> e <a href="#fechamento" class="text-[var(--accent)] underline">o rastreamento ativo da sessão</a>.
+          Quatro camadas integradas para transformar busca local e campanhas pagas em agendamento, visita ou fechamento direto, conectando <a href="#arquitetura" class="text-[var(--accent)] underline">os três pilares da arquitetura</a>, <a href="#segmentos" class="text-[var(--accent)] underline">os funis por segmento</a> e <a href="#fechamento" class="text-[var(--accent)] underline">o rastreamento ativo da sessão</a>.
         </p>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -572,7 +582,7 @@
                 Páginas e perfis locais estruturados por linha de oferta para capturar demanda de alta intenção.
               </p>
             </div>
-            <a href="#arquitetura" class="inline-link-internal">Ver pilares <span aria-hidden="true">&rarr;</span></a>
+            <a href="#arquitetura" class="inline-link-internal">Ver pilares de captação <span aria-hidden="true">&rarr;</span></a>
           </article>
 
           <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 flex flex-col justify-between">
@@ -585,7 +595,7 @@
                 Resposta imediata em segundos filtrando perfil, escopo e condição comercial sem deixar o lead esfriar.
               </p>
             </div>
-            <a href="#segmentos" class="inline-link-internal">Escolher segmento <span aria-hidden="true">&rarr;</span></a>
+            <a href="#segmentos" class="inline-link-internal">Escolher segmento para triagem <span aria-hidden="true">&rarr;</span></a>
           </article>
 
           <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 flex flex-col justify-between">
@@ -598,7 +608,7 @@
                 Entrega do resumo estruturado e agendamento direto para o vendedor, sócio ou especialista fechar.
               </p>
             </div>
-            <a href="#segmentos" class="inline-link-internal">Ver fluxos <span aria-hidden="true">&rarr;</span></a>
+            <a href="#segmentos" class="inline-link-internal">Ver fluxos de conversão <span aria-hidden="true">&rarr;</span></a>
           </article>
 
           <article class="rounded-lg border border-[var(--line)] bg-[var(--surface)] p-7 flex flex-col justify-between">
@@ -611,13 +621,12 @@
                 Base pronta e rastreada para escalar aquisição via Google e Meta Ads com controle por funil.
               </p>
             </div>
-            <a href="#fechamento" class="inline-link-internal">Ver telemetria <span aria-hidden="true">&rarr;</span></a>
+            <a href="#fechamento" class="inline-link-internal">Ver telemetria e diagnóstico <span aria-hidden="true">&rarr;</span></a>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- 4. SELETOR POR SEGMENTO: GARAGENS, CONSULTÓRIOS, CLÍNICAS, ESCRITÓRIOS, B2B E B2C (ARDÓSIA QUENTE t2) -->
     <section id="segmentos" class="t2 py-20 sm:py-28 border-b border-[var(--line)]" data-tone aria-labelledby="segmentos-heading">
       <div class="wrap">
         <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
@@ -632,9 +641,7 @@
           </p>
         </div>
 
-        <!-- 6 Cartões Selecionáveis -->
         <div role="tablist" aria-label="Segmentos de implantação da infraestrutura Synaptica" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 mb-8">
-          <!-- 01. Garagens -->
           <div class="flex flex-col">
             <button
               type="button"
@@ -653,7 +660,6 @@
             <div id="mobile-drawer-garagens" data-mobile-drawer="garagens" class="mobile-profile-drawer is-open"></div>
           </div>
 
-          <!-- 02. Consultórios -->
           <div class="flex flex-col">
             <button
               type="button"
@@ -672,7 +678,6 @@
             <div id="mobile-drawer-consultorios" data-mobile-drawer="consultorios" class="mobile-profile-drawer"></div>
           </div>
 
-          <!-- 03. Clínicas -->
           <div class="flex flex-col">
             <button
               type="button"
@@ -691,7 +696,6 @@
             <div id="mobile-drawer-clinicas" data-mobile-drawer="clinicas" class="mobile-profile-drawer"></div>
           </div>
 
-          <!-- 04. Escritórios -->
           <div class="flex flex-col">
             <button
               type="button"
@@ -710,7 +714,6 @@
             <div id="mobile-drawer-escritorios" data-mobile-drawer="escritorios" class="mobile-profile-drawer"></div>
           </div>
 
-          <!-- 05. B2B -->
           <div class="flex flex-col">
             <button
               type="button"
@@ -729,7 +732,6 @@
             <div id="mobile-drawer-b2b" data-mobile-drawer="b2b" class="mobile-profile-drawer"></div>
           </div>
 
-          <!-- 06. B2C -->
           <div class="flex flex-col">
             <button
               type="button"
@@ -749,7 +751,6 @@
           </div>
         </div>
 
-        <!-- Painel Desktop -->
         <div
           id="painel-perfil-ativo"
           role="tabpanel"
@@ -827,7 +828,6 @@
       </div>
     </section>
 
-    <!-- 5. FECHAMENTO & TELEMETRIA ATIVA (BRANCO PURO t3) -->
     <section id="fechamento" class="t3 py-20 sm:py-28 border-b border-[var(--line)]" data-tone aria-labelledby="fechamento-heading">
       <div class="wrap">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
@@ -837,7 +837,7 @@
               Organize a casa antes de acelerar o tráfego pago.
             </h2>
             <p class="text-lg text-[var(--muted)] mb-8">
-              Solicite o diagnóstico da sua operação e veja como implantar sites subnichados, GMN com indexação semântica e agentes de triagem 24/7 na sua mesa comercial. Reveja também <a href="#arquitetura" class="text-[var(--accent)] underline">os pilares da infraestrutura</a> ou <a href="#segmentos" class="text-[var(--accent)] underline">selecione outro segmento</a>.
+              Solicite o diagnóstico da sua operação e veja como implantar sites subnichados, GMN com indexação semântica e agentes de triagem 24/7 na sua mesa comercial. Reveja também <a href="#arquitetura" class="text-[var(--accent)] underline">os pilares da infraestrutura comercial</a> ou <a href="#segmentos" class="text-[var(--accent)] underline">selecione outro segmento de atuação</a>.
             </p>
 
             <div class="flex flex-wrap items-center gap-4">
@@ -869,20 +869,28 @@
               <div><strong>Origem / UTM:</strong> <span id="tel-utm">direto</span></div>
               <div><strong>Contingência:</strong> <span id="tel-fallback">sessionStorage + localStorage sincronizados</span></div>
             </div>
+
+            <div class="mt-4 pt-4 border-t border-[var(--line)] flex flex-wrap gap-2">
+              <button type="button" id="btn-download-robots" class="btn-exec-ghost !min-h-[38px] !py-1.5 !px-3 !text-[11px]">
+                Baixar robots.txt
+              </button>
+              <button type="button" id="btn-download-sitemap" class="btn-exec-ghost !min-h-[38px] !py-1.5 !px-3 !text-[11px]">
+                Baixar sitemap.xml
+              </button>
+            </div>
           </aside>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- Rodapé (BRANCO PURO t3) -->
   <footer class="t3 py-8" data-tone>
     <div class="wrap flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 text-sm text-[var(--muted)]">
       <div>
         <strong class="text-[var(--ink)] tracking-wider uppercase">SYNAPTICA</strong> · Infraestrutura Comercial de Captação, Triagem e Conversão ·
-        <a href="#arquitetura" class="underline">Pilares</a> ·
-        <a href="#motor" class="underline">4 Camadas</a> ·
-        <a href="#segmentos" class="underline">Segmentos</a>
+        <a href="#arquitetura" class="underline">Pilares da infraestrutura Synaptica</a> ·
+        <a href="#motor" class="underline">Motor de 4 camadas</a> ·
+        <a href="#segmentos" class="underline">Segmentos atendidos</a>
       </div>
       <div class="flex flex-wrap items-center gap-4">
         <a
@@ -892,7 +900,7 @@
           rel="noopener noreferrer"
           class="font-semibold text-[var(--ink)] underline"
         >
-          WhatsApp (69) 98108-7781
+          Atendimento Synaptyca no WhatsApp (69) 98108-7781
         </a>
         <span>&copy; <span id="ano-corrente">2026</span></span>
       </div>
@@ -1162,6 +1170,58 @@
         });
 
         syncAllMobileDrawers();
+      }
+
+      function triggerDownload(filename, content, mimeType) {
+        var blob = new Blob([content], { type: mimeType });
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        window.setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+      }
+
+      var btnRobots = document.getElementById('btn-download-robots');
+      if (btnRobots) {
+        btnRobots.addEventListener('click', function () {
+          var robotsTxt = [
+            'User-agent: *',
+            'Allow: /',
+            '',
+            'Sitemap: https://synaptica.com.br/sitemap.xml'
+          ].join('\n');
+          triggerDownload('robots.txt', robotsTxt, 'text/plain;charset=utf-8');
+        });
+      }
+
+      var btnSitemap = document.getElementById('btn-download-sitemap');
+      if (btnSitemap) {
+        btnSitemap.addEventListener('click', function () {
+          var today = new Date().toISOString().slice(0, 10);
+          var sitemapXml = [
+            '<?xml version="1.0" encoding="UTF-8"?>',
+            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
+            '  <url>',
+            '    <loc>https://synaptica.com.br/</loc>',
+            '    <lastmod>' + today + '</lastmod>',
+            '    <changefreq>weekly</changefreq>',
+            '    <priority>1.0</priority>',
+            '  </url>',
+            '  <url>',
+            '    <loc>https://synaptica.com.br/autonomos-executivos</loc>',
+            '    <lastmod>' + today + '</lastmod>',
+            '    <changefreq>weekly</changefreq>',
+            '    <priority>0.8</priority>',
+            '  </url>',
+            '</urlset>'
+          ].join('\n');
+          triggerDownload('sitemap.xml', sitemapXml, 'application/xml;charset=utf-8');
+        });
       }
 
       var profileButtons = document.querySelectorAll('[data-profile-key]');
