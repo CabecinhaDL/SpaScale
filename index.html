@@ -44,7 +44,6 @@
 
     .container { max-width: 1140px; margin: 0 auto; padding: 0 24px; }
 
-    /* Header editorial */
     header {
       position: sticky;
       top: 0;
@@ -65,7 +64,6 @@
     .nav-links a:hover { color: var(--primary); }
     @media (min-width: 860px) { .nav-links { display: flex; } }
 
-    /* Botões táteis */
     .btn {
       display: inline-flex;
       align-items: center;
@@ -85,7 +83,6 @@
     .btn-ghost { background: transparent; color: var(--primary); border-color: var(--border); }
     .btn-ghost:hover { border-color: var(--accent); color: var(--accent-hover); }
 
-    /* Linhas divisórias 1px e reveal */
     .rule-draw {
       height: 1px;
       background: var(--border);
@@ -102,7 +99,6 @@
     }
     .reveal.is-visible { opacity: 1; transform: translateY(0); }
 
-    /* Hero Founder-Led */
     .hero { padding: 72px 0 64px; }
     .hero-grid { display: grid; gap: 48px; align-items: center; }
     @media (min-width: 920px) { .hero-grid { grid-template-columns: 1.25fr 0.75fr; } }
@@ -140,7 +136,6 @@
     .band-head h2 { font-size: clamp(1.85rem, 3.4vw, 2.5rem); }
     .band-head p { color: var(--muted); max-width: 48ch; margin: 0; font-size: 0.95rem; }
 
-    /* Hubs SXO + TOC lateral */
     .sxo-layout { display: grid; gap: 32px; }
     @media (min-width: 880px) { .sxo-layout { grid-template-columns: 260px 1fr; align-items: start; } }
     .toc {
@@ -195,7 +190,6 @@
       background: var(--bg);
     }
 
-    /* Estudos de caso anonimizados */
     .cases-grid { display: grid; gap: 20px; }
     @media (min-width: 760px) { .cases-grid { grid-template-columns: repeat(3, 1fr); } }
     .case-card {
@@ -208,7 +202,6 @@
     .case-card dt { font-weight: 700; color: var(--primary); margin-top: 10px; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; }
     .case-card dd { margin: 3px 0 0; color: var(--muted); }
 
-    /* Triagem Multi-step */
     .triage-shell {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -258,6 +251,98 @@
       font-family: inherit;
       font-size: 0.92rem;
     }
+
+    /* Alerta "ESCREVA AQUI" na pergunta final */
+    .focus-final-box {
+      margin-top: 22px;
+      padding: 18px 20px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      border-radius: 2px;
+    }
+    .focus-final-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .focus-final-label {
+      font-size: 0.92rem;
+      font-weight: 700;
+      color: var(--primary);
+    }
+    .write-alert-badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--accent);
+      background: rgba(166, 138, 86, 0.16);
+      color: var(--primary);
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      animation: writePulse 1.7s ease-in-out infinite;
+    }
+    .write-alert-badge.is-filled {
+      animation: none;
+      border-color: var(--primary);
+      background: var(--primary);
+      color: #F8F7F4;
+    }
+    .focus-final-input {
+      width: 100%;
+      padding: 13px 15px;
+      border: 1.5px solid var(--accent);
+      background: var(--surface);
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: var(--ink);
+      box-shadow: 0 0 0 3px rgba(166, 138, 86, 0.18);
+    }
+    .focus-final-input.is-filled {
+      border-color: var(--border);
+      box-shadow: none;
+    }
+    .focus-presets {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .preset-btn {
+      padding: 5px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.78rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .preset-btn:hover, .preset-btn.active {
+      border-color: var(--accent);
+      color: var(--primary);
+      background: rgba(166, 138, 86, 0.12);
+    }
+    .focus-alert-note {
+      margin: 8px 0 0;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent-hover);
+    }
+    .focus-alert-note.is-filled {
+      color: var(--muted);
+      font-weight: 400;
+    }
+    @keyframes writePulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.55; }
+    }
+
     .score-banner {
       margin-top: 20px;
       padding: 16px 18px;
@@ -280,7 +365,7 @@
 
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
-      .reveal, .rule-draw { opacity: 1; transform: none; transition: none; }
+      .reveal, .rule-draw, .write-alert-badge { opacity: 1; transform: none; animation: none; transition: none; }
     }
   </style>
 </head>
@@ -457,6 +542,35 @@
             </div>
           </div>
 
+          <!-- Pergunta final com alerta "ESCREVA AQUI" -->
+          <div class="focus-final-box" id="focusFinalBox">
+            <div class="focus-final-head">
+              <label class="focus-final-label" for="focusFinalInput">
+                Qual o foco principal da sua operação? (ex.: ROAS, LTV, CAC, Margem)
+              </label>
+              <span id="focusAlertBadge" class="write-alert-badge" role="status" aria-live="polite">
+                ESCREVA AQUI
+              </span>
+            </div>
+            <input
+              id="focusFinalInput"
+              class="focus-final-input"
+              type="text"
+              maxlength="120"
+              placeholder="Escreva aqui o foco principal da sua operação (ex.: ROAS, LTV, CAC, Margem)..."
+            />
+            <div class="focus-presets" aria-label="Atalhos de foco">
+              <button type="button" class="preset-btn" data-focus-preset="ROAS">ROAS</button>
+              <button type="button" class="preset-btn" data-focus-preset="LTV">LTV</button>
+              <button type="button" class="preset-btn" data-focus-preset="CAC">CAC</button>
+              <button type="button" class="preset-btn" data-focus-preset="Margem">Margem</button>
+              <button type="button" class="preset-btn" data-focus-preset="ROIC">ROIC</button>
+            </div>
+            <p id="focusAlertNote" class="focus-alert-note">
+              Alerta: escreva aqui o foco principal antes de enviar ao WhatsApp para calibrar o agente.
+            </p>
+          </div>
+
           <div class="score-banner">
             <div>
               <strong>Lead Score: <span id="scoreValue">30</span>/100</strong>
@@ -517,10 +631,10 @@
         area: 'Tributário',
         porte: '',
         urgencia: '',
+        foco: '',
         scores: { area: 30, porte: 0, urgencia: 0 }
       };
 
-      // Captura oculta de UTMs, GCLID e FBCLID
       const params = new URLSearchParams(window.location.search);
       const trackingKeys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content', 'gclid', 'fbclid'];
       const attribution = {};
@@ -537,7 +651,6 @@
         ? 'Atribuição capturada: ' + attrEntries.map(([k, v]) => k + '=' + v).join(' · ')
         : 'Atribuição: direto / sem parâmetros de anúncio';
 
-      // Hubs SXO
       const tocButtons = document.querySelectorAll('.toc button');
       tocButtons.forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -556,14 +669,34 @@
         });
       });
 
-      // Triagem multi-step
       const panels = document.querySelectorAll('[data-step-panel]');
       const pills = document.querySelectorAll('[data-step-pill]');
       const prevBtn = document.getElementById('prevStepBtn');
       const nextBtn = document.getElementById('nextStepBtn');
       const waBtn = document.getElementById('waSubmitBtn');
+      const focusInput = document.getElementById('focusFinalInput');
+      const focusBadge = document.getElementById('focusAlertBadge');
+      const focusNote = document.getElementById('focusAlertNote');
+
+      function syncFocusAlert() {
+        const val = focusInput.value.trim();
+        state.foco = val;
+        const hasFocus = val.length > 0;
+        focusInput.classList.toggle('is-filled', hasFocus);
+        focusBadge.classList.toggle('is-filled', hasFocus);
+        focusNote.classList.toggle('is-filled', hasFocus);
+        focusBadge.textContent = hasFocus ? 'FOCO DEFINIDO' : 'ESCREVA AQUI';
+        focusNote.textContent = hasFocus
+          ? 'Foco registrado para o agente: ' + val
+          : 'Alerta: escreva aqui o foco principal antes de enviar ao WhatsApp para calibrar o agente.';
+
+        document.querySelectorAll('[data-focus-preset]').forEach((btn) => {
+          btn.classList.toggle('active', btn.dataset.focusPreset.toLowerCase() === val.toLowerCase());
+        });
+      }
 
       function computeScore() {
+        syncFocusAlert();
         const total = Math.min(100, state.scores.area + state.scores.porte + state.scores.urgencia);
         document.getElementById('scoreValue').textContent = String(total);
         const qualified = total >= 65;
@@ -580,6 +713,7 @@
           'Área: ' + state.area,
           'Porte: ' + (state.porte || 'não informado'),
           'Urgência: ' + (state.urgencia || 'não informada'),
+          'Foco principal: ' + (state.foco || 'não informado'),
           'Lead Score: ' + total + '/100',
           name ? 'Contato: ' + name + (company ? ' (' + company + ')' : '') : '',
           phone ? 'WhatsApp: ' + phone : '',
@@ -588,7 +722,7 @@
 
         waBtn.href = 'https://wa.me/5569981087781?text=' + encodeURIComponent(summary);
 
-        if (qualified && state.step === 4) {
+        if (qualified && state.step === 4 && state.foco) {
           const payload = { event: 'qualified_legal_lead', score: total, ...state, attribution };
           window.dispatchEvent(new CustomEvent('synaptica:qualified_lead', { detail: payload }));
           document.getElementById('serverEventStatus').textContent =
@@ -615,13 +749,28 @@
         });
       });
 
+      document.querySelectorAll('[data-focus-preset]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          focusInput.value = btn.dataset.focusPreset;
+          computeScore();
+        });
+      });
+
+      waBtn.addEventListener('click', (e) => {
+        if (!focusInput.value.trim()) {
+          e.preventDefault();
+          syncFocusAlert();
+          focusInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          focusInput.focus();
+        }
+      });
+
       prevBtn.addEventListener('click', () => { if (state.step > 1) { state.step -= 1; renderStep(); } });
       nextBtn.addEventListener('click', () => { if (state.step < 4) { state.step += 1; renderStep(); } });
-      ['leadName', 'leadCompany', 'leadPhone'].forEach((id) => {
+      ['leadName', 'leadCompany', 'leadPhone', 'focusFinalInput'].forEach((id) => {
         document.getElementById(id).addEventListener('input', computeScore);
       });
 
-      // Reveal sutil ao rolar
       const io = new IntersectionObserver((entries) => {
         entries.forEach((entry) => {
           if (entry.isIntersecting) {
