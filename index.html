@@ -6,9 +6,84 @@
 <meta name="theme-color" content="#08090c">
 <title>Synaptica — Minimalismo Editorial, FLG, SXO &amp; Eficiência (LTV &gt; CAC)</title>
 <meta name="description" content="Ecossistema pessoal da Synaptica: Primal Branding, Founder-Led Growth, verticais de nicho, simulador LTV/CAC, triagem multi-step e rastreamento de tráfego pago.">
+<meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+<link rel="canonical" href="https://synaptyca.com.br/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": ["ProfessionalService", "Organization"],
+      "@id": "https://synaptyca.com.br/#organization",
+      "name": "Synaptica",
+      "url": "https://synaptyca.com.br/",
+      "telephone": "+55-69-98108-7781",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "telephone": "+55-69-98108-7781",
+        "contactType": "sales",
+        "availableLanguage": ["Portuguese"],
+        "areaServed": "BR"
+      },
+      "address": {
+        "@type": "PostalAddress",
+        "addressLocality": "Porto Velho",
+        "addressRegion": "RO",
+        "addressCountry": "BR"
+      },
+      "areaServed": [
+        { "@type": "City", "name": "Porto Velho" },
+        { "@type": "City", "name": "Ariquemes" },
+        { "@type": "State", "name": "Rondônia" }
+      ],
+      "sameAs": [
+        "https://synaptyca.com.br/spa.executivos",
+        "https://wa.me/5569981087781"
+      ]
+    },
+    {
+      "@type": "WebPage",
+      "@id": "https://synaptyca.com.br/#webpage",
+      "url": "https://synaptyca.com.br/",
+      "name": "Synaptica — Minimalismo Editorial, FLG, SXO & Eficiência",
+      "inLanguage": "pt-BR",
+      "about": { "@id": "https://synaptyca.com.br/#organization" }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "A Synaptica tem escritório aberto ao público ou reuniões presenciais?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A operação é remota e híbrida em Rondônia; reuniões presenciais ocorrem apenas mediante agendamento prévio na base de apoio do GMN."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Interligar outros sites no ecossistema aumenta a indexação semântica?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Ajuda na desambiguação da entidade quando há coerência temática e consistência de marca, sem substituir intenção de busca ou tráfego pago direcionado."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como rastrear e deduplicar conversões entre GA4 e CAPI?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Preservamos UTMs e click IDs em cookie de 90 dias e storage, geramos um event_id por triagem e enviamos ao dataLayer/gtag e ao endpoint server-side via sendBeacon."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
 <style>
 :root{
   --bg:#08090c;--card:#101218;--bd:#232733;--tx:#f1f1f3;--mu:#a3a7b3;
@@ -149,6 +224,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
       <a href="#manifesto">Manifesto</a>
       <a href="#verticais">Verticais</a>
       <a href="#simulador">Simulador</a>
+      <a href="#faq-organico">FAQ</a>
       <a href="#triagem">Triagem</a>
     </nav>
     <button type="button" class="cta solid" data-scroll-target="#triagem">Diagnóstico <span class="arr">→</span></button>
@@ -314,7 +390,35 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
 
   <div class="w"><div class="rule-1px in"></div></div>
 
-  <section id="triagem" class="band">
+  <section id="faq-organico" class="band">
+    <div class="w">
+      <div class="band-head reveal in">
+        <div>
+          <div class="eb">// AEO · GEO · Governança</div>
+          <h2>Respostas diretas para a operação</h2>
+        </div>
+        <p>Consistência de entidade sem expor endereço fixo como fachada aberta.</p>
+      </div>
+      <div class="grid-cards">
+        <article class="card reveal in">
+          <div><div class="eb" style="margin:0">01</div><h3>Reuniões sob agendamento</h3><p>Operação remota/híbrida em Rondônia; encontros presenciais ocorrem apenas com agendamento prévio na base do GMN.</p></div>
+          <div class="meta">// NAP coerente</div>
+        </article>
+        <article class="card reveal in">
+          <div><div class="eb" style="margin:0">02</div><h3>Ecossistema &amp; semântica</h3><p>Conectar rotas e propriedades coerentes ajuda na desambiguação; tração comercial segue vinculada a tráfego pago rastreado.</p></div>
+          <div class="meta">// sameAs controlado</div>
+        </article>
+        <article class="card reveal in">
+          <div><div class="eb" style="margin:0">03</div><h3>GA4 + CAPI deduplicado</h3><p>Cada triagem gera um event_id único no dataLayer/gtag e no endpoint server-side via sendBeacon.</p></div>
+          <div class="meta">// Atribuição 90d</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="w"><div class="rule-1px in"></div></div>
+
+  <section id="triagem" class="band alt">
     <div class="w">
       <div class="band-head reveal in">
         <div>
@@ -405,7 +509,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
 
 <footer>
   <div class="w" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
-    <span>Synaptica · Minimalismo Editorial &amp; Eficiência (LTV &gt; CAC)</span>
+    <span>Synaptica · Porto Velho, Ariquemes &amp; RO · Reuniões sob agendamento</span>
     <span>WhatsApp +55 69 98108-7781</span>
   </div>
 </footer>
@@ -413,6 +517,9 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
 <script>
 (function(){
   const WA = '5569981087781';
+  const COOKIE = 'syn_attrib';
+  const MAX_AGE = 60 * 60 * 24 * 90;
+  const CAPI_ENDPOINT = ''; // opcional: ex. "https://seu-worker.workers.dev/capi-lead"
   const VERTICALS = {
     advogados: 'Advogados',
     imobiliario: 'Imobiliário',
@@ -430,15 +537,79 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     scores: { modelo: 30, gargalo: 0, faixa: 0 }
   };
 
+  function readCookie(name){
+    const m = document.cookie.match('(?:^|; )' + name + '=([^;]*)');
+    return m ? decodeURIComponent(m[1]) : '';
+  }
+  function writeCookie(name, val){
+    document.cookie = name + '=' + encodeURIComponent(val) + '; path=/; max-age=' + MAX_AGE + '; SameSite=Lax';
+  }
+  function readS(k){
+    try { return sessionStorage.getItem(k) || localStorage.getItem(k) || ''; } catch (e) { return ''; }
+  }
+  function writeS(k, v){
+    try { sessionStorage.setItem(k, v); } catch (e) {}
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+  function genId(prefix){
+    const c = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+    let o = '';
+    for (let i = 0; i < 6; i++) o += c.charAt(Math.floor(Math.random() * c.length));
+    return (prefix || 'EV') + '-' + o;
+  }
+
   const params = new URLSearchParams(location.search);
   const utmKeys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid'];
+  let stored = {};
+  try { stored = JSON.parse(readCookie(COOKIE) || '{}'); } catch (e) { stored = {}; }
+
+  const fresh = {};
+  let hasFresh = false;
+  utmKeys.forEach(k => {
+    const v = (params.get(k) || '').trim();
+    if (v) { fresh[k] = v; hasFresh = true; writeS('syn_' + k, v); }
+  });
+  if (hasFresh) {
+    fresh.referrer = document.referrer || '';
+    fresh.landing_page = location.href;
+    stored = fresh;
+    writeCookie(COOKIE, JSON.stringify(stored));
+  } else if (!Object.keys(stored).length) {
+    stored = { referrer: document.referrer || '', landing_page: location.href };
+    writeCookie(COOKIE, JSON.stringify(stored));
+  }
+
   const utms = {};
   utmKeys.forEach(k => {
-    const v = params.get(k) || sessionStorage.getItem('syn_' + k) || '';
-    if (v) { utms[k] = v; sessionStorage.setItem('syn_' + k, v); }
+    const v = stored[k] || readS('syn_' + k) || '';
+    if (v) utms[k] = v;
   });
-  const synRef = sessionStorage.getItem('syn_ref') || ('SYN-' + Math.random().toString(36).slice(2,6).toUpperCase());
-  sessionStorage.setItem('syn_ref', synRef);
+  const synRef = readS('syn_ref') || ('SYN-' + Math.random().toString(36).slice(2,6).toUpperCase());
+  writeS('syn_ref', synRef);
+
+  function trackEvent(eventName, extra){
+    const eventId = genId('EV');
+    const payload = Object.assign({
+      event: eventName,
+      event_id: eventId,
+      session_ref: synRef,
+      vertical: VERTICALS[state.vertical],
+      attribution: utms,
+      page_location: location.href
+    }, extra || {});
+
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push(payload);
+    if (typeof window.gtag === 'function') {
+      window.gtag('event', eventName, Object.assign({ event_id: eventId }, extra || {}));
+    }
+    if (CAPI_ENDPOINT && navigator.sendBeacon) {
+      try {
+        navigator.sendBeacon(CAPI_ENDPOINT, new Blob([JSON.stringify(payload)], { type: 'application/json' }));
+      } catch (e) {}
+    }
+    return eventId;
+  }
 
   function scrollToElement(selector){
     const el = document.querySelector(selector);
@@ -458,6 +629,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('active', b.dataset.v === key));
     document.querySelectorAll('[data-card]').forEach(c => c.classList.toggle('active', c.dataset.card === key));
     document.getElementById('founderActive').textContent = 'Vertical ativa: ' + VERTICALS[key];
+    trackEvent('vertical_select', { vertical_key: key });
     syncTriage();
     if (shouldScroll) scrollToElement('#triagem');
   }
@@ -465,7 +637,6 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
   document.querySelectorAll('.vbtn').forEach(b => b.addEventListener('click', () => setVertical(b.dataset.v, true)));
   document.querySelectorAll('.card .pick').forEach(b => b.addEventListener('click', () => setVertical(b.dataset.v, true)));
 
-  // Simulador LTV/CAC
   const tR = document.getElementById('ticketRange'), rR = document.getElementById('retRange'), cR = document.getElementById('cacRange');
   function calcSim(){
     const t = +tR.value, r = +rR.value, c = +cR.value;
@@ -485,6 +656,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
   const noteEl = document.getElementById('focusNote');
   const waBtn = document.getElementById('waBtn');
   const statusMsg = document.getElementById('statusMsg');
+  let lastEventId = '';
 
   function syncFocusAlert(){
     const v = focusEl.value.trim();
@@ -519,7 +691,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
         empresa ? 'Empresa: ' + empresa : '',
         whats ? 'WhatsApp lead: ' + whats : '',
         'Score: ' + total + '/100',
-        'Sessão: ' + synRef + ' | Origem: ' + origin
+        'Sessão: ' + synRef + (lastEventId ? ' | Evento: ' + lastEventId : '') + ' | Origem: ' + origin
       ].filter(Boolean).join('\n')
     };
   }
@@ -573,6 +745,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
   });
 
   document.getElementById('copyBtn').addEventListener('click', async () => {
+    lastEventId = trackEvent('triage_copy', { score: Math.min(100, state.scores.modelo + state.scores.gargalo + state.scores.faixa) });
     syncTriage();
     const { text } = buildMessage();
     try {
@@ -592,9 +765,13 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
       focusEl.focus();
       return;
     }
+    const total = Math.min(100, state.scores.modelo + state.scores.gargalo + state.scores.faixa);
+    lastEventId = trackEvent('generate_lead', { score: total, focus: focusEl.value.trim(), method: 'whatsapp_triage' });
+    syncTriage();
     statusMsg.textContent = 'Link do WhatsApp preparado com triagem e foco "' + focusEl.value.trim() + '".';
   });
 
+  window.SynAttrib = { ref: synRef, utms: utms, trackEvent: trackEvent };
   renderStep();
 })();
 </script>
