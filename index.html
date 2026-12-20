@@ -7,7 +7,7 @@
 <title>Synaptica — Minimalismo Editorial, FLG, SXO &amp; Eficiência (LTV &gt; CAC)</title>
 <meta name="description" content="Ecossistema pessoal da Synaptica: Primal Branding, Founder-Led Growth, verticais de nicho, simulador LTV/CAC, triagem multi-step e rastreamento de tráfego pago.">
 <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
-<link rel="canonical" href="https://synaptyca.com.br/">
+<link rel="canonical" href="https://synapticascale.vercel.app/">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
@@ -17,9 +17,9 @@
   "@graph": [
     {
       "@type": ["ProfessionalService", "Organization"],
-      "@id": "https://synaptyca.com.br/#organization",
+      "@id": "https://synapticascale.vercel.app/#organization",
       "name": "Synaptica",
-      "url": "https://synaptyca.com.br/",
+      "url": "https://synapticascale.vercel.app/",
       "telephone": "+55-69-98108-7781",
       "contactPoint": {
         "@type": "ContactPoint",
@@ -40,17 +40,17 @@
         { "@type": "State", "name": "Rondônia" }
       ],
       "sameAs": [
-        "https://synaptyca.com.br/spa.executivos",
+        "https://synapticascale.vercel.app/spa.executivos",
         "https://wa.me/5569981087781"
       ]
     },
     {
       "@type": "WebPage",
-      "@id": "https://synaptyca.com.br/#webpage",
-      "url": "https://synaptyca.com.br/",
+      "@id": "https://synapticascale.vercel.app/#webpage",
+      "url": "https://synapticascale.vercel.app/",
       "name": "Synaptica — Minimalismo Editorial, FLG, SXO & Eficiência",
       "inLanguage": "pt-BR",
-      "about": { "@id": "https://synaptyca.com.br/#organization" }
+      "about": { "@id": "https://synapticascale.vercel.app/#organization" }
     },
     {
       "@type": "FAQPage",
@@ -268,7 +268,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
       <div class="bot-floor reveal in">
         <div class="eb" style="margin:0">// Linha de Produção · Coleta → Triagem → Venda → Follow-up</div>
         <div class="bot-grid">
-          <div class="bot-node"><b>BOT-01</b><span>Coleta</span><p>Captura UTM, gclid, fbclid e contexto sem atrito.</p></div>
+          <div class="bot-node"><b>BOT-01</b><span>Coleta</span><p>Captura UTM, gclid, fbclid, srsltid e contexto sem atrito.</p></div>
           <div class="bot-node"><b>BOT-02</b><span>Triagem</span><p>Pontua fit, urgência e vertical de nicho.</p></div>
           <div class="bot-node"><b>BOT-03</b><span>Venda</span><p>Registra receita nova e dispara conversão qualificada.</p></div>
           <div class="bot-node"><b>BOT-04</b><span>Follow-up</span><p>Agenda retorno e protege retenção no LTV.</p></div>
@@ -559,7 +559,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
   }
 
   const params = new URLSearchParams(location.search);
-  const utmKeys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid'];
+  const utmKeys = ['utm_source','utm_medium','utm_campaign','utm_term','utm_content','gclid','fbclid','srsltid'];
   let stored = {};
   try { stored = JSON.parse(readCookie(COOKIE) || '{}'); } catch (e) { stored = {}; }
 
@@ -571,11 +571,11 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
   });
   if (hasFresh) {
     fresh.referrer = document.referrer || '';
-    fresh.landing_page = location.href;
+    fresh.landing_page = 'https://synapticascale.vercel.app' + location.pathname;
     stored = fresh;
     writeCookie(COOKIE, JSON.stringify(stored));
   } else if (!Object.keys(stored).length) {
-    stored = { referrer: document.referrer || '', landing_page: location.href };
+    stored = { referrer: document.referrer || '', landing_page: 'https://synapticascale.vercel.app' + location.pathname };
     writeCookie(COOKIE, JSON.stringify(stored));
   }
 
@@ -595,7 +595,8 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
       session_ref: synRef,
       vertical: VERTICALS[state.vertical],
       attribution: utms,
-      page_location: location.href
+      page_location: 'https://synapticascale.vercel.app' + location.pathname,
+      canonical_host: 'synapticascale.vercel.app'
     }, extra || {});
 
     window.dataLayer = window.dataLayer || [];
