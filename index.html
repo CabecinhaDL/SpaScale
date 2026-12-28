@@ -250,7 +250,10 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
       <a href="#sobre">Sobre</a>
       <a href="#triagem">Triagem</a>
     </nav>
-    <button type="button" class="cta solid" data-scroll-target="#triagem">Diagnóstico <span class="arr">→</span></button>
+    <div style="display:flex;gap:8px;align-items:center">
+      <button type="button" class="cta" data-paid-traffic="#triagem">Tráfego Pago</button>
+      <button type="button" class="cta solid" data-scroll-target="#triagem">Diagnóstico <span class="arr">→</span></button>
+    </div>
   </div>
 </header>
 
@@ -476,7 +479,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
           <div class="eb">// Triagem Multi-Step &amp; Captura Final</div>
           <h2>Diagnóstico rápido para o WhatsApp</h2>
         </div>
-        <p>Qualifica o lead, preserva UTMs e exige o foco principal antes do envio.</p>
+        <p>Qualifica o lead, preserva UTMs e exige @ + nome + empresa + foco principal antes do envio.</p>
       </div>
 
       <div class="triage-shell reveal in">
@@ -484,7 +487,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
           <button type="button" class="step-pill active" data-sp="1">1. Modelo</button>
           <button type="button" class="step-pill" data-sp="2">2. Gargalo</button>
           <button type="button" class="step-pill" data-sp="3">3. Faixa</button>
-          <button type="button" class="step-pill" data-sp="4">4. Contato</button>
+          <button type="button" class="step-pill" data-sp="4">4. Identidade</button>
         </div>
 
         <div data-panel="1" class="opts">
@@ -510,9 +513,9 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
 
         <div data-panel="4" hidden>
           <div class="fields">
-            <input id="fNome" type="text" placeholder="Seu nome">
-            <input id="fEmpresa" type="text" placeholder="Empresa / operação">
-            <input id="fWhats" type="tel" placeholder="WhatsApp com DDD">
+            <input id="fHandle" type="text" placeholder="@ (obrigatório)">
+            <input id="fNome" type="text" placeholder="Seu nome (obrigatório)">
+            <input id="fEmpresa" type="text" placeholder="Nome da empresa (obrigatório)">
           </div>
         </div>
 
@@ -529,7 +532,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
             <button type="button" class="chip" data-chip="Margem">Margem</button>
             <button type="button" class="chip" data-chip="ROIC">ROIC</button>
           </div>
-          <p id="focusNote" class="focus-note">Alerta: escreva aqui o foco principal antes de enviar ao WhatsApp.</p>
+          <p id="focusNote" class="focus-note">Alerta: preencha @, nome, empresa e foco principal antes de enviar ao WhatsApp.</p>
         </div>
 
         <div class="preview-box">
@@ -547,6 +550,9 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
             <button type="button" class="cta" id="nextBtn">Próxima etapa <span class="arr">→</span></button>
             <button type="button" class="cta" id="copyBtn">Copiar resumo</button>
             <button type="button" class="cta" id="llmsBtn">Baixar llms.txt</button>
+            <a id="paidBtn" class="cta" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer">
+              Tráfego Pago <span class="arr">→</span>
+            </a>
             <a id="waBtn" class="cta solid" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer">
               Abrir WhatsApp <span class="arr">→</span>
             </a>
@@ -588,6 +594,12 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     foco: '',
     scores: { modelo: 30, gargalo: 0, faixa: 0 }
   };
+
+  function normalizeHandle(raw){
+    const clean = (raw || '').trim();
+    if (!clean) return '';
+    return clean.charAt(0) === '@' ? clean : '@' + clean;
+  }
 
   function readCookie(name){
     const m = document.cookie.match('(?:^|; )' + name + '=([^;]*)');
@@ -676,6 +688,17 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     btn.addEventListener('click', () => scrollToElement(btn.getAttribute('data-scroll-target')));
   });
 
+  document.querySelectorAll('[data-paid-traffic]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      if (!focusEl.value.trim()) focusEl.value = 'ROAS / Tráfego Pago';
+      state.gargalo = state.gargalo || 'Escala de ROAS';
+      state.scores.gargalo = state.scores.gargalo || 30;
+      trackEvent('paid_traffic_cta_click', { vertical_key: state.vertical });
+      syncTriage();
+      scrollToElement('#triagem');
+    });
+  });
+
   function setVertical(key, shouldScroll){
     if (!VERTICALS[key]) return;
     state.vertical = key;
@@ -708,41 +731,52 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
   const badgeEl = document.getElementById('focusBadge');
   const noteEl = document.getElementById('focusNote');
   const waBtn = document.getElementById('waBtn');
+  const paidBtn = document.getElementById('paidBtn');
   const statusMsg = document.getElementById('statusMsg');
   let lastEventId = '';
+
+  function getIdentity(){
+    return {
+      handle: normalizeHandle(document.getElementById('fHandle').value),
+      nome: document.getElementById('fNome').value.trim(),
+      empresa: document.getElementById('fEmpresa').value.trim()
+    };
+  }
 
   function syncFocusAlert(){
     const v = focusEl.value.trim();
     state.foco = v;
-    const ok = v.length > 0;
+    const id = getIdentity();
+    const idOk = Boolean(id.handle && id.nome && id.empresa);
+    const ok = v.length > 0 && idOk;
     focusEl.classList.toggle('ok', ok);
     badgeEl.classList.toggle('ok', ok);
     noteEl.classList.toggle('ok', ok);
-    badgeEl.textContent = ok ? 'FOCO DEFINIDO' : 'ESCREVA AQUI';
-    noteEl.textContent = ok ? 'Foco registrado: ' + v : 'Alerta: escreva aqui o foco principal antes de enviar ao WhatsApp.';
+    badgeEl.textContent = ok ? 'PRONTO P/ ENVIO' : 'PREENCHA @, NOME, EMPRESA E FOCO';
+    noteEl.textContent = ok
+      ? ('Registrado: ' + id.handle + ' · ' + id.nome + ' · ' + id.empresa + ' · Foco: ' + v)
+      : 'Alerta: preencha @, nome, empresa e foco principal antes de enviar ao WhatsApp.';
     document.querySelectorAll('[data-chip]').forEach(c => c.classList.toggle('active', c.dataset.chip.toLowerCase() === v.toLowerCase()));
   }
 
-  function buildMessage(){
+  function buildMessage(mode){
     const total = Math.min(100, state.scores.modelo + state.scores.gargalo + state.scores.faixa);
-    const nome = document.getElementById('fNome').value.trim();
-    const empresa = document.getElementById('fEmpresa').value.trim();
-    const whats = document.getElementById('fWhats').value.trim();
+    const id = getIdentity();
     const origin = utmKeys.filter(k => utms[k]).map(k => k + '=' + utms[k]).join(' | ') || 'direto';
 
     return {
       total,
       origin,
       text: [
-        'Synaptica — Diagnóstico',
+        'Synaptica — ' + (mode === 'paid' ? 'Tráfego Pago' : 'Diagnóstico'),
         'Vertical: ' + VERTICALS[state.vertical],
         'Modelo: ' + state.modelo,
         'Gargalo: ' + (state.gargalo || 'não informado'),
         'Faixa: ' + (state.faixa || 'não informada'),
         'Foco principal: ' + (state.foco || 'ESCREVA AQUI'),
-        nome ? 'Nome: ' + nome : '',
-        empresa ? 'Empresa: ' + empresa : '',
-        whats ? 'WhatsApp lead: ' + whats : '',
+        '@: ' + (id.handle || 'não informado'),
+        'Nome: ' + (id.nome || 'não informado'),
+        'Empresa: ' + (id.empresa || 'não informada'),
         'Score: ' + total + '/100',
         'Sessão: ' + synRef + (lastEventId ? ' | Evento: ' + lastEventId : '') + ' | Origem: ' + origin
       ].filter(Boolean).join('\n')
@@ -751,12 +785,14 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
 
   function syncTriage(){
     syncFocusAlert();
-    const { total, origin, text } = buildMessage();
+    const { total, origin, text } = buildMessage('diag');
+    const paidMsg = buildMessage('paid').text;
     document.getElementById('scoreOut').textContent = total;
     document.getElementById('tierOut').textContent = total >= 65 ? '(Qualificado para prioridade)' : '(Em triagem)';
     document.getElementById('waPreview').textContent = text;
     document.getElementById('trackOut').textContent = 'Sessão: ' + synRef + ' · Vertical: ' + VERTICALS[state.vertical] + ' · Origem: ' + origin;
     waBtn.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(text);
+    paidBtn.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(paidMsg);
   }
 
   function renderStep(){
@@ -786,7 +822,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     statusMsg.textContent = 'Foco "' + c.dataset.chip + '" aplicado à mensagem.';
   }));
 
-  ['fNome','fEmpresa','fWhats','focusFinal'].forEach(id => {
+  ['fHandle','fNome','fEmpresa','focusFinal'].forEach(id => {
     document.getElementById(id).addEventListener('input', syncTriage);
   });
 
@@ -800,7 +836,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
   document.getElementById('copyBtn').addEventListener('click', async () => {
     lastEventId = trackEvent('triage_copy', { score: Math.min(100, state.scores.modelo + state.scores.gargalo + state.scores.faixa) });
     syncTriage();
-    const { text } = buildMessage();
+    const { text } = buildMessage('diag');
     try {
       await navigator.clipboard.writeText(text);
       statusMsg.textContent = 'Resumo copiado para a área de transferência.';
@@ -831,20 +867,43 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     statusMsg.textContent = 'llms.txt gerado.';
   });
 
-  waBtn.addEventListener('click', e => {
+  function validateBeforeSend(e, mode){
     syncTriage();
+    const id = getIdentity();
+    if (!id.handle || !id.nome || !id.empresa) {
+      e.preventDefault();
+      state.step = 4;
+      renderStep();
+      statusMsg.textContent = 'Preencha @, nome e empresa antes de abrir o WhatsApp.';
+      scrollToElement('#triagem');
+      if (!id.handle) document.getElementById('fHandle').focus();
+      else if (!id.nome) document.getElementById('fNome').focus();
+      else document.getElementById('fEmpresa').focus();
+      return false;
+    }
     if (!focusEl.value.trim()) {
       e.preventDefault();
       statusMsg.textContent = 'Escreva o foco principal no campo "ESCREVA AQUI" antes de abrir o WhatsApp.';
       scrollToElement('.focus-box');
       focusEl.focus();
-      return;
+      return false;
     }
     const total = Math.min(100, state.scores.modelo + state.scores.gargalo + state.scores.faixa);
-    lastEventId = trackEvent('generate_lead', { score: total, focus: focusEl.value.trim(), method: 'whatsapp_triage' });
+    lastEventId = trackEvent('generate_lead', {
+      score: total,
+      focus: focusEl.value.trim(),
+      handle: id.handle,
+      name: id.nome,
+      company: id.empresa,
+      method: mode === 'paid' ? 'whatsapp_paid_traffic' : 'whatsapp_triage'
+    });
     syncTriage();
-    statusMsg.textContent = 'Link do WhatsApp preparado com triagem e foco "' + focusEl.value.trim() + '".';
-  });
+    statusMsg.textContent = 'Link do WhatsApp preparado com @, nome, empresa e foco "' + focusEl.value.trim() + '".';
+    return true;
+  }
+
+  paidBtn.addEventListener('click', e => validateBeforeSend(e, 'paid'));
+  waBtn.addEventListener('click', e => validateBeforeSend(e, 'diag'));
 
   window.SynAttrib = { ref: synRef, utms: utms, trackEvent: trackEvent };
   renderStep();
