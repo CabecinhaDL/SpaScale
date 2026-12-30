@@ -13,85 +13,91 @@
   --bg:#08090c;--card:#101218;--bd:#232733;--tx:#f1f1f3;--mu:#a3a7b3;
   --a:#D4A64A;--ar:212,166,74;--ok:#34D399;--okr:52,211,153;
   --d:'Playfair Display',Georgia,serif;--s:'Inter',system-ui,sans-serif;
-  --ease:cubic-bezier(0.22,1,0.36,1);
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:88px}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
 body{
   margin:0;background:radial-gradient(ellipse 80% 50% at 0% 0%,rgba(var(--ar),.11),transparent 60%),var(--bg);
   color:var(--tx);font-family:var(--s);line-height:1.7;overflow-x:hidden;
 }
 h1,h2,h3,p{margin:0}
 a{color:inherit;text-decoration:none}
-.w{max-width:1060px;margin:0 auto;padding:0 20px}
+.w{max-width:1080px;margin:0 auto;padding:0 20px}
 .eb{font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--a);margin-bottom:10px}
 
 header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(8,9,12,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
 .hr{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}
 .br{font-family:var(--d);font-size:1rem;font-weight:600}
 .br i{color:var(--a);font-style:normal}
+nav{display:none;gap:18px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+@media(min-width:900px){nav{display:flex}}
 
-.cta{padding:11px 16px;border:1px solid var(--a);color:var(--a);border-radius:6px;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px;transition:.2s}
+.cta{padding:11px 16px;border:1px solid var(--a);color:var(--a);border-radius:6px;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
 .cta.solid{background:var(--a);color:#08090c}
+.cta:disabled{opacity:.4;cursor:not-allowed}
 
-@keyframes pulseWa{
-  0%,100%{transform:scale(1);box-shadow:0 0 0 0 rgba(var(--okr),.85)}
-  50%{transform:scale(1.04);box-shadow:0 0 0 12px rgba(var(--okr),0)}
-}
-.pulse-wa{animation:pulseWa 1s var(--ease) 5;outline:2px solid var(--ok);outline-offset:2px}
-
-.hero{padding:118px 0 42px}
-h1{font-family:var(--d);font-size:clamp(2rem,5vw,3.3rem);line-height:1.1}
+.hero{padding:118px 0 56px}
+h1{font-family:var(--d);font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1}
 h1 em{font-style:normal;color:var(--a)}
-.lead{margin-top:14px;color:var(--mu);max-width:60ch}
-.vbar{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
-.vbtn{padding:8px 13px;border-radius:999px;border:1px solid var(--bd);background:#0d0f15;color:var(--mu);font-size:.72rem;font-weight:600;text-transform:uppercase;cursor:pointer}
-.vbtn.active{border-color:var(--a);color:var(--a);background:rgba(var(--ar),.14)}
+.lead{margin-top:16px;color:#cfd2da;max-width:62ch}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px;padding-top:20px;border-top:1px solid var(--bd)}
+.metrics b{display:block;font-family:var(--d);font-size:1.8rem;color:var(--a)}
+.metrics span{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
 
-section.band{padding:44px 0}
-.triage-shell{background:var(--card);border:1px solid rgba(var(--ar),.38);border-radius:12px;padding:24px}
-.stepper{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:16px}
-.step-pill{padding:9px 6px;border:1px solid var(--bd);border-radius:6px;text-align:center;font-size:.72rem;font-weight:600;color:var(--mu);background:#0d0f15}
-.step-pill.active{background:var(--a);color:#08090c;border-color:var(--a)}
-.step-pill.done{border-color:rgba(var(--okr),.55);color:var(--ok)}
+section.band{padding:64px 0}
+section.alt{background:rgba(255,255,255,.015)}
+.band-head{margin-bottom:24px}
+.band-head h2{font-family:var(--d);font-size:clamp(1.6rem,3.4vw,2.3rem)}
+.band-head p{color:var(--mu);margin-top:8px;max-width:56ch}
 
-.summary{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;font-size:.76rem;color:var(--mu)}
-.summary span{padding:4px 10px;border-radius:999px;border:1px solid var(--bd);background:#0b0d12}
-.summary b{color:#fff}
+.grid-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px}
+.card h3{font-family:var(--d);font-size:1.1rem;margin-top:6px}
+.card p{color:var(--mu);font-size:.86rem;margin-top:6px}
 
-[data-panel]{display:none !important}
-[data-panel][data-active="true"]{display:grid !important}
-[data-panel="4"][data-active="true"]{display:block !important}
+.triage-shell{background:var(--card);border:1px solid rgba(var(--ar),.4);border-radius:12px;padding:24px}
+.crumb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;font-size:.76rem;color:var(--mu)}
+.crumb span{padding:4px 10px;border-radius:999px;border:1px solid var(--bd);background:#0b0d12}
+.crumb b{color:#fff}
 
-.opts{gap:10px}
+.step-box{display:none}
+.step-box.is-open{display:block}
+.opts{display:grid;gap:10px}
 @media(min-width:640px){.opts{grid-template-columns:repeat(2,1fr)}}
 .opt{padding:15px 16px;border:1px solid var(--bd);border-radius:8px;background:#0d0f15;color:var(--tx);text-align:left;cursor:pointer;font-size:.92rem}
-.opt:hover,.opt.selected{border-color:var(--a);background:rgba(var(--ar),.15)}
+.opt:hover,.opt.active{border-color:var(--a);background:rgba(var(--ar),.15)}
 
 .focus-input{width:100%;padding:14px 16px;border-radius:8px;border:1.5px solid var(--a);background:#0b0d12;color:#fff;font-size:.96rem}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
-.chip{padding:7px 13px;border-radius:999px;border:1px solid var(--bd);background:#0d0f15;color:var(--mu);font-size:.76rem;font-weight:600;cursor:pointer}
-.chip:hover,.chip.active{border-color:var(--a);color:var(--a)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--bd);background:#0d0f15;color:var(--mu);font-size:.75rem;font-weight:600;cursor:pointer}
+.chip:hover{border-color:var(--a);color:var(--a)}
 
-.triage-nav{display:flex;justify-content:space-between;align-items:center;margin-top:18px;padding-top:14px;border-top:1px solid var(--bd)}
+.triage-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--bd)}
 .preview{margin-top:16px;padding:12px 14px;border-radius:8px;border:1px solid var(--bd);background:#090b10;font-family:ui-monospace,monospace;font-size:.78rem;color:#d8dce6;white-space:pre-wrap}
 
-footer#rodape{margin-top:48px;border-top:1px solid rgba(var(--ar),.45);background:#0b0d12;padding:34px 0}
-.footer-box{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:22px}
-.footer-fields{display:grid;gap:12px;margin-top:14px}
-@media(min-width:640px){.footer-fields{grid-template-columns:1fr 1fr auto}}
-.footer-fields input{padding:13px 15px;border-radius:8px;border:1px solid var(--bd);background:#08090c;color:#fff;font-size:.94rem}
-.footer-focus{box-shadow:0 0 0 2px var(--ok);border-color:var(--ok)}
+.faq-item{background:#0b0d12;border:1px solid var(--bd);border-radius:10px;padding:16px 20px;margin-bottom:10px}
+.faq-item summary{cursor:pointer;font-weight:600;color:#fff}
+.faq-item p{margin-top:10px;color:#cfd2da;font-size:.9rem}
+
+footer#rodape{margin-top:40px;border-top:1px solid rgba(var(--ar),.45);background:#0b0d12;padding:34px 0}
+.footer-card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:22px}
+.footer-grid{display:grid;gap:12px;margin-top:14px}
+@media(min-width:640px){.footer-grid{grid-template-columns:1fr 1fr auto}}
+.footer-grid input{padding:13px 15px;border-radius:8px;border:1px solid var(--bd);background:#08090c;color:#fff;font-size:.94rem}
+.ring-ok{box-shadow:0 0 0 2px var(--ok);border-color:var(--ok)}
 </style>
 </head>
 <body>
 <header>
   <div class="w hr">
     <a class="br" href="#topo">SPASCALE<i>//</i>Synaptica</a>
-    <div style="display:flex;gap:8px">
-      <a class="cta" href="#rodape">Tráfego Pago</a>
-      <a class="cta solid" href="#triagem">Funil</a>
-    </div>
+    <nav>
+      <a href="#triagem">Triagem</a>
+      <a href="#pilares">Pilares</a>
+      <a href="#faq">Perguntas</a>
+      <a href="#rodape">WhatsApp</a>
+    </nav>
+    <a class="cta solid" href="#triagem">Começar</a>
   </div>
 </header>
 
@@ -99,98 +105,136 @@ footer#rodape{margin-top:48px;border-top:1px solid rgba(var(--ar),.45);backgroun
   <section class="hero">
     <div class="w">
       <div class="eb">// SPASCALE · Synaptica · Tráfego Pago</div>
-      <h1>Cada clique já avança até o <em>foco e o WhatsApp</em>.</h1>
-      <p class="lead">Sem lista gigante nem formulário no meio do caminho. Escolha <strong>Setor</strong> → <strong>Gargalo</strong> → <strong>Faixa</strong> → <strong>Foco</strong>; ao preencher o foco, o site desce direto para o rodapé pedir <strong>Nome + @</strong>.</p>
-      <div class="vbar" id="verticalBar">
-        <button type="button" class="vbtn active" data-v="advogados">Advogados</button>
-        <button type="button" class="vbtn" data-v="imobiliario">Imobiliário</button>
-        <button type="button" class="vbtn" data-v="engenharia">Engenharia</button>
-        <button type="button" class="vbtn" data-v="saude">Clínicas &amp; Saúde</button>
-        <button type="button" class="vbtn" data-v="varejo">Varejo &amp; B2B/B2C</button>
+      <h1>Escala previsível onde o <em>LTV supera o CAC</em>.</h1>
+      <p class="lead">Primal Branding, arquitetura de captura e tráfego pago com rastreio até o WhatsApp.</p>
+      <div class="metrics">
+        <div><b>4.2x</b><span>LTV / CAC alvo</span></div>
+        <div><b>24/7</b><span>Atendimento</span></div>
+        <div><b>100%</b><span>Lastro de origem</span></div>
       </div>
     </div>
   </section>
 
-  <section id="triagem" class="band">
+  <!-- FUNIL SIMPLES: 1 BLOCO VISÍVEL POR VEZ -->
+  <section id="triagem" class="band alt">
     <div class="w">
+      <div class="band-head">
+        <div class="eb">// Triagem por Clique</div>
+        <h2>Escolha o setor e avance até o foco</h2>
+        <p>Cada clique fecha a etapa atual e abre a próxima.</p>
+      </div>
+
       <div class="triage-shell">
-        <div class="stepper">
-          <div class="step-pill active" data-sp="1">1. Setor</div>
-          <div class="step-pill" data-sp="2">2. Gargalo</div>
-          <div class="step-pill" data-sp="3">3. Faixa</div>
-          <div class="step-pill" data-sp="4">4. Foco</div>
+        <div class="crumb">
+          <span>Setor: <b id="cSetor">pendente</b></span>
+          <span>Gargalo: <b id="cGargalo">pendente</b></span>
+          <span>Faixa: <b id="cFaixa">pendente</b></span>
+          <span>Foco: <b id="cFoco">pendente</b></span>
         </div>
 
-        <div class="summary">
-          <span>Vertical: <b id="sumVertical">Advogados</b></span>
-          <span>Setor: <b id="sumModelo">pendente</b></span>
-          <span>Gargalo: <b id="sumGargalo">pendente</b></span>
-          <span>Faixa: <b id="sumFaixa">pendente</b></span>
-          <span>Foco: <b id="sumFoco">pendente</b></span>
-        </div>
-
-        <!-- 1. SETOR -->
-        <div data-panel="1" data-active="true" class="opts">
-          <button type="button" class="opt" data-k="modelo" data-v="B2B">B2B</button>
-          <button type="button" class="opt" data-k="modelo" data-v="Escritório / Serviços">Escritório / Serviços</button>
-          <button type="button" class="opt" data-k="modelo" data-v="B2C">B2C</button>
-          <button type="button" class="opt" data-k="modelo" data-v="Varejo">Varejo</button>
+        <!-- 1. SETORES (aberto no início) -->
+        <div id="step-1" class="step-box is-open">
+          <div class="opts">
+            <button type="button" class="opt" data-k="setor" data-v="B2B">B2B</button>
+            <button type="button" class="opt" data-k="setor" data-v="B2C">B2C</button>
+            <button type="button" class="opt" data-k="setor" data-v="Imobiliária">Imobiliária</button>
+            <button type="button" class="opt" data-k="setor" data-v="Advogados">Advogados</button>
+            <button type="button" class="opt" data-k="setor" data-v="Clínicas">Clínicas</button>
+            <button type="button" class="opt" data-k="setor" data-v="Escritórios">Escritórios</button>
+            <button type="button" class="opt" data-k="setor" data-v="Outros">Outros</button>
+          </div>
         </div>
 
         <!-- 2. GARGALO -->
-        <div data-panel="2" class="opts">
-          <button type="button" class="opt" data-k="gargalo" data-v="CAC alto">CAC alto — mídia sem retorno</button>
-          <button type="button" class="opt" data-k="gargalo" data-v="Retenção / LTV">Retenção / LTV — pouca recompra</button>
-          <button type="button" class="opt" data-k="gargalo" data-v="Escala de ROAS">Escala de ROAS — travado na verba</button>
-          <button type="button" class="opt" data-k="gargalo" data-v="Triagem lenta">Triagem lenta — leads esfriando</button>
+        <div id="step-2" class="step-box">
+          <div class="opts">
+            <button type="button" class="opt" data-k="gargalo" data-v="CAC alto">CAC alto</button>
+            <button type="button" class="opt" data-k="gargalo" data-v="Baixo LTV">Baixo LTV</button>
+            <button type="button" class="opt" data-k="gargalo" data-v="Triagem lenta">Triagem lenta</button>
+            <button type="button" class="opt" data-k="gargalo" data-v="Sem previsibilidade de mídia">Sem previsibilidade de mídia</button>
+          </div>
         </div>
 
         <!-- 3. FAIXA -->
-        <div data-panel="3" class="opts">
-          <button type="button" class="opt" data-k="faixa" data-v="Até R$ 50k/mês">Até R$ 50k/mês</button>
-          <button type="button" class="opt" data-k="faixa" data-v="R$ 50k–250k/mês">R$ 50k–250k/mês</button>
-          <button type="button" class="opt" data-k="faixa" data-v="R$ 250k+/mês">R$ 250k+/mês</button>
-          <button type="button" class="opt" data-k="faixa" data-v="Em validação">Em validação</button>
+        <div id="step-3" class="step-box">
+          <div class="opts">
+            <button type="button" class="opt" data-k="faixa" data-v="Até R$ 50k/mês">Até R$ 50k/mês</button>
+            <button type="button" class="opt" data-k="faixa" data-v="R$ 50k–250k/mês">R$ 50k–250k/mês</button>
+            <button type="button" class="opt" data-k="faixa" data-v="R$ 250k–1M/mês">R$ 250k–1M/mês</button>
+            <button type="button" class="opt" data-k="faixa" data-v="R$ 1M+/mês">R$ 1M+/mês</button>
+          </div>
         </div>
 
-        <!-- 4. FOCO (último preenchimento antes do rodapé) -->
-        <div data-panel="4">
-          <label for="focusInput" style="display:block;font-weight:600;margin-bottom:8px">Qual o foco principal da sua operação? (ex.: ROAS, LTV, CAC, Margem)</label>
-          <input id="focusInput" class="focus-input" type="text" placeholder="Digite ou clique num foco abaixo — ao preencher, desce direto para o rodapé">
+        <!-- 4. FOCO (último antes da CTA do rodapé) -->
+        <div id="step-4" class="step-box">
+          <label for="focoInput" style="display:block;font-weight:600;margin-bottom:8px">Qual o foco principal da sua operação? (ex.: ROAS, LTV, CAC, Margem)</label>
+          <input id="focoInput" class="focus-input" type="text" placeholder="Ex.: ROAS, LTV, CAC, Margem...">
           <div class="chips">
             <button type="button" class="chip" data-chip="ROAS">ROAS</button>
             <button type="button" class="chip" data-chip="LTV">LTV</button>
             <button type="button" class="chip" data-chip="CAC">CAC</button>
             <button type="button" class="chip" data-chip="Margem">Margem</button>
-            <button type="button" class="chip" data-chip="ROIC">ROIC</button>
+          </div>
+          <div style="margin-top:14px">
+            <button type="button" class="cta solid" id="irRodapeBtn">Ir para CTA do Rodapé →</button>
           </div>
         </div>
 
-        <div class="triage-nav">
-          <button type="button" class="cta" id="backBtn">← Voltar para Vertical</button>
-          <span id="stepStatus" style="font-size:.78rem;color:var(--mu)">Etapa 1 de 4</span>
+        <div class="triage-bar">
+          <button type="button" class="cta" id="voltarBtn" disabled>← Voltar</button>
+          <span id="stepLabel" style="font-size:.78rem;color:var(--mu)">Etapa 1 de 4 · Setor</span>
         </div>
 
         <pre id="preview" class="preview"></pre>
       </div>
     </div>
   </section>
+
+  <section id="pilares" class="band">
+    <div class="w">
+      <div class="band-head">
+        <div class="eb">// Arquitetura</div>
+        <h2>O que sustenta a operação</h2>
+      </div>
+      <div class="grid-cards">
+        <div class="card"><div class="eb" style="margin:0">01</div><h3>Primal Branding</h3><p>Identidade coerente do anúncio ao fechamento.</p></div>
+        <div class="card"><div class="eb" style="margin:0">02</div><h3>Tráfego Pago</h3><p>Captação contínua com origem preservada.</p></div>
+        <div class="card"><div class="eb" style="margin:0">03</div><h3>Triagem 24/7</h3><p>Qualificação rápida sem fila manual.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="band alt">
+    <div class="w">
+      <div class="band-head">
+        <div class="eb">// Perguntas Frequentes</div>
+        <h2>Respostas diretas</h2>
+      </div>
+      <details class="faq-item" open>
+        <summary>Como funciona o encaminhamento no WhatsApp?</summary>
+        <p>O resumo com setor, gargalo, faixa e foco segue montado para você preencher Nome e @ no rodapé e chamar.</p>
+      </details>
+      <details class="faq-item">
+        <summary>Posso mudar minha resposta antes de enviar?</summary>
+        <p>Sim, o botão Voltar retorna apenas para a etapa anterior sem jogar para o topo da página.</p>
+      </details>
+    </div>
+  </section>
 </main>
 
-<!-- CTA NO RODAPÉ: NOME + @ + WHATSAPP -->
 <footer id="rodape">
   <div class="w">
-    <div id="footerBox" class="footer-box">
-      <div class="eb" style="margin:0">// CTA Final · Identidade para chamar no WhatsApp</div>
-      <h2 style="font-family:var(--d);font-size:1.5rem;margin-top:4px">Preencha seu Nome e @ para abrir o WhatsApp</h2>
-      <div class="footer-fields">
+    <div id="footerCard" class="footer-card">
+      <div class="eb" style="margin:0">// CTA Final · WhatsApp</div>
+      <h2 style="font-family:var(--d);font-size:1.5rem;margin-top:4px">Preencha Nome e @ para chamar</h2>
+      <div class="footer-grid">
         <input id="ftNome" type="text" placeholder="Seu nome">
         <input id="ftHandle" type="text" placeholder="@seuPerfil">
-        <a id="waLink" class="cta solid" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp →</a>
+        <a id="waBtn" class="cta solid" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp →</a>
       </div>
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:.78rem;color:var(--mu)">
-        <button type="button" class="cta" id="footerBackBtn">← Voltar para Vertical</button>
-        <span>SPASCALE · Synaptica · Tráfego Pago · +55 69 98108-7781</span>
+        <button type="button" class="cta" id="footerVoltarFoco">← Voltar para Foco</button>
+        <span>SPASCALE · Synaptica · +55 69 98108-7781</span>
       </div>
     </div>
   </div>
@@ -199,20 +243,11 @@ footer#rodape{margin-top:48px;border-top:1px solid rgba(var(--ar),.45);backgroun
 <script>
 (function(){
   const WA = '5569981087781';
-  const VERTICALS = {
-    advogados: 'Advogados',
-    imobiliario: 'Imobiliário',
-    engenharia: 'Engenharia',
-    saude: 'Clínicas & Saúde',
-    varejo: 'Varejo & B2B/B2C'
-  };
-  const state = { vertical: 'advogados', step: 1, modelo: '', gargalo: '', faixa: '', foco: '' };
-  let typingTimer = null;
-
-  const panels = Array.from(document.querySelectorAll('[data-panel]'));
-  const pills = Array.from(document.querySelectorAll('[data-sp]'));
-  const focusInput = document.getElementById('focusInput');
-  const waLink = document.getElementById('waLink');
+  const NOMES_ETAPA = { 1: 'Setor', 2: 'Gargalo', 3: 'Faixa', 4: 'Foco' };
+  const state = { step: 1, setor: '', gargalo: '', faixa: '', foco: '' };
+  const focoInput = document.getElementById('focoInput');
+  const waBtn = document.getElementById('waBtn');
+  let focoTimer = null;
 
   function normHandle(v){
     const s = (v || '').trim();
@@ -220,21 +255,18 @@ footer#rodape{margin-top:48px;border-top:1px solid rgba(var(--ar),.45);backgroun
   }
 
   function sync(){
-    const vLabel = VERTICALS[state.vertical] || 'Advogados';
     const nome = document.getElementById('ftNome').value.trim();
     const handle = normHandle(document.getElementById('ftHandle').value);
-
-    document.getElementById('sumVertical').textContent = vLabel;
-    document.getElementById('sumModelo').textContent = state.modelo || 'pendente';
-    document.getElementById('sumGargalo').textContent = state.gargalo || 'pendente';
-    document.getElementById('sumFaixa').textContent = state.faixa || 'pendente';
-    document.getElementById('sumFoco').textContent = state.foco || 'pendente';
-    document.getElementById('stepStatus').textContent = 'Etapa ' + state.step + ' de 4';
+    document.getElementById('cSetor').textContent = state.setor || 'pendente';
+    document.getElementById('cGargalo').textContent = state.gargalo || 'pendente';
+    document.getElementById('cFaixa').textContent = state.faixa || 'pendente';
+    document.getElementById('cFoco').textContent = state.foco || 'pendente';
+    document.getElementById('stepLabel').textContent = 'Etapa ' + state.step + ' de 4 · ' + NOMES_ETAPA[state.step];
+    document.getElementById('voltarBtn').disabled = state.step === 1;
 
     const msg = [
-      'SPASCALE / Synaptica — Tráfego Pago',
-      'Vertical: ' + vLabel,
-      'Setor: ' + (state.modelo || 'não informado'),
+      'SPASCALE / Synaptica',
+      'Setor: ' + (state.setor || 'não informado'),
       'Gargalo: ' + (state.gargalo || 'não informado'),
       'Faixa: ' + (state.faixa || 'não informada'),
       'Foco: ' + (state.foco || 'não informado'),
@@ -243,104 +275,84 @@ footer#rodape{margin-top:48px;border-top:1px solid rgba(var(--ar),.45);backgroun
     ].join('\n');
 
     document.getElementById('preview').textContent = msg;
-    waLink.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
+    waBtn.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
   }
 
-  function goStep(n){
+  function showStep(n, scroll){
     state.step = Math.max(1, Math.min(4, n));
-    panels.forEach(p => {
-      const active = +p.dataset.panel === state.step;
-      p.hidden = !active;
-      p.setAttribute('data-active', active ? 'true' : 'false');
+    [1,2,3,4].forEach(i => {
+      document.getElementById('step-' + i).classList.toggle('is-open', i === state.step);
     });
-    pills.forEach(pill => {
-      const sp = +pill.dataset.sp;
-      pill.classList.toggle('active', sp === state.step);
-      const done = (sp === 1 && state.modelo) || (sp === 2 && state.gargalo) || (sp === 3 && state.faixa) || (sp === 4 && state.foco);
-      pill.classList.toggle('done', Boolean(done && sp !== state.step));
-    });
-    const backBtn = document.getElementById('backBtn');
-    backBtn.textContent = state.step === 1 ? '← Voltar para Vertical' : '← Etapa anterior';
     sync();
-    if (state.step === 4) setTimeout(() => focusInput.focus(), 120);
-  }
-
-  function goFooterAfterFocus(){
-    sync();
-    const footer = document.getElementById('rodape');
-    const box = document.getElementById('footerBox');
-    footer.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    box.classList.add('footer-focus');
-    waLink.classList.remove('pulse-wa');
-    void waLink.offsetWidth;
-    waLink.classList.add('pulse-wa');
-    setTimeout(() => {
-      box.classList.remove('footer-focus');
-      document.getElementById('ftNome').focus();
-    }, 350);
-  }
-
-  document.querySelectorAll('[data-v]').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state.vertical = btn.dataset.v;
-      document.querySelectorAll('[data-v]').forEach(b => b.classList.toggle('active', b === btn));
-      goStep(1);
+    if (scroll) {
       document.getElementById('triagem').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  });
+    }
+    if (state.step === 4) {
+      setTimeout(() => focoInput.focus(), 140);
+    }
+  }
+
+  function irRodape(){
+    sync();
+    const card = document.getElementById('footerCard');
+    document.getElementById('rodape').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    card.classList.add('ring-ok');
+    setTimeout(() => card.classList.remove('ring-ok'), 1500);
+    setTimeout(() => document.getElementById('ftNome').focus(), 250);
+  }
 
   document.querySelectorAll('.opt').forEach(btn => {
     btn.addEventListener('click', () => {
       state[btn.dataset.k] = btn.dataset.v;
-      btn.parentElement.querySelectorAll('.opt').forEach(b => b.classList.toggle('selected', b === btn));
-      goStep(state.step + 1);
+      btn.parentElement.querySelectorAll('.opt').forEach(b => b.classList.toggle('active', b === btn));
+      showStep(state.step + 1, true);
     });
   });
 
   document.querySelectorAll('[data-chip]').forEach(chip => {
     chip.addEventListener('click', () => {
       state.foco = chip.dataset.chip;
-      focusInput.value = state.foco;
-      document.querySelectorAll('[data-chip]').forEach(c => c.classList.toggle('active', c === chip));
-      goFooterAfterFocus();
+      focoInput.value = state.foco;
+      irRodape();
     });
   });
 
-  focusInput.addEventListener('input', () => {
-    state.foco = focusInput.value.trim();
+  focoInput.addEventListener('input', () => {
+    state.foco = focoInput.value.trim();
     sync();
-    clearTimeout(typingTimer);
+    clearTimeout(focoTimer);
     if (state.foco.length >= 2) {
-      typingTimer = setTimeout(goFooterAfterFocus, 750);
+      focoTimer = setTimeout(irRodape, 800);
     }
   });
 
-  focusInput.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && focusInput.value.trim()) {
+  focoInput.addEventListener('keydown', e => {
+    if (e.key === 'Enter' && focoInput.value.trim()) {
       e.preventDefault();
-      clearTimeout(typingTimer);
-      state.foco = focusInput.value.trim();
-      goFooterAfterFocus();
+      clearTimeout(focoTimer);
+      state.foco = focoInput.value.trim();
+      irRodape();
     }
   });
 
-  document.getElementById('backBtn').addEventListener('click', () => {
-    if (state.step === 1) {
-      document.getElementById('verticalBar').scrollIntoView({ behavior: 'smooth', block: 'center' });
-      return;
-    }
-    goStep(state.step - 1);
+  document.getElementById('irRodapeBtn').addEventListener('click', () => {
+    state.foco = focoInput.value.trim();
+    irRodape();
   });
 
-  document.getElementById('footerBackBtn').addEventListener('click', () => {
-    document.getElementById('verticalBar').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  document.getElementById('voltarBtn').addEventListener('click', () => {
+    if (state.step > 1) showStep(state.step - 1, true);
+  });
+
+  document.getElementById('footerVoltarFoco').addEventListener('click', () => {
+    showStep(4, true);
   });
 
   ['ftNome', 'ftHandle'].forEach(id => {
     document.getElementById(id).addEventListener('input', sync);
   });
 
-  waLink.addEventListener('click', e => {
+  waBtn.addEventListener('click', e => {
     sync();
     const nome = document.getElementById('ftNome').value.trim();
     const handle = normHandle(document.getElementById('ftHandle').value);
@@ -351,7 +363,7 @@ footer#rodape{margin-top:48px;border-top:1px solid rgba(var(--ar),.45);backgroun
     }
   });
 
-  goStep(1);
+  showStep(1, false);
 })();
 </script>
 </body>
