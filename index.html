@@ -98,10 +98,10 @@
         },
         {
           "@type": "Question",
-          "name": "Como a triagem em três etapas melhora a qualificação da entrega?",
+          "name": "Como a triagem em etapas melhora a qualificação da entrega?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Separa perfil operacional, estágio de aquisição e identificação do responsável antes do envio, entregando contexto pronto para fechamento."
+            "text": "Separa modelo, gargalo, faixa, identidade e foco principal em passos curtos antes do envio, entregando contexto pronto para fechamento."
           }
         },
         {
@@ -162,6 +162,25 @@ nav a:hover{color:#fff}
 .cta .arr{transition:transform .22s var(--ease)}
 .cta:hover .arr{transform:translateX(3px)}
 
+@keyframes pulsePaidCta{
+  0%,100%{
+    transform:scale(1);
+    box-shadow:0 0 0 0 rgba(var(--ar),.85),0 0 0 4px rgba(255,255,255,.22);
+  }
+  50%{
+    transform:scale(1.04);
+    box-shadow:0 0 0 12px rgba(var(--ar),0),0 0 28px rgba(var(--ar),.65);
+  }
+}
+.pulse-paid{
+  animation:pulsePaidCta 1.05s var(--ease) 5;
+  background:rgba(var(--ar),.22);
+  color:#fff;
+  border-color:#f6d58a;
+  outline:2px solid rgba(var(--ar),.9);
+  outline-offset:2px;
+}
+
 .hero{padding:132px 0 72px}
 .hero-grid{display:grid;gap:32px;align-items:start}
 @media(min-width:920px){.hero-grid{grid-template-columns:1.25fr .75fr}}
@@ -206,7 +225,6 @@ section.alt{background:rgba(255,255,255,.015)}
 .card .pick{margin-top:14px;width:100%;justify-content:center}
 .section-focus{box-shadow:0 0 0 1.5px var(--a),0 18px 44px -20px rgba(var(--ar),.45);border-radius:12px;transition:box-shadow 400ms var(--ease)}
 
-/* FAQ estilo M7 (acordeão em 1 coluna) */
 .faq-head{display:grid;gap:18px;margin-bottom:28px}
 @media(min-width:860px){.faq-head{grid-template-columns:1.1fr .9fr;align-items:end}}
 .faq-head h2{font-family:var(--d);font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.12}
@@ -224,7 +242,6 @@ section.alt{background:rgba(255,255,255,.015)}
 .faq-reading{margin-top:12px;padding:10px 14px;border-left:2px solid var(--a);background:rgba(var(--ar),.06);font-size:.82rem;color:#d8dce6}
 .faq-reading b{color:var(--a);font-weight:600}
 
-/* Quem Somos estilo M7 */
 .about-shell{background:#0b0d12;border:1px solid var(--bd);border-radius:12px;padding:28px}
 .about-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--bd)}
 .about-top h2{font-family:var(--d);font-size:clamp(1.6rem,3.4vw,2.3rem);margin-top:6px}
@@ -245,24 +262,26 @@ section.alt{background:rgba(255,255,255,.015)}
 .sim-out .ratio{font-family:var(--d);font-size:2.2rem;color:var(--ok)}
 .sim-out .gain{margin-top:8px;font-size:.9rem;color:#fff}
 
-.stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
-.step-pill{padding:9px;border:1px solid var(--bd);border-radius:6px;text-align:center;font-size:.74rem;font-weight:600;color:var(--mu);background:#0d0f15;cursor:pointer}
+.stepper{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin-bottom:18px}
+@media(max-width:639px){.stepper{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}}
+.step-pill{padding:8px 4px;border:1px solid var(--bd);border-radius:6px;text-align:center;font-size:.68rem;font-weight:600;color:var(--mu);background:#0d0f15;cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .step-pill.active{background:var(--a);color:#08090c;border-color:var(--a)}
 .step-pill.done{border-color:rgba(var(--okr),.5);color:var(--ok)}
-.step-summary{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;font-size:.76rem;color:var(--mu)}
+.step-hint{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:14px;padding:10px 14px;border-radius:8px;border:1px solid rgba(var(--ar),.35);background:rgba(var(--ar),.08);font-size:.8rem;color:#f6d58a}
+.step-summary{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;font-size:.74rem;color:var(--mu)}
 .step-summary span{padding:4px 10px;border-radius:999px;border:1px solid var(--bd);background:#0b0d12}
 .step-summary span b{color:#fff}
 .opts{display:grid;gap:10px}
 @media(min-width:640px){.opts{grid-template-columns:repeat(2,1fr)}}
-.opt{padding:13px 15px;border:1px solid var(--bd);border-radius:8px;background:#0d0f15;color:var(--tx);text-align:left;cursor:pointer;font-size:.88rem}
+.opt{padding:14px 16px;border:1px solid var(--bd);border-radius:8px;background:#0d0f15;color:var(--tx);text-align:left;cursor:pointer;font-size:.9rem}
 .opt.selected,.opt:hover{border-color:var(--a);background:rgba(var(--ar),.14)}
 .fields{display:grid;gap:12px}
 @media(min-width:640px){.fields{grid-template-columns:repeat(3,1fr)}}
 .fields input{width:100%;padding:12px 14px;border-radius:8px;border:1px solid var(--bd);background:#0d0f15;color:var(--tx);font-family:inherit}
 
-.focus-box{margin-top:20px;padding:18px;border-radius:10px;border:1px solid var(--bd);background:#0b0d12}
+.focus-box{padding:18px;border-radius:10px;border:1px solid var(--bd);background:#0b0d12}
 .focus-head{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
-.focus-head label{font-size:.86rem;font-weight:600;color:#fff}
+.focus-head label{font-size:.9rem;font-weight:600;color:#fff}
 .alert-badge{
   padding:4px 10px;border-radius:999px;border:1px solid var(--a);
   background:rgba(var(--ar),.18);color:#f6d58a;font-size:.66rem;font-weight:700;
@@ -277,7 +296,7 @@ section.alt{background:rgba(255,255,255,.015)}
 }
 .focus-input.ok{border-color:var(--bd);box-shadow:none}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{padding:5px 11px;border-radius:999px;border:1px solid var(--bd);background:transparent;color:var(--mu);font-size:.72rem;font-weight:600;cursor:pointer}
+.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--bd);background:transparent;color:var(--mu);font-size:.74rem;font-weight:600;cursor:pointer}
 .chip:hover,.chip.active{border-color:var(--a);color:var(--a)}
 .focus-note{margin-top:8px;font-size:.78rem;color:#f3cf7c}
 .focus-note.ok{color:var(--mu)}
@@ -393,7 +412,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
           <div class="eb">// Verticais de Nicho (SXO)</div>
           <h2>Escolha a vertical da sua operação</h2>
         </div>
-        <p>Ao clicar em qualquer vertical, o site seleciona o nicho e rola direto para a triagem.</p>
+        <p>Ao clicar em qualquer vertical, o site seleciona o nicho e avança direto para a triagem.</p>
       </div>
       <div class="grid-cards">
         <article class="card active" data-card="advogados">
@@ -492,11 +511,11 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
 
         <details class="faq-item">
           <summary>
-            <span>3. Como a triagem em três etapas melhora a qualificação da entrega?</span>
+            <span>3. Como a triagem em etapas melhora a qualificação da entrega?</span>
             <span class="faq-plus" aria-hidden="true">+</span>
           </summary>
           <div class="faq-body">
-            <p><b>Resposta:</b> Separa perfil operacional, estágio de aquisição e identificação do responsável antes do envio, entregando contexto pronto para fechamento.</p>
+            <p><b>Resposta:</b> Separa modelo, gargalo, faixa, identidade e foco principal em passos curtos antes do envio, entregando contexto pronto para fechamento.</p>
             <div class="faq-reading"><b>Leitura:</b> menos ruído na abertura significa mais velocidade na decisão.</div>
           </div>
         </details>
@@ -569,37 +588,47 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
           <div class="eb">// Triagem Multi-Step &amp; Captura Final</div>
           <h2>Diagnóstico rápido para o WhatsApp</h2>
         </div>
-        <p>Cada clique avança para a próxima etapa. Use Voltar para retornar apenas ao passo anterior ou escolher a vertical.</p>
+        <p>Um passo por vez: setor/modelo → gargalo → faixa → identidade → foco principal.</p>
       </div>
 
       <div id="triageShell" class="triage-shell reveal in">
         <div class="stepper" role="tablist">
-          <button type="button" class="step-pill active" data-sp="1">1. Modelo</button>
+          <button type="button" class="step-pill active" data-sp="1">1. Setor</button>
           <button type="button" class="step-pill" data-sp="2">2. Gargalo</button>
           <button type="button" class="step-pill" data-sp="3">3. Faixa</button>
           <button type="button" class="step-pill" data-sp="4">4. Identidade</button>
+          <button type="button" class="step-pill" data-sp="5">5. Foco</button>
+        </div>
+
+        <div id="stepHint" class="step-hint">
+          <span id="stepHintText">Clique em um setor/modelo para avançar para o gargalo.</span>
+          <strong id="stepCounter">Etapa 1 de 5</strong>
         </div>
 
         <div class="step-summary" aria-label="Resumo do funil">
-          <span>Modelo: <b id="sumModelo">Escritório / Serviços</b></span>
+          <span>Setor: <b id="sumModelo">pendente</b></span>
           <span>Gargalo: <b id="sumGargalo">pendente</b></span>
           <span>Faixa: <b id="sumFaixa">pendente</b></span>
+          <span>Foco: <b id="sumFoco">pendente</b></span>
         </div>
 
+        <!-- Passo 1: Setor / Modelo -->
         <div data-panel="1" class="opts">
-          <button type="button" class="opt selected" data-k="modelo" data-v="Escritório / Serviços" data-s="30">Escritório / Serviços</button>
           <button type="button" class="opt" data-k="modelo" data-v="B2B" data-s="35">B2B</button>
+          <button type="button" class="opt" data-k="modelo" data-v="Escritório / Serviços" data-s="30">Escritório / Serviços</button>
           <button type="button" class="opt" data-k="modelo" data-v="B2C" data-s="25">B2C</button>
           <button type="button" class="opt" data-k="modelo" data-v="Varejo" data-s="30">Varejo</button>
         </div>
 
+        <!-- Passo 2: Gargalo -->
         <div data-panel="2" class="opts" hidden>
-          <button type="button" class="opt" data-k="gargalo" data-v="CAC alto" data-s="30">CAC alto</button>
-          <button type="button" class="opt" data-k="gargalo" data-v="Retenção / LTV" data-s="35">Retenção / LTV</button>
-          <button type="button" class="opt" data-k="gargalo" data-v="Escala de ROAS" data-s="30">Escala de ROAS</button>
-          <button type="button" class="opt" data-k="gargalo" data-v="Triagem lenta" data-s="25">Triagem lenta</button>
+          <button type="button" class="opt" data-k="gargalo" data-v="CAC alto" data-s="30">CAC alto — resolver mídia cara</button>
+          <button type="button" class="opt" data-k="gargalo" data-v="Retenção / LTV" data-s="35">Retenção / LTV — resolver recompra</button>
+          <button type="button" class="opt" data-k="gargalo" data-v="Escala de ROAS" data-s="30">Escala de ROAS — resolver retorno</button>
+          <button type="button" class="opt" data-k="gargalo" data-v="Triagem lenta" data-s="25">Triagem lenta — resolver fila</button>
         </div>
 
+        <!-- Passo 3: Faixa de faturamento -->
         <div data-panel="3" class="opts" hidden>
           <button type="button" class="opt" data-k="faixa" data-v="Até R$ 50k/mês" data-s="15">Até R$ 50k/mês</button>
           <button type="button" class="opt" data-k="faixa" data-v="R$ 50k–250k/mês" data-s="30">R$ 50k–250k/mês</button>
@@ -607,28 +636,39 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
           <button type="button" class="opt" data-k="faixa" data-v="Em validação" data-s="10">Em validação</button>
         </div>
 
+        <!-- Passo 4: Identidade -->
         <div data-panel="4" hidden>
           <div class="fields">
             <input id="fHandle" type="text" placeholder="@ (obrigatório)">
             <input id="fNome" type="text" placeholder="Seu nome (obrigatório)">
             <input id="fEmpresa" type="text" placeholder="Nome da empresa (obrigatório)">
           </div>
+          <div style="margin-top:12px;display:flex;justify-content:flex-end">
+            <button type="button" class="cta solid" id="toFocusBtn">Continuar para Foco <span class="arr">→</span></button>
+          </div>
         </div>
 
-        <div id="focusBox" class="focus-box">
-          <div class="focus-head">
-            <label for="focusFinal">Qual o foco principal da sua operação? (ex.: ROAS, LTV, CAC, Margem)</label>
-            <span id="focusBadge" class="alert-badge" role="status" aria-live="polite">ESCREVA AQUI</span>
+        <!-- Passo 5: Foco Principal -->
+        <div data-panel="5" hidden>
+          <div id="focusBox" class="focus-box">
+            <div class="focus-head">
+              <label for="focusFinal">Qual o foco principal da sua operação? (ex.: ROAS, LTV, CAC, Margem)</label>
+              <span id="focusBadge" class="alert-badge" role="status" aria-live="polite">ESCREVA AQUI</span>
+            </div>
+            <input id="focusFinal" class="focus-input" type="text" maxlength="120" placeholder="Escreva aqui o foco principal da sua operação (ex.: ROAS, LTV, CAC, Margem)...">
+            <div class="chips">
+              <button type="button" class="chip" data-chip="ROAS">ROAS</button>
+              <button type="button" class="chip" data-chip="LTV">LTV</button>
+              <button type="button" class="chip" data-chip="CAC">CAC</button>
+              <button type="button" class="chip" data-chip="Margem">Margem</button>
+              <button type="button" class="chip" data-chip="ROIC">ROIC</button>
+            </div>
+            <p id="focusNote" class="focus-note">Alerta: preencha @, nome, empresa e foco principal antes de enviar ao WhatsApp.</p>
+            <div style="margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;align-items:center">
+              <button type="button" class="cta solid" id="nextStepCtaBtn">Próximo passo <span class="arr">→</span></button>
+              <span style="font-size:.76rem;color:var(--mu)">Leva até o botão <b>Tráfego Pago</b> pulsando ou escolha <b>Abrir WhatsApp</b>.</span>
+            </div>
           </div>
-          <input id="focusFinal" class="focus-input" type="text" maxlength="120" placeholder="Escreva aqui o foco principal da sua operação (ex.: ROAS, LTV, CAC, Margem)...">
-          <div class="chips">
-            <button type="button" class="chip" data-chip="ROAS">ROAS</button>
-            <button type="button" class="chip" data-chip="LTV">LTV</button>
-            <button type="button" class="chip" data-chip="CAC">CAC</button>
-            <button type="button" class="chip" data-chip="Margem">Margem</button>
-            <button type="button" class="chip" data-chip="ROIC">ROIC</button>
-          </div>
-          <p id="focusNote" class="focus-note">Alerta: preencha @, nome, empresa e foco principal antes de enviar ao WhatsApp.</p>
         </div>
 
         <div class="preview-box">
@@ -638,12 +678,11 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
 
         <div id="ctaFinalBar" class="footer-bar">
           <div>
-            <strong style="color:#fff">Score: <span id="scoreOut">30</span>/100</strong>
+            <strong style="color:#fff">Score: <span id="scoreOut">0</span>/100</strong>
             <span id="tierOut" style="margin-left:8px">(Em triagem)</span>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <button type="button" class="cta" id="prevBtn">Voltar</button>
-            <button type="button" class="cta" id="nextBtn">Próxima etapa <span class="arr">→</span></button>
+            <button type="button" class="cta" id="prevBtn">← Escolher vertical</button>
             <button type="button" class="cta" id="copyBtn">Copiar resumo</button>
             <button type="button" class="cta" id="llmsBtn">Baixar llms.txt</button>
             <a id="paidBtn" class="cta" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer">
@@ -684,14 +723,21 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     saude: 'Clínicas & Saúde',
     varejo: 'Varejo & B2B/B2C'
   };
+  const STEP_HINTS = {
+    1: 'Clique em um setor/modelo para abrir o gargalo.',
+    2: 'Escolha uma solução de gargalo que você quer resolver.',
+    3: 'Selecione a faixa média de faturamento para abrir a identidade.',
+    4: 'Preencha @, nome e empresa e clique em Continuar para Foco.',
+    5: 'Escreva o foco principal e clique em Próximo passo para destacar Tráfego Pago.'
+  };
   const state = {
     vertical: 'advogados',
     step: 1,
-    modelo: 'Escritório / Serviços',
+    modelo: '',
     gargalo: '',
     faixa: '',
     foco: '',
-    scores: { modelo: 30, gargalo: 0, faixa: 0 }
+    scores: { modelo: 0, gargalo: 0, faixa: 0 }
   };
 
   function normalizeHandle(raw){
@@ -788,15 +834,12 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     setTimeout(() => el.classList.remove('section-focus'), 1200);
   }
 
-  function isNearFinalCta(){
-    const bar = document.getElementById('ctaFinalBar');
-    const footer = document.getElementById('rodapeFooter');
-    const rectBar = bar ? bar.getBoundingClientRect() : null;
-    const rectFooter = footer ? footer.getBoundingClientRect() : null;
-    const vh = window.innerHeight || 800;
-    const barVisible = rectBar && rectBar.top < vh && rectBar.bottom > 0;
-    const footerVisible = rectFooter && rectFooter.top < vh && rectFooter.bottom > 0;
-    return Boolean(barVisible || footerVisible);
+  function pulsePaidTrafficButton(){
+    paidBtn.classList.remove('pulse-paid');
+    void paidBtn.offsetWidth;
+    paidBtn.classList.add('pulse-paid');
+    scrollToElement('#ctaFinalBar', Math.round((window.innerHeight || 800) * 0.45));
+    setTimeout(() => paidBtn.classList.remove('pulse-paid'), 5300);
   }
 
   function goToVerticalSelector(){
@@ -817,9 +860,10 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
       if (!focusEl.value.trim()) focusEl.value = 'ROAS / Tráfego Pago';
       state.gargalo = state.gargalo || 'Escala de ROAS';
       state.scores.gargalo = state.scores.gargalo || 30;
-      state.step = 4;
+      state.step = 5;
       trackEvent('paid_traffic_cta_click', { vertical_key: state.vertical });
-      renderStep(true);
+      renderStep(false);
+      pulsePaidTrafficButton();
     });
   });
 
@@ -877,7 +921,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     focusEl.classList.toggle('ok', ok);
     badgeEl.classList.toggle('ok', ok);
     noteEl.classList.toggle('ok', ok);
-    badgeEl.textContent = ok ? 'PRONTO P/ ENVIO' : 'PREENCHA @, NOME, EMPRESA E FOCO';
+    badgeEl.textContent = ok ? 'PRONTO P/ ENVIO' : 'ESCREVA AQUI';
     noteEl.textContent = ok
       ? ('Registrado: ' + id.handle + ' · ' + id.nome + ' · ' + id.empresa + ' · Foco: ' + v)
       : 'Alerta: preencha @, nome, empresa e foco principal antes de enviar ao WhatsApp.';
@@ -895,7 +939,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
       text: [
         'SPASCALE / Synaptica — ' + (mode === 'paid' ? 'Tráfego Pago' : 'Diagnóstico'),
         'Vertical: ' + VERTICALS[state.vertical],
-        'Modelo: ' + state.modelo,
+        'Setor/Modelo: ' + (state.modelo || 'não informado'),
         'Gargalo: ' + (state.gargalo || 'não informado'),
         'Faixa: ' + (state.faixa || 'não informada'),
         'Foco principal: ' + (state.foco || 'ESCREVA AQUI'),
@@ -913,6 +957,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     document.getElementById('sumModelo').textContent = state.modelo || 'pendente';
     document.getElementById('sumGargalo').textContent = state.gargalo || 'pendente';
     document.getElementById('sumFaixa').textContent = state.faixa || 'pendente';
+    document.getElementById('sumFoco').textContent = state.foco || 'pendente';
     const { total, origin, text } = buildMessage('diag');
     const paidMsg = buildMessage('paid').text;
     document.getElementById('scoreOut').textContent = total;
@@ -928,30 +973,28 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     document.querySelectorAll('[data-sp]').forEach(p => {
       const sp = +p.dataset.sp;
       p.classList.toggle('active', sp === state.step);
-      const done = (sp === 1 && state.modelo) || (sp === 2 && state.gargalo) || (sp === 3 && state.faixa);
+      const done = (sp === 1 && state.modelo) || (sp === 2 && state.gargalo) || (sp === 3 && state.faixa) || (sp === 5 && state.foco);
       p.classList.toggle('done', Boolean(done && sp !== state.step));
     });
+    document.getElementById('stepHintText').textContent = STEP_HINTS[state.step] || '';
+    document.getElementById('stepCounter').textContent = 'Etapa ' + state.step + ' de 5';
+
     const prevBtn = document.getElementById('prevBtn');
-    prevBtn.disabled = false;
-    prevBtn.textContent = state.step === 1 ? '← Escolher vertical' : 'Voltar';
-    document.getElementById('nextBtn').disabled = state.step === 4;
+    prevBtn.textContent = state.step === 1 ? '← Escolher vertical' : '← Etapa anterior';
     syncTriage();
 
     if (shouldScroll) {
-      const targetPanel = document.querySelector('[data-panel="' + state.step + '"]');
-      scrollToElement('#triageShell', 110);
+      scrollToElement('#triageShell', 105);
       if (state.step === 4) {
-        setTimeout(() => document.getElementById('fHandle').focus(), 260);
-      } else if (targetPanel) {
-        const firstOpt = targetPanel.querySelector('.opt');
-        if (firstOpt) firstOpt.focus({ preventScroll: true });
+        setTimeout(() => document.getElementById('fHandle').focus(), 240);
+      } else if (state.step === 5) {
+        setTimeout(() => focusEl.focus(), 240);
       }
     }
   }
 
   document.querySelectorAll('[data-sp]').forEach(pill => pill.addEventListener('click', () => {
     const targetStep = +pill.dataset.sp;
-    // Impede pular etapas não preenchidas para frente
     if (targetStep === 2 && !state.modelo) return;
     if (targetStep === 3 && (!state.modelo || !state.gargalo)) return;
     if (targetStep === 4 && (!state.modelo || !state.gargalo || !state.faixa)) return;
@@ -967,10 +1010,34 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     renderStep(true);
   }));
 
+  document.getElementById('toFocusBtn').addEventListener('click', () => {
+    const id = getIdentity();
+    if (!id.handle || !id.nome || !id.empresa) {
+      statusMsg.textContent = 'Preencha @, nome e empresa para avançar ao foco principal.';
+      if (!id.handle) document.getElementById('fHandle').focus();
+      else if (!id.nome) document.getElementById('fNome').focus();
+      else document.getElementById('fEmpresa').focus();
+      return;
+    }
+    state.step = 5;
+    renderStep(true);
+  });
+
+  document.getElementById('nextStepCtaBtn').addEventListener('click', () => {
+    if (!focusEl.value.trim()) {
+      statusMsg.textContent = 'Escreva ou clique no foco principal antes de ir para o próximo passo.';
+      focusEl.focus();
+      return;
+    }
+    syncTriage();
+    statusMsg.textContent = 'Foco registrado. Clique em Tráfego Pago (pulsando) ou Abrir WhatsApp.';
+    pulsePaidTrafficButton();
+  });
+
   document.querySelectorAll('[data-chip]').forEach(c => c.addEventListener('click', () => {
     focusEl.value = c.dataset.chip;
     syncTriage();
-    statusMsg.textContent = 'Foco "' + c.dataset.chip + '" aplicado à mensagem.';
+    statusMsg.textContent = 'Foco "' + c.dataset.chip + '" aplicado. Clique em Próximo passo.';
   }));
 
   ['fHandle','fNome','fEmpresa','focusFinal'].forEach(id => {
@@ -978,26 +1045,15 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
   });
 
   document.getElementById('prevBtn').addEventListener('click', () => {
-    if (state.step === 1 || isNearFinalCta() && state.step === 4 && !getIdentity().handle) {
+    if (state.step === 1) {
       goToVerticalSelector();
       return;
     }
-    if (state.step > 1) {
-      state.step -= 1;
-      renderStep(true);
-    } else {
-      goToVerticalSelector();
-    }
+    state.step -= 1;
+    renderStep(true);
   });
 
   document.getElementById('footerBackVerticalBtn').addEventListener('click', goToVerticalSelector);
-
-  document.getElementById('nextBtn').addEventListener('click', () => {
-    if (state.step === 1 && !state.modelo) { statusMsg.textContent = 'Selecione um modelo para avançar.'; return; }
-    if (state.step === 2 && !state.gargalo) { statusMsg.textContent = 'Selecione um gargalo para avançar.'; return; }
-    if (state.step === 3 && !state.faixa) { statusMsg.textContent = 'Selecione uma faixa para avançar.'; return; }
-    if (state.step < 4) { state.step += 1; renderStep(true); }
-  });
 
   document.getElementById('copyBtn').addEventListener('click', async () => {
     lastEventId = trackEvent('triage_copy', { score: Math.min(100, state.scores.modelo + state.scores.gargalo + state.scores.faixa) });
@@ -1048,8 +1104,9 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     }
     if (!focusEl.value.trim()) {
       e.preventDefault();
+      state.step = 5;
+      renderStep(true);
       statusMsg.textContent = 'Escreva o foco principal no campo "ESCREVA AQUI" antes de abrir o WhatsApp.';
-      scrollToElement('#focusBox', 120);
       focusEl.focus();
       return false;
     }
