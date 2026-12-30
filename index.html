@@ -1,370 +1,525 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#08090c">
-<title>SPASCALE · Synaptica — Primal Branding, FLG, SXO &amp; Eficiência</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
-<style>
-:root{
-  --bg:#08090c;--card:#101218;--bd:#232733;--tx:#f1f1f3;--mu:#a3a7b3;
-  --a:#D4A64A;--ar:212,166,74;--ok:#34D399;--okr:52,211,153;
-  --d:'Playfair Display',Georgia,serif;--s:'Inter',system-ui,sans-serif;
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:86px}
-body{
-  margin:0;background:radial-gradient(ellipse 80% 50% at 0% 0%,rgba(var(--ar),.11),transparent 60%),var(--bg);
-  color:var(--tx);font-family:var(--s);line-height:1.7;overflow-x:hidden;
-}
-h1,h2,h3,p{margin:0}
-a{color:inherit;text-decoration:none}
-.w{max-width:1080px;margin:0 auto;padding:0 20px}
-.eb{font-size:.7rem;font-weight:600;letter-spacing:.24em;text-transform:uppercase;color:var(--a);margin-bottom:10px}
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#050608" />
+  <title>SPA BRANDING // Synaptica — Primal Branding, Tráfego Pago &amp; Triagem</title>
+  <meta name="description" content="Arquitetura SPA Branding e Synaptica: Primal Branding, tese operacional, FAQ, quem somos, tráfego pago e triagem em cascata até o WhatsApp." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://spascale.vercel.app/spa.executivos" />
 
-header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(8,9,12,.9);backdrop-filter:blur(12px);border-bottom:1px solid var(--bd)}
-.hr{height:70px;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.br{font-family:var(--d);font-size:1rem;font-weight:600}
-.br i{color:var(--a);font-style:normal}
-nav{display:none;gap:18px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
-@media(min-width:900px){nav{display:flex}}
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;1,400&display=swap" rel="stylesheet" />
 
-.cta{padding:11px 16px;border:1px solid var(--a);color:var(--a);border-radius:6px;font-size:.72rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;background:transparent;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
-.cta.solid{background:var(--a);color:#08090c}
-.cta:disabled{opacity:.4;cursor:not-allowed}
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": ["Organization", "LocalBusiness"],
+        "@id": "https://spascale.vercel.app/#organization",
+        "name": "SPA Branding · Synaptica",
+        "alternateName": ["SPASCALE", "Synaptica"],
+        "url": "https://spascale.vercel.app/spa.executivos",
+        "telephone": "+5569981087781",
+        "address": { "@type": "PostalAddress", "addressLocality": "Porto Velho", "addressRegion": "RO", "addressCountry": "BR" }
+      }
+    ]
+  }
+  </script>
 
-.hero{padding:118px 0 56px}
-h1{font-family:var(--d);font-size:clamp(2.1rem,5vw,3.4rem);line-height:1.1}
-h1 em{font-style:normal;color:var(--a)}
-.lead{margin-top:16px;color:#cfd2da;max-width:62ch}
-.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:24px;padding-top:20px;border-top:1px solid var(--bd)}
-.metrics b{display:block;font-family:var(--d);font-size:1.8rem;color:var(--a)}
-.metrics span{font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+  <style>
+    :root {
+      --bg: #050608;
+      --surface: #0D0F14;
+      --ink: #F4F5F7;
+      --muted: #9BA3B0;
+      --line: rgba(255, 255, 255, 0.09);
+      --gold: #D4A64A;
+      --gold-soft: rgba(212, 166, 74, 0.16);
+      --ease-cine: cubic-bezier(0.16, 1, 0.3, 1);
+      --mx: 50vw;
+      --my: 30vh;
+      --scroll-y-pct: 0%;
+    }
+    html { scroll-behavior: smooth; scroll-padding-top: 86px; background: var(--bg); }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: "Inter", system-ui, sans-serif; overflow-x: hidden; }
+    .font-mono-spa { font-family: "JetBrains Mono", ui-monospace, monospace; font-variant-numeric: tabular-nums; }
+    .font-serif-cine { font-family: "Playfair Display", Georgia, serif; }
 
-section.band{padding:64px 0}
-section.alt{background:rgba(255,255,255,.015)}
-.band-head{margin-bottom:24px}
-.band-head h2{font-family:var(--d);font-size:clamp(1.6rem,3.4vw,2.3rem)}
-.band-head p{color:var(--mu);margin-top:8px;max-width:56ch}
+    .global-atmosphere { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+    .atmo-grid {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(to right, rgba(255,255,255,0.03) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255,255,255,0.03) 1px, transparent 1px);
+      background-size: 72px 72px;
+      mask-image: radial-gradient(ellipse 85% 75% at 50% 45%, #000 35%, transparent 100%);
+    }
+    .scroll-light {
+      position: absolute; left: 50%; top: var(--scroll-y-pct); width: 900px; height: 560px;
+      transform: translate(-50%, -50%);
+      background: radial-gradient(ellipse at center, rgba(212,166,74,0.14) 0%, rgba(212,166,74,0.04) 45%, transparent 72%);
+      filter: blur(28px);
+    }
+    .cursor-spotlight {
+      position: absolute; inset: 0;
+      background: radial-gradient(520px circle at var(--mx) var(--my), rgba(212,166,74,0.12), rgba(255,255,255,0.02) 38%, transparent 70%);
+    }
+    @media (max-width: 768px), (pointer: coarse) { .cursor-spotlight { display: none; } }
 
-.grid-cards{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr))}
-.card{background:var(--card);border:1px solid var(--bd);border-radius:10px;padding:18px}
-.card h3{font-family:var(--d);font-size:1.1rem;margin-top:6px}
-.card p{color:var(--mu);font-size:.86rem;margin-top:6px}
+    main, header, footer { position: relative; z-index: 2; }
+    .spa-card {
+      position: relative; background: rgba(13,15,20,0.88); border: 1px solid var(--line);
+      border-radius: 14px; --cx: 50%; --cy: 50%;
+      transition: transform 320ms var(--ease-cine), border-color 260ms var(--ease-cine);
+    }
+    .spa-card:hover { border-color: rgba(212,166,74,0.45); transform: translateY(-2px); }
 
-.triage-shell{background:var(--card);border:1px solid rgba(var(--ar),.4);border-radius:12px;padding:24px}
-.crumb{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px;font-size:.76rem;color:var(--mu)}
-.crumb span{padding:4px 10px;border-radius:999px;border:1px solid var(--bd);background:#0b0d12}
-.crumb b{color:#fff}
+    .hero-stage { position: relative; min-height: min(90svh, 840px); display: flex; align-items: center; border-bottom: 1px solid var(--line); }
+    .hero-ring { position: absolute; border: 1px solid rgba(255,255,255,0.05); border-radius: 9999px; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+    @media (max-width: 768px), (pointer: coarse) { .hero-ring { display: none; } }
 
-.step-box{display:none}
-.step-box.is-open{display:block}
-.opts{display:grid;gap:10px}
-@media(min-width:640px){.opts{grid-template-columns:repeat(2,1fr)}}
-.opt{padding:15px 16px;border:1px solid var(--bd);border-radius:8px;background:#0d0f15;color:var(--tx);text-align:left;cursor:pointer;font-size:.92rem}
-.opt:hover,.opt.active{border-color:var(--a);background:rgba(var(--ar),.15)}
+    .reveal-track { position: relative; min-height: 145svh; border-bottom: 1px solid var(--line); }
+    .reveal-sticky { position: sticky; top: 76px; min-height: calc(100svh - 76px); display: flex; align-items: center; padding: 24px; }
+    .reveal-frame { width: min(1120px, 100%); margin: 0 auto; border-radius: 18px; border: 1px solid rgba(255,255,255,0.12); background: rgba(9,12,18,0.9); overflow: hidden; will-change: transform, opacity; }
 
-.focus-input{width:100%;padding:14px 16px;border-radius:8px;border:1.5px solid var(--a);background:#0b0d12;color:#fff;font-size:.96rem}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
-.chip{padding:6px 12px;border-radius:999px;border:1px solid var(--bd);background:#0d0f15;color:var(--mu);font-size:.75rem;font-weight:600;cursor:pointer}
-.chip:hover{border-color:var(--a);color:var(--a)}
+    .manifesto-track { position: relative; height: 360svh; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+    .manifesto-sticky { position: sticky; top: 68px; height: calc(100svh - 68px); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 24px; }
+    .manifesto-phrase { position: absolute; max-width: 920px; font-family: "Playfair Display", Georgia, serif; font-size: clamp(1.65rem, 4vw, 3.2rem); line-height: 1.2; pointer-events: none; }
+    .manifesto-word { display: inline-block; margin: 0 0.14em; opacity: 0; will-change: opacity, transform; }
 
-.triage-bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-top:18px;padding-top:14px;border-top:1px solid var(--bd)}
-.preview{margin-top:16px;padding:12px 14px;border-radius:8px;border:1px solid var(--bd);background:#090b10;font-family:ui-monospace,monospace;font-size:.78rem;color:#d8dce6;white-space:pre-wrap}
+    .btn-primary-spa { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 8px; background: var(--gold); color: #050608; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--gold); cursor: pointer; }
+    .btn-secondary-spa { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--line); cursor: pointer; }
 
-.faq-item{background:#0b0d12;border:1px solid var(--bd);border-radius:10px;padding:16px 20px;margin-bottom:10px}
-.faq-item summary{cursor:pointer;font-weight:600;color:#fff}
-.faq-item p{margin-top:10px;color:#cfd2da;font-size:.9rem}
+    /* Triagem em cascata: 1 etapa visível por vez no mobile e desktop */
+    .spa-step { display: none; }
+    .spa-step.is-open { display: block; }
+    .spa-opt { padding: 15px 16px; border-radius: 10px; border: 1px solid var(--line); background: #050608; color: var(--ink); text-align: left; cursor: pointer; font-size: 0.92rem; transition: 180ms var(--ease-cine); }
+    .spa-opt:hover, .spa-opt.is-selected { border-color: var(--gold); background: var(--gold-soft); }
 
-footer#rodape{margin-top:40px;border-top:1px solid rgba(var(--ar),.45);background:#0b0d12;padding:34px 0}
-.footer-card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:22px}
-.footer-grid{display:grid;gap:12px;margin-top:14px}
-@media(min-width:640px){.footer-grid{grid-template-columns:1fr 1fr auto}}
-.footer-grid input{padding:13px 15px;border-radius:8px;border:1px solid var(--bd);background:#08090c;color:#fff;font-size:.94rem}
-.ring-ok{box-shadow:0 0 0 2px var(--ok);border-color:var(--ok)}
-</style>
+    .ring-gold { box-shadow: 0 0 0 2px var(--gold), 0 0 36px -8px rgba(212,166,74,0.65); }
+    .cine-footer { position: relative; overflow: hidden; border-top: 1px solid var(--line); background: #050608; }
+    .footer-scanline { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(212,166,74,0.85), transparent); animation: scanMove 6.5s var(--ease-cine) infinite; pointer-events: none; }
+    @keyframes scanMove { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+  </style>
 </head>
 <body>
-<header>
-  <div class="w hr">
-    <a class="br" href="#topo">SPASCALE<i>//</i>Synaptica</a>
-    <nav>
-      <a href="#triagem">Triagem</a>
-      <a href="#pilares">Pilares</a>
-      <a href="#faq">Perguntas</a>
-      <a href="#rodape">WhatsApp</a>
-    </nav>
-    <a class="cta solid" href="#triagem">Começar</a>
+  <div class="global-atmosphere" aria-hidden="true">
+    <div class="atmo-grid"></div>
+    <div class="scroll-light" id="scroll-light"></div>
+    <div class="cursor-spotlight" id="cursor-spotlight"></div>
   </div>
-</header>
 
-<main id="topo">
-  <section class="hero">
-    <div class="w">
-      <div class="eb">// SPASCALE · Synaptica · Tráfego Pago</div>
-      <h1>Escala previsível onde o <em>LTV supera o CAC</em>.</h1>
-      <p class="lead">Primal Branding, arquitetura de captura e tráfego pago com rastreio até o WhatsApp.</p>
-      <div class="metrics">
-        <div><b>4.2x</b><span>LTV / CAC alvo</span></div>
-        <div><b>24/7</b><span>Atendimento</span></div>
-        <div><b>100%</b><span>Lastro de origem</span></div>
-      </div>
+  <header class="sticky top-0 z-50 border-b border-white/[0.09] bg-[#050608]/85 backdrop-blur-md">
+    <div class="mx-auto flex h-[68px] max-w-6xl items-center justify-between px-6">
+      <a href="#topo" class="font-mono-spa text-xs font-semibold tracking-[0.2em] uppercase text-white no-underline">SPA BRANDING // Synaptica</a>
+      <nav aria-label="Navegação principal" class="hidden items-center gap-6 text-[11px] uppercase tracking-[0.15em] text-[#9BA3B0] lg:flex">
+        <a href="#reveal" class="hover:text-white no-underline">Leitura</a>
+        <a href="#materiais" class="hover:text-white no-underline">Camadas</a>
+        <a href="#manifesto" class="hover:text-white no-underline">Tese</a>
+        <a href="#triagem" class="hover:text-white no-underline">Triagem</a>
+        <a href="#faq" class="hover:text-white no-underline">Perguntas</a>
+        <a href="#sobre" class="hover:text-white no-underline">Quem Somos</a>
+      </nav>
+      <a href="#rodape" class="btn-primary-spa !min-h-[36px] !py-1.5 !px-4 !text-[10px]">Tráfego Pago</a>
     </div>
-  </section>
+  </header>
 
-  <!-- FUNIL SIMPLES: 1 BLOCO VISÍVEL POR VEZ -->
-  <section id="triagem" class="band alt">
-    <div class="w">
-      <div class="band-head">
-        <div class="eb">// Triagem por Clique</div>
-        <h2>Escolha o setor e avance até o foco</h2>
-        <p>Cada clique fecha a etapa atual e abre a próxima.</p>
-      </div>
+  <main id="topo">
+    <!-- 1. HERO + SANDBOX -->
+    <section id="hero" class="hero-stage">
+      <div class="hero-ring" style="width: 720px; height: 720px;"></div>
+      <div class="hero-ring" style="width: 460px; height: 460px; border-color: rgba(212,166,74,0.16);"></div>
 
-      <div class="triage-shell">
-        <div class="crumb">
-          <span>Setor: <b id="cSetor">pendente</b></span>
-          <span>Gargalo: <b id="cGargalo">pendente</b></span>
-          <span>Faixa: <b id="cFaixa">pendente</b></span>
-          <span>Foco: <b id="cFoco">pendente</b></span>
-        </div>
-
-        <!-- 1. SETORES (aberto no início) -->
-        <div id="step-1" class="step-box is-open">
-          <div class="opts">
-            <button type="button" class="opt" data-k="setor" data-v="B2B">B2B</button>
-            <button type="button" class="opt" data-k="setor" data-v="B2C">B2C</button>
-            <button type="button" class="opt" data-k="setor" data-v="Imobiliária">Imobiliária</button>
-            <button type="button" class="opt" data-k="setor" data-v="Advogados">Advogados</button>
-            <button type="button" class="opt" data-k="setor" data-v="Clínicas">Clínicas</button>
-            <button type="button" class="opt" data-k="setor" data-v="Escritórios">Escritórios</button>
-            <button type="button" class="opt" data-k="setor" data-v="Outros">Outros</button>
+      <div class="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-6 py-14 lg:grid-cols-12 lg:items-center">
+        <div class="space-y-5 lg:col-span-7">
+          <div class="font-mono-spa text-[11px] uppercase tracking-[0.15em] text-[#D4A64A]">Primal Branding · Synaptica · Porto Velho &amp; RO</div>
+          <h1 class="font-serif-cine text-4xl leading-[1.08] text-white sm:text-6xl">
+            Estrutura de marca onde <span id="word-rotator" class="italic text-[#D4A64A]">LTV supera o CAC.</span>
+          </h1>
+          <p class="max-w-xl text-base text-[#9BA3B0]">Assinatura de tribo, arquitetura editorial e rastreio de tráfego pago para escalar com margem antes de colocar verba no WhatsApp <strong class="text-white">+55 69 98108-7781</strong>.</p>
+          <div class="flex flex-wrap gap-3">
+            <a href="#triagem" class="btn-primary-spa">Iniciar Triagem &darr;</a>
+            <a href="#faq" class="btn-secondary-spa">Perguntas Frequentes</a>
+            <a href="#sobre" class="btn-secondary-spa">Quem Somos</a>
           </div>
         </div>
 
-        <!-- 2. GARGALO -->
-        <div id="step-2" class="step-box">
-          <div class="opts">
-            <button type="button" class="opt" data-k="gargalo" data-v="CAC alto">CAC alto</button>
-            <button type="button" class="opt" data-k="gargalo" data-v="Baixo LTV">Baixo LTV</button>
-            <button type="button" class="opt" data-k="gargalo" data-v="Triagem lenta">Triagem lenta</button>
-            <button type="button" class="opt" data-k="gargalo" data-v="Sem previsibilidade de mídia">Sem previsibilidade de mídia</button>
+        <div class="spa-card border-[#D4A64A]/45 p-6 lg:col-span-5 backdrop-blur-xl">
+          <div class="flex items-center justify-between border-b border-white/[0.09] pb-3 font-mono-spa text-xs">
+            <span class="text-white uppercase">Registro // SPA Branding</span>
+            <span id="spa-ref" class="text-[#D4A64A]">REF: SPA-0000</span>
+          </div>
+          <div class="mt-4 space-y-3 text-xs text-[#9BA3B0]">
+            <div><strong class="text-white">LTV / CAC alvo:</strong> 4.2x com origem preservada</div>
+            <div><strong class="text-white">Tráfego pago:</strong> base estruturada antes da escala</div>
+            <div><strong class="text-white">Captura final:</strong> Nome + @ no rodapé do WhatsApp</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. DADOS VISÍVEIS -->
+    <section id="reveal" class="reveal-track">
+      <div class="reveal-sticky">
+        <div id="reveal-frame" class="reveal-frame spa-card p-8 sm:p-14">
+          <div class="font-mono-spa text-xs uppercase tracking-[0.2em] text-[#D4A64A]">// 02 · Dados Visíveis</div>
+          <h2 class="font-serif-cine mt-4 text-3xl text-white sm:text-5xl">Identidade coerente do anúncio ao fechamento.</h2>
+          <p class="mt-4 max-w-2xl text-sm text-[#9BA3B0] sm:text-base">Sem vitrine genérica: a triagem em cascata entrega setor, gargalo, faixa e foco principal direto para o rodapé.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. CAMADAS OPERACIONAIS -->
+    <section id="materiais" class="mx-auto max-w-6xl space-y-12 px-6 py-20">
+      <div class="font-mono-spa text-xs uppercase tracking-[0.2em] text-[#D4A64A]">// 03 · Camadas Operacionais</div>
+      <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
+        <div class="spa-card p-7"><div class="font-mono-spa text-xs text-[#D4A64A]">01 · PRIMAL BRANDING</div><h3 class="font-serif-cine mt-2 text-2xl text-white">Assinatura de tribo.</h3><p class="mt-2 text-sm text-[#9BA3B0]">Narrativa e estética contínuas do criativo até o atendimento.</p></div>
+        <div class="spa-card p-7"><div class="font-mono-spa text-xs text-[#D4A64A]">02 · TRÁFEGO PAGO</div><h3 class="font-serif-cine mt-2 text-2xl text-white">Casa pronta p/ mídia.</h3><p class="mt-2 text-sm text-[#9BA3B0]">Rastreio de campanha e funil curto sem desperdiçar clique.</p></div>
+        <div class="spa-card p-7"><div class="font-mono-spa text-xs text-[#D4A64A]">03 · SXO &amp; RETENÇÃO</div><h3 class="font-serif-cine mt-2 text-2xl text-white">Margem e recompra.</h3><p class="mt-2 text-sm text-[#9BA3B0]">Foco em ROAS, LTV, CAC e margem auditável.</p></div>
+      </div>
+    </section>
+
+    <!-- 4. TESE OPERACIONAL -->
+    <section id="manifesto" class="manifesto-track">
+      <div class="manifesto-sticky">
+        <div class="font-mono-spa text-[11px] uppercase tracking-[0.24em] text-[#D4A64A]">// 04 · Tese Operacional</div>
+        <p class="manifesto-phrase" data-phrase="0">Tráfego pago sem casa estruturada queima margem no primeiro clique.</p>
+        <p class="manifesto-phrase" data-phrase="1">Cada etapa da triagem reduz atrito até o foco real do negócio.</p>
+        <p class="manifesto-phrase" data-phrase="2">Marca com lastro sustenta preço, LTV e escala previsível.</p>
+        <div id="manifesto-pct" class="mt-56 font-mono-spa text-xs text-[#9BA3B0]">0%</div>
+      </div>
+    </section>
+
+    <!-- 5. TRIAGEM EM CASCATA (1 BLOCO VISÍVEL POR VEZ) -->
+    <section id="triagem" class="mx-auto max-w-6xl px-6 py-20">
+      <div class="spa-card p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <div class="font-mono-spa text-xs uppercase tracking-[0.18em] text-[#D4A64A]">// Triagem em Cascata · SPA Branding</div>
+            <h2 class="font-serif-cine mt-1 text-3xl text-white sm:text-4xl">Escolha o setor e avance até o foco</h2>
+          </div>
+          <span id="step-indicator" class="font-mono-spa text-xs text-[#9BA3B0]">Etapa 1 de 4 · Setor</span>
+        </div>
+
+        <div class="mt-4 flex flex-wrap gap-2 font-mono-spa text-[11px] text-[#9BA3B0]">
+          <span class="rounded-full border border-white/10 bg-[#050608] px-3 py-1">Setor: <strong id="sum-setor" class="text-white">pendente</strong></span>
+          <span class="rounded-full border border-white/10 bg-[#050608] px-3 py-1">Gargalo: <strong id="sum-gargalo" class="text-white">pendente</strong></span>
+          <span class="rounded-full border border-white/10 bg-[#050608] px-3 py-1">Faixa: <strong id="sum-faixa" class="text-white">pendente</strong></span>
+          <span class="rounded-full border border-white/10 bg-[#050608] px-3 py-1">Foco: <strong id="sum-foco" class="text-white">pendente</strong></span>
+        </div>
+
+        <div class="mt-6">
+          <!-- 1. SETORES (aberto no início) -->
+          <div id="spa-step-1" class="spa-step is-open">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
+              <button type="button" class="spa-opt" data-k="setor" data-v="B2B">B2B</button>
+              <button type="button" class="spa-opt" data-k="setor" data-v="B2C">B2C</button>
+              <button type="button" class="spa-opt" data-k="setor" data-v="Imobiliária">Imobiliária</button>
+              <button type="button" class="spa-opt" data-k="setor" data-v="Advogados">Advogados</button>
+              <button type="button" class="spa-opt" data-k="setor" data-v="Clínicas">Clínicas</button>
+              <button type="button" class="spa-opt" data-k="setor" data-v="Escritórios">Escritórios</button>
+              <button type="button" class="spa-opt" data-k="setor" data-v="Outros">Outros</button>
+            </div>
+          </div>
+
+          <!-- 2. GARGALO -->
+          <div id="spa-step-2" class="spa-step">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <button type="button" class="spa-opt" data-k="gargalo" data-v="CAC alto">CAC alto</button>
+              <button type="button" class="spa-opt" data-k="gargalo" data-v="Baixo LTV">Baixo LTV</button>
+              <button type="button" class="spa-opt" data-k="gargalo" data-v="Triagem lenta">Triagem lenta</button>
+              <button type="button" class="spa-opt" data-k="gargalo" data-v="Sem previsibilidade de mídia">Sem previsibilidade de mídia</button>
+            </div>
+          </div>
+
+          <!-- 3. FAIXA -->
+          <div id="spa-step-3" class="spa-step">
+            <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <button type="button" class="spa-opt" data-k="faixa" data-v="Até R$ 50k/mês">Até R$ 50k/mês</button>
+              <button type="button" class="spa-opt" data-k="faixa" data-v="R$ 50k–250k/mês">R$ 50k–250k/mês</button>
+              <button type="button" class="spa-opt" data-k="faixa" data-v="R$ 250k–1M/mês">R$ 250k–1M/mês</button>
+              <button type="button" class="spa-opt" data-k="faixa" data-v="R$ 1M+/mês">R$ 1M+/mês</button>
+            </div>
+          </div>
+
+          <!-- 4. FOCO (último antes do rodapé) -->
+          <div id="spa-step-4" class="spa-step space-y-4">
+            <label for="foco-input" class="block text-sm font-semibold text-white">Qual o foco principal da sua operação? (ex.: ROAS, LTV, CAC, Margem)</label>
+            <input id="foco-input" type="text" placeholder="Ex.: ROAS, LTV, CAC, Margem..." class="w-full rounded-lg border border-[#D4A64A] bg-[#050608] px-4 py-3 text-sm text-white focus:outline-none" />
+            <div class="flex flex-wrap gap-2">
+              <button type="button" class="btn-secondary-spa !min-h-[34px] !py-1 !px-3 !text-[11px]" data-chip="ROAS">ROAS</button>
+              <button type="button" class="btn-secondary-spa !min-h-[34px] !py-1 !px-3 !text-[11px]" data-chip="LTV">LTV</button>
+              <button type="button" class="btn-secondary-spa !min-h-[34px] !py-1 !px-3 !text-[11px]" data-chip="CAC">CAC</button>
+              <button type="button" class="btn-secondary-spa !min-h-[34px] !py-1 !px-3 !text-[11px]" data-chip="Margem">Margem</button>
+            </div>
+            <button type="button" id="btn-go-footer" class="btn-primary-spa">Ir para CTA do Rodapé &rarr;</button>
           </div>
         </div>
 
-        <!-- 3. FAIXA -->
-        <div id="step-3" class="step-box">
-          <div class="opts">
-            <button type="button" class="opt" data-k="faixa" data-v="Até R$ 50k/mês">Até R$ 50k/mês</button>
-            <button type="button" class="opt" data-k="faixa" data-v="R$ 50k–250k/mês">R$ 50k–250k/mês</button>
-            <button type="button" class="opt" data-k="faixa" data-v="R$ 250k–1M/mês">R$ 250k–1M/mês</button>
-            <button type="button" class="opt" data-k="faixa" data-v="R$ 1M+/mês">R$ 1M+/mês</button>
+        <div class="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.09] pt-4">
+          <button type="button" id="btn-step-back" class="btn-secondary-spa !min-h-[38px] !py-1.5 !px-4 !text-[11px]" disabled>&larr; Voltar</button>
+          <pre id="spa-preview" class="font-mono-spa text-[11px] text-[#9BA3B0] whitespace-pre-wrap"></pre>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. PERGUNTAS FREQUENTES -->
+    <section id="faq" aria-labelledby="faq-heading" class="mx-auto max-w-6xl px-6 pb-20">
+      <div class="spa-card p-6 sm:p-10 space-y-6">
+        <div class="space-y-1.5">
+          <div class="font-mono-spa text-xs uppercase tracking-[0.18em] text-[#D4A64A]">// Perguntas Frequentes · SPA Branding</div>
+          <h2 id="faq-heading" class="font-serif-cine text-3xl text-white sm:text-4xl">Respostas diretas antes de escalar mídia.</h2>
+        </div>
+        <div class="space-y-3">
+          <details open class="rounded-xl border border-[#D4A64A]/35 bg-[#050608] p-5">
+            <summary class="cursor-pointer list-none text-sm font-semibold text-white sm:text-base">1. Por que estruturar a casa antes do tráfego pago?</summary>
+            <p class="mt-3 text-xs leading-relaxed text-[#9BA3B0] sm:text-sm">Sem clareza de setor, gargalo e foco, o tráfego pago acelera desperdício. A triagem organiza o contexto antes da conversa.</p>
+          </details>
+          <details class="rounded-xl border border-white/[0.09] bg-[#050608] p-5">
+            <summary class="cursor-pointer list-none text-sm font-semibold text-white sm:text-base">2. O que vai para o WhatsApp no final?</summary>
+            <p class="mt-3 text-xs leading-relaxed text-[#9BA3B0] sm:text-sm">Código de referência, setor, gargalo, faixa, foco principal e os campos Nome + @ preenchidos no rodapé.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. QUEM SOMOS -->
+    <section id="sobre" class="mx-auto max-w-6xl px-6 pb-20">
+      <div class="spa-card p-6 sm:p-10">
+        <div class="flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div class="font-mono-spa text-xs uppercase tracking-[0.18em] text-[#D4A64A]">// Quem Somos · Entidade e Escopo</div>
+            <h2 class="font-serif-cine mt-1 text-3xl text-white sm:text-4xl">SPA Branding · Synaptica</h2>
+          </div>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="dl-robots" class="btn-secondary-spa !min-h-[36px] !py-1.5 !px-3 !text-[10px]">robots.txt</button>
+            <button type="button" id="dl-sitemap" class="btn-secondary-spa !min-h-[36px] !py-1.5 !px-3 !text-[10px]">sitemap.xml</button>
+            <button type="button" id="dl-llms" class="btn-secondary-spa !min-h-[36px] !py-1.5 !px-3 !text-[10px]">llms.txt</button>
           </div>
         </div>
-
-        <!-- 4. FOCO (último antes da CTA do rodapé) -->
-        <div id="step-4" class="step-box">
-          <label for="focoInput" style="display:block;font-weight:600;margin-bottom:8px">Qual o foco principal da sua operação? (ex.: ROAS, LTV, CAC, Margem)</label>
-          <input id="focoInput" class="focus-input" type="text" placeholder="Ex.: ROAS, LTV, CAC, Margem...">
-          <div class="chips">
-            <button type="button" class="chip" data-chip="ROAS">ROAS</button>
-            <button type="button" class="chip" data-chip="LTV">LTV</button>
-            <button type="button" class="chip" data-chip="CAC">CAC</button>
-            <button type="button" class="chip" data-chip="Margem">Margem</button>
+        <div class="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3 text-sm">
+          <div class="rounded-xl border border-white/[0.08] bg-[#050608] p-5">
+            <div class="font-mono-spa text-[11px] uppercase text-[#D4A64A]">Base Operacional</div>
+            <p class="mt-2 text-[#9BA3B0]">Porto Velho e Rondônia, com operação digital e atendimento via +55 69 98108-7781.</p>
           </div>
-          <div style="margin-top:14px">
-            <button type="button" class="cta solid" id="irRodapeBtn">Ir para CTA do Rodapé →</button>
+          <div class="rounded-xl border border-white/[0.08] bg-[#050608] p-5">
+            <div class="font-mono-spa text-[11px] uppercase text-[#D4A64A]">O Que Entregamos</div>
+            <p class="mt-2 text-[#9BA3B0]">Primal Branding, arquitetura de captura, triagem por clique e tráfego pago com origem preservada.</p>
+          </div>
+          <div class="rounded-xl border border-white/[0.08] bg-[#050608] p-5">
+            <div class="font-mono-spa text-[11px] uppercase text-[#D4A64A]">Métrica Central</div>
+            <p class="mt-2 text-[#9BA3B0]">Eficiência de capital onde LTV supera CAC com previsibilidade.</p>
           </div>
         </div>
+      </div>
+    </section>
+  </main>
 
-        <div class="triage-bar">
-          <button type="button" class="cta" id="voltarBtn" disabled>← Voltar</button>
-          <span id="stepLabel" style="font-size:.78rem;color:var(--mu)">Etapa 1 de 4 · Setor</span>
+  <!-- CTA NO RODAPÉ: NOME + @ + WHATSAPP -->
+  <footer id="rodape" class="cine-footer py-14">
+    <div class="footer-scanline" aria-hidden="true"></div>
+    <div class="mx-auto max-w-6xl px-6">
+      <div id="footer-cta-card" class="spa-card border-[#D4A64A]/45 p-6 sm:p-8">
+        <div class="font-mono-spa text-xs uppercase tracking-[0.18em] text-[#D4A64A]">// CTA Final · WhatsApp &amp; Tráfego Pago</div>
+        <h2 class="font-serif-cine mt-1 text-2xl text-white sm:text-3xl">Preencha seu Nome e @ para chamar</h2>
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <input id="ft-nome" type="text" placeholder="Seu nome" class="rounded-lg border border-white/[0.14] bg-[#050608] px-4 py-3 text-sm text-white focus:border-[#D4A64A] focus:outline-none" />
+          <input id="ft-handle" type="text" placeholder="@seuPerfil" class="rounded-lg border border-white/[0.14] bg-[#050608] px-4 py-3 text-sm text-white focus:border-[#D4A64A] focus:outline-none" />
+          <a id="wa-cta" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="btn-primary-spa">Chamar no WhatsApp &rarr;</a>
         </div>
-
-        <pre id="preview" class="preview"></pre>
+        <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4 font-mono-spa text-xs text-[#9BA3B0]">
+          <span>SPA BRANDING · Synaptica · Porto Velho &amp; RO</span>
+          <a href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="text-white underline">WhatsApp (69) 98108-7781</a>
+        </div>
       </div>
     </div>
-  </section>
+  </footer>
 
-  <section id="pilares" class="band">
-    <div class="w">
-      <div class="band-head">
-        <div class="eb">// Arquitetura</div>
-        <h2>O que sustenta a operação</h2>
-      </div>
-      <div class="grid-cards">
-        <div class="card"><div class="eb" style="margin:0">01</div><h3>Primal Branding</h3><p>Identidade coerente do anúncio ao fechamento.</p></div>
-        <div class="card"><div class="eb" style="margin:0">02</div><h3>Tráfego Pago</h3><p>Captação contínua com origem preservada.</p></div>
-        <div class="card"><div class="eb" style="margin:0">03</div><h3>Triagem 24/7</h3><p>Qualificação rápida sem fila manual.</p></div>
-      </div>
-    </div>
-  </section>
+  <script>
+    (function () {
+      "use strict";
+      var WA = "5569981087781";
+      var NOMES = { 1: "Setor", 2: "Gargalo", 3: "Faixa", 4: "Foco" };
+      var ref = "SPA-" + Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(2, 6);
+      document.getElementById("spa-ref").textContent = "REF: " + ref;
 
-  <section id="faq" class="band alt">
-    <div class="w">
-      <div class="band-head">
-        <div class="eb">// Perguntas Frequentes</div>
-        <h2>Respostas diretas</h2>
-      </div>
-      <details class="faq-item" open>
-        <summary>Como funciona o encaminhamento no WhatsApp?</summary>
-        <p>O resumo com setor, gargalo, faixa e foco segue montado para você preencher Nome e @ no rodapé e chamar.</p>
-      </details>
-      <details class="faq-item">
-        <summary>Posso mudar minha resposta antes de enviar?</summary>
-        <p>Sim, o botão Voltar retorna apenas para a etapa anterior sem jogar para o topo da página.</p>
-      </details>
-    </div>
-  </section>
-</main>
+      var state = { step: 1, setor: "", gargalo: "", faixa: "", foco: "" };
+      var focoInput = document.getElementById("foco-input");
+      var waCta = document.getElementById("wa-cta");
+      var focoTimer = null;
 
-<footer id="rodape">
-  <div class="w">
-    <div id="footerCard" class="footer-card">
-      <div class="eb" style="margin:0">// CTA Final · WhatsApp</div>
-      <h2 style="font-family:var(--d);font-size:1.5rem;margin-top:4px">Preencha Nome e @ para chamar</h2>
-      <div class="footer-grid">
-        <input id="ftNome" type="text" placeholder="Seu nome">
-        <input id="ftHandle" type="text" placeholder="@seuPerfil">
-        <a id="waBtn" class="cta solid" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer">Chamar no WhatsApp →</a>
-      </div>
-      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-top:14px;font-size:.78rem;color:var(--mu)">
-        <button type="button" class="cta" id="footerVoltarFoco">← Voltar para Foco</button>
-        <span>SPASCALE · Synaptica · +55 69 98108-7781</span>
-      </div>
-    </div>
-  </div>
-</footer>
+      function normHandle(v) {
+        var s = (v || "").trim();
+        return s ? (s.charAt(0) === "@" ? s : "@" + s) : "";
+      }
 
-<script>
-(function(){
-  const WA = '5569981087781';
-  const NOMES_ETAPA = { 1: 'Setor', 2: 'Gargalo', 3: 'Faixa', 4: 'Foco' };
-  const state = { step: 1, setor: '', gargalo: '', faixa: '', foco: '' };
-  const focoInput = document.getElementById('focoInput');
-  const waBtn = document.getElementById('waBtn');
-  let focoTimer = null;
+      function sync() {
+        var nome = document.getElementById("ft-nome").value.trim();
+        var handle = normHandle(document.getElementById("ft-handle").value);
+        document.getElementById("sum-setor").textContent = state.setor || "pendente";
+        document.getElementById("sum-gargalo").textContent = state.gargalo || "pendente";
+        document.getElementById("sum-faixa").textContent = state.faixa || "pendente";
+        document.getElementById("sum-foco").textContent = state.foco || "pendente";
+        document.getElementById("step-indicator").textContent = "Etapa " + state.step + " de 4 · " + NOMES[state.step];
+        document.getElementById("btn-step-back").disabled = state.step === 1;
 
-  function normHandle(v){
-    const s = (v || '').trim();
-    return s ? (s.startsWith('@') ? s : '@' + s) : '';
-  }
+        var msg = [
+          "SPA BRANDING / Synaptica (" + ref + ")",
+          "Setor: " + (state.setor || "não informado"),
+          "Gargalo: " + (state.gargalo || "não informado"),
+          "Faixa: " + (state.faixa || "não informada"),
+          "Foco: " + (state.foco || "não informado"),
+          "Nome: " + (nome || "não informado"),
+          "@: " + (handle || "não informado")
+        ].join("\n");
 
-  function sync(){
-    const nome = document.getElementById('ftNome').value.trim();
-    const handle = normHandle(document.getElementById('ftHandle').value);
-    document.getElementById('cSetor').textContent = state.setor || 'pendente';
-    document.getElementById('cGargalo').textContent = state.gargalo || 'pendente';
-    document.getElementById('cFaixa').textContent = state.faixa || 'pendente';
-    document.getElementById('cFoco').textContent = state.foco || 'pendente';
-    document.getElementById('stepLabel').textContent = 'Etapa ' + state.step + ' de 4 · ' + NOMES_ETAPA[state.step];
-    document.getElementById('voltarBtn').disabled = state.step === 1;
+        document.getElementById("spa-preview").textContent = msg;
+        waCta.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+      }
 
-    const msg = [
-      'SPASCALE / Synaptica',
-      'Setor: ' + (state.setor || 'não informado'),
-      'Gargalo: ' + (state.gargalo || 'não informado'),
-      'Faixa: ' + (state.faixa || 'não informada'),
-      'Foco: ' + (state.foco || 'não informado'),
-      'Nome: ' + (nome || 'não informado'),
-      '@: ' + (handle || 'não informado')
-    ].join('\n');
+      function showStep(n, scroll) {
+        state.step = Math.max(1, Math.min(4, n));
+        [1, 2, 3, 4].forEach(function (i) {
+          document.getElementById("spa-step-" + i).classList.toggle("is-open", i === state.step);
+        });
+        sync();
+        if (scroll) document.getElementById("triagem").scrollIntoView({ behavior: "smooth", block: "start" });
+        if (state.step === 4) setTimeout(function () { focoInput.focus(); }, 140);
+      }
 
-    document.getElementById('preview').textContent = msg;
-    waBtn.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(msg);
-  }
+      function goFooter() {
+        sync();
+        var card = document.getElementById("footer-cta-card");
+        document.getElementById("rodape").scrollIntoView({ behavior: "smooth", block: "start" });
+        card.classList.add("ring-gold");
+        setTimeout(function () { card.classList.remove("ring-gold"); }, 1500);
+        setTimeout(function () { document.getElementById("ft-nome").focus(); }, 250);
+      }
 
-  function showStep(n, scroll){
-    state.step = Math.max(1, Math.min(4, n));
-    [1,2,3,4].forEach(i => {
-      document.getElementById('step-' + i).classList.toggle('is-open', i === state.step);
-    });
-    sync();
-    if (scroll) {
-      document.getElementById('triagem').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-    if (state.step === 4) {
-      setTimeout(() => focoInput.focus(), 140);
-    }
-  }
+      document.querySelectorAll(".spa-opt").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          state[btn.dataset.k] = btn.dataset.v;
+          btn.parentElement.querySelectorAll(".spa-opt").forEach(function (b) { b.classList.toggle("is-selected", b === btn); });
+          showStep(state.step + 1, true);
+        });
+      });
 
-  function irRodape(){
-    sync();
-    const card = document.getElementById('footerCard');
-    document.getElementById('rodape').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    card.classList.add('ring-ok');
-    setTimeout(() => card.classList.remove('ring-ok'), 1500);
-    setTimeout(() => document.getElementById('ftNome').focus(), 250);
-  }
+      document.querySelectorAll("[data-chip]").forEach(function (chip) {
+        chip.addEventListener("click", function () {
+          state.foco = chip.dataset.chip;
+          focoInput.value = state.foco;
+          goFooter();
+        });
+      });
 
-  document.querySelectorAll('.opt').forEach(btn => {
-    btn.addEventListener('click', () => {
-      state[btn.dataset.k] = btn.dataset.v;
-      btn.parentElement.querySelectorAll('.opt').forEach(b => b.classList.toggle('active', b === btn));
-      showStep(state.step + 1, true);
-    });
-  });
+      focoInput.addEventListener("input", function () {
+        state.foco = focoInput.value.trim();
+        sync();
+        clearTimeout(focoTimer);
+        if (state.foco.length >= 2) focoTimer = setTimeout(goFooter, 800);
+      });
 
-  document.querySelectorAll('[data-chip]').forEach(chip => {
-    chip.addEventListener('click', () => {
-      state.foco = chip.dataset.chip;
-      focoInput.value = state.foco;
-      irRodape();
-    });
-  });
+      focoInput.addEventListener("keydown", function (e) {
+        if (e.key === "Enter" && focoInput.value.trim()) {
+          e.preventDefault();
+          clearTimeout(focoTimer);
+          state.foco = focoInput.value.trim();
+          goFooter();
+        }
+      });
 
-  focoInput.addEventListener('input', () => {
-    state.foco = focoInput.value.trim();
-    sync();
-    clearTimeout(focoTimer);
-    if (state.foco.length >= 2) {
-      focoTimer = setTimeout(irRodape, 800);
-    }
-  });
+      document.getElementById("btn-go-footer").addEventListener("click", function () {
+        state.foco = focoInput.value.trim();
+        goFooter();
+      });
 
-  focoInput.addEventListener('keydown', e => {
-    if (e.key === 'Enter' && focoInput.value.trim()) {
-      e.preventDefault();
-      clearTimeout(focoTimer);
-      state.foco = focoInput.value.trim();
-      irRodape();
-    }
-  });
+      document.getElementById("btn-step-back").addEventListener("click", function () {
+        if (state.step > 1) showStep(state.step - 1, true);
+      });
 
-  document.getElementById('irRodapeBtn').addEventListener('click', () => {
-    state.foco = focoInput.value.trim();
-    irRodape();
-  });
+      ["ft-nome", "ft-handle"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", sync);
+      });
 
-  document.getElementById('voltarBtn').addEventListener('click', () => {
-    if (state.step > 1) showStep(state.step - 1, true);
-  });
+      waCta.addEventListener("click", function (e) {
+        sync();
+        var nome = document.getElementById("ft-nome").value.trim();
+        var handle = normHandle(document.getElementById("ft-handle").value);
+        if (!nome || !handle) {
+          e.preventDefault();
+          if (!nome) document.getElementById("ft-nome").focus();
+          else document.getElementById("ft-handle").focus();
+        }
+      });
 
-  document.getElementById('footerVoltarFoco').addEventListener('click', () => {
-    showStep(4, true);
-  });
+      var words = ["LTV supera o CAC.", "margem clara.", "tribo com lastro."], wIdx = 0, wEl = document.getElementById("word-rotator");
+      setInterval(function () { wIdx = (wIdx + 1) % words.length; wEl.textContent = words[wIdx]; }, 3400);
 
-  ['ftNome', 'ftHandle'].forEach(id => {
-    document.getElementById(id).addEventListener('input', sync);
-  });
+      var phrases = Array.prototype.slice.call(document.querySelectorAll(".manifesto-phrase"));
+      var phraseWords = phrases.map(function (el) {
+        var parts = el.textContent.trim().split(/\s+/);
+        el.textContent = "";
+        return parts.map(function (w) { var s = document.createElement("span"); s.className = "manifesto-word"; s.textContent = w; el.appendChild(s); return s; });
+      });
 
-  waBtn.addEventListener('click', e => {
-    sync();
-    const nome = document.getElementById('ftNome').value.trim();
-    const handle = normHandle(document.getElementById('ftHandle').value);
-    if (!nome || !handle) {
-      e.preventDefault();
-      if (!nome) document.getElementById('ftNome').focus();
-      else document.getElementById('ftHandle').focus();
-    }
-  });
+      function wordOp(p, i, n) {
+        var t = p - (n > 1 ? (i / (n - 1)) * 0.12 : 0);
+        if (t <= 0 || t >= 1) return 0;
+        if (t < 0.2) return Math.pow(t / 0.2, 0.45);
+        if (t <= 0.8) return 1;
+        return 1 - Math.pow((t - 0.8) / 0.2, 2);
+      }
 
-  showStep(1, false);
-})();
-</script>
+      var revealTrack = document.getElementById("reveal");
+      var revealFrame = document.getElementById("reveal-frame");
+      var manTrack = document.getElementById("manifesto");
+      var manPct = document.getElementById("manifesto-pct");
+
+      function onScroll() {
+        var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+        document.documentElement.style.setProperty("--scroll-y-pct", ((window.scrollY / maxScroll) * 84 + 8).toFixed(1) + "%");
+        if (revealTrack && revealFrame) {
+          var rRect = revealTrack.getBoundingClientRect();
+          var rP = Math.min(1, Math.max(0, -rRect.top / Math.max(1, rRect.height - window.innerHeight)));
+          revealFrame.style.transform = "scale(" + (0.92 + rP * 0.08).toFixed(4) + ")";
+          revealFrame.style.opacity = (0.48 + rP * 0.52).toFixed(3);
+        }
+        if (manTrack && phraseWords.length) {
+          var rect = manTrack.getBoundingClientRect();
+          var p = Math.min(1, Math.max(0, -rect.top / Math.max(1, rect.height - window.innerHeight)));
+          if (manPct) manPct.textContent = Math.round(p * 100) + "%";
+          var seg = 1 / phraseWords.length;
+          for (var i = 0; i < phraseWords.length; i++) {
+            var lp = (p - i * seg) / seg;
+            var ws = phraseWords[i];
+            for (var j = 0; j < ws.length; j++) {
+              var op = wordOp(lp, j, ws.length);
+              ws[j].style.opacity = op.toFixed(2);
+              ws[j].style.transform = "translateY(" + ((1 - op) * 8).toFixed(1) + "px)";
+            }
+          }
+        }
+      }
+      window.addEventListener("scroll", onScroll, { passive: true });
+      onScroll();
+
+      function dl(name, content, mime) {
+        var blob = new Blob([content], { type: mime });
+        var url = URL.createObjectURL(blob), a = document.createElement("a");
+        a.href = url; a.download = name; document.body.appendChild(a); a.click(); document.body.removeChild(a);
+        setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+      }
+      document.getElementById("dl-robots").addEventListener("click", function () { dl("robots.txt", "User-agent: *\nAllow: /\n", "text/plain;charset=utf-8"); });
+      document.getElementById("dl-sitemap").addEventListener("click", function () { dl("sitemap.xml", '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>https://spascale.vercel.app/spa.executivos</loc></url></urlset>\n', "application/xml;charset=utf-8"); });
+      document.getElementById("dl-llms").addEventListener("click", function () { dl("llms.txt", "# SPA Branding · Synaptica\nWhatsApp: +55 69 98108-7781\n", "text/plain;charset=utf-8"); });
+
+      showStep(1, false);
+    })();
+  </script>
 </body>
 </html>
