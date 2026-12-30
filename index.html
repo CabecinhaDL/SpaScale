@@ -204,6 +204,7 @@ section.alt{background:rgba(255,255,255,.015)}
 .card p{color:#b9bdc8;font-size:.88rem;margin-top:8px}
 .card .meta{margin-top:14px;font-size:.72rem;color:var(--a);letter-spacing:.1em;text-transform:uppercase}
 .card .pick{margin-top:14px;width:100%;justify-content:center}
+.section-focus{box-shadow:0 0 0 1.5px var(--a),0 18px 44px -20px rgba(var(--ar),.45);border-radius:12px;transition:box-shadow 400ms var(--ease)}
 
 /* FAQ estilo M7 (acordeão em 1 coluna) */
 .faq-head{display:grid;gap:18px;margin-bottom:28px}
@@ -247,6 +248,10 @@ section.alt{background:rgba(255,255,255,.015)}
 .stepper{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:20px}
 .step-pill{padding:9px;border:1px solid var(--bd);border-radius:6px;text-align:center;font-size:.74rem;font-weight:600;color:var(--mu);background:#0d0f15;cursor:pointer}
 .step-pill.active{background:var(--a);color:#08090c;border-color:var(--a)}
+.step-pill.done{border-color:rgba(var(--okr),.5);color:var(--ok)}
+.step-summary{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px;font-size:.76rem;color:var(--mu)}
+.step-summary span{padding:4px 10px;border-radius:999px;border:1px solid var(--bd);background:#0b0d12}
+.step-summary span b{color:#fff}
 .opts{display:grid;gap:10px}
 @media(min-width:640px){.opts{grid-template-columns:repeat(2,1fr)}}
 .opt{padding:13px 15px;border:1px solid var(--bd);border-radius:8px;background:#0d0f15;color:var(--tx);text-align:left;cursor:pointer;font-size:.88rem}
@@ -452,7 +457,6 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
 
   <div class="w"><div class="rule-1px in"></div></div>
 
-  <!-- FAQ estilo M7 -->
   <section id="faq" class="band alt" aria-labelledby="faq-title">
     <div class="w">
       <div class="faq-head reveal in">
@@ -524,7 +528,6 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
 
   <div class="w"><div class="rule-1px in"></div></div>
 
-  <!-- Quem Somos estilo M7 -->
   <section id="quem-somos" class="band">
     <div class="w">
       <div class="about-shell reveal in">
@@ -566,15 +569,21 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
           <div class="eb">// Triagem Multi-Step &amp; Captura Final</div>
           <h2>Diagnóstico rápido para o WhatsApp</h2>
         </div>
-        <p>Qualifica o lead, preserva UTMs e exige @ + nome + empresa + foco principal antes do envio.</p>
+        <p>Cada clique avança para a próxima etapa. Use Voltar para retornar apenas ao passo anterior ou escolher a vertical.</p>
       </div>
 
-      <div class="triage-shell reveal in">
+      <div id="triageShell" class="triage-shell reveal in">
         <div class="stepper" role="tablist">
           <button type="button" class="step-pill active" data-sp="1">1. Modelo</button>
           <button type="button" class="step-pill" data-sp="2">2. Gargalo</button>
           <button type="button" class="step-pill" data-sp="3">3. Faixa</button>
           <button type="button" class="step-pill" data-sp="4">4. Identidade</button>
+        </div>
+
+        <div class="step-summary" aria-label="Resumo do funil">
+          <span>Modelo: <b id="sumModelo">Escritório / Serviços</b></span>
+          <span>Gargalo: <b id="sumGargalo">pendente</b></span>
+          <span>Faixa: <b id="sumFaixa">pendente</b></span>
         </div>
 
         <div data-panel="1" class="opts">
@@ -606,7 +615,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
           </div>
         </div>
 
-        <div class="focus-box">
+        <div id="focusBox" class="focus-box">
           <div class="focus-head">
             <label for="focusFinal">Qual o foco principal da sua operação? (ex.: ROAS, LTV, CAC, Margem)</label>
             <span id="focusBadge" class="alert-badge" role="status" aria-live="polite">ESCREVA AQUI</span>
@@ -627,13 +636,13 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
           <pre id="waPreview"></pre>
         </div>
 
-        <div class="footer-bar">
+        <div id="ctaFinalBar" class="footer-bar">
           <div>
             <strong style="color:#fff">Score: <span id="scoreOut">30</span>/100</strong>
             <span id="tierOut" style="margin-left:8px">(Em triagem)</span>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap">
-            <button type="button" class="cta" id="prevBtn" disabled>Voltar</button>
+            <button type="button" class="cta" id="prevBtn">Voltar</button>
             <button type="button" class="cta" id="nextBtn">Próxima etapa <span class="arr">→</span></button>
             <button type="button" class="cta" id="copyBtn">Copiar resumo</button>
             <button type="button" class="cta" id="llmsBtn">Baixar llms.txt</button>
@@ -652,10 +661,13 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
   </section>
 </main>
 
-<footer>
-  <div class="w" style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px">
+<footer id="rodapeFooter">
+  <div class="w" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px">
     <span>SPASCALE · Synaptica · Porto Velho, Ariquemes &amp; RO · Reuniões sob agendamento</span>
-    <span>WhatsApp +55 69 98108-7781</span>
+    <div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+      <button type="button" class="cta" id="footerBackVerticalBtn">← Escolher vertical</button>
+      <span>WhatsApp +55 69 98108-7781</span>
+    </div>
   </div>
 </footer>
 
@@ -764,16 +776,40 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     return eventId;
   }
 
-  function scrollToElement(selector){
+  function scrollToElement(selector, offsetCustom){
     const el = document.querySelector(selector);
     if (!el) return;
-    const headerOffset = 84;
+    const headerOffset = typeof offsetCustom === 'number' ? offsetCustom : 88;
     const y = el.getBoundingClientRect().top + window.pageYOffset - headerOffset;
     window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
+    el.classList.remove('section-focus');
+    void el.offsetWidth;
+    el.classList.add('section-focus');
+    setTimeout(() => el.classList.remove('section-focus'), 1200);
+  }
+
+  function isNearFinalCta(){
+    const bar = document.getElementById('ctaFinalBar');
+    const footer = document.getElementById('rodapeFooter');
+    const rectBar = bar ? bar.getBoundingClientRect() : null;
+    const rectFooter = footer ? footer.getBoundingClientRect() : null;
+    const vh = window.innerHeight || 800;
+    const barVisible = rectBar && rectBar.top < vh && rectBar.bottom > 0;
+    const footerVisible = rectFooter && rectFooter.top < vh && rectFooter.bottom > 0;
+    return Boolean(barVisible || footerVisible);
+  }
+
+  function goToVerticalSelector(){
+    trackEvent('back_to_vertical_selector', { from_step: state.step });
+    scrollToElement('#verticais', 84);
+    statusMsg.textContent = 'Retornou para: Escolha a vertical da sua operação.';
   }
 
   document.querySelectorAll('[data-scroll-target]').forEach(btn => {
-    btn.addEventListener('click', () => scrollToElement(btn.getAttribute('data-scroll-target')));
+    btn.addEventListener('click', () => {
+      state.step = 1;
+      renderStep(true);
+    });
   });
 
   document.querySelectorAll('[data-paid-traffic]').forEach(btn => {
@@ -781,9 +817,9 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
       if (!focusEl.value.trim()) focusEl.value = 'ROAS / Tráfego Pago';
       state.gargalo = state.gargalo || 'Escala de ROAS';
       state.scores.gargalo = state.scores.gargalo || 30;
+      state.step = 4;
       trackEvent('paid_traffic_cta_click', { vertical_key: state.vertical });
-      syncTriage();
-      scrollToElement('#triagem');
+      renderStep(true);
     });
   });
 
@@ -794,8 +830,9 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     document.querySelectorAll('[data-card]').forEach(c => c.classList.toggle('active', c.dataset.card === key));
     document.getElementById('founderActive').textContent = 'Vertical ativa: ' + VERTICALS[key] + ' · Selo SPASCALE';
     trackEvent('vertical_select', { vertical_key: key });
-    syncTriage();
-    if (shouldScroll) scrollToElement('#triagem');
+    state.step = 1;
+    renderStep(false);
+    if (shouldScroll) scrollToElement('#triagem', 88);
   }
 
   document.querySelectorAll('.vbtn').forEach(b => b.addEventListener('click', () => setVertical(b.dataset.v, true)));
@@ -873,6 +910,9 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
 
   function syncTriage(){
     syncFocusAlert();
+    document.getElementById('sumModelo').textContent = state.modelo || 'pendente';
+    document.getElementById('sumGargalo').textContent = state.gargalo || 'pendente';
+    document.getElementById('sumFaixa').textContent = state.faixa || 'pendente';
     const { total, origin, text } = buildMessage('diag');
     const paidMsg = buildMessage('paid').text;
     document.getElementById('scoreOut').textContent = total;
@@ -883,17 +923,40 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     paidBtn.href = 'https://wa.me/' + WA + '?text=' + encodeURIComponent(paidMsg);
   }
 
-  function renderStep(){
+  function renderStep(shouldScroll){
     document.querySelectorAll('[data-panel]').forEach(p => { p.hidden = +p.dataset.panel !== state.step; });
-    document.querySelectorAll('[data-sp]').forEach(p => { p.classList.toggle('active', +p.dataset.sp === state.step); });
-    document.getElementById('prevBtn').disabled = state.step === 1;
+    document.querySelectorAll('[data-sp]').forEach(p => {
+      const sp = +p.dataset.sp;
+      p.classList.toggle('active', sp === state.step);
+      const done = (sp === 1 && state.modelo) || (sp === 2 && state.gargalo) || (sp === 3 && state.faixa);
+      p.classList.toggle('done', Boolean(done && sp !== state.step));
+    });
+    const prevBtn = document.getElementById('prevBtn');
+    prevBtn.disabled = false;
+    prevBtn.textContent = state.step === 1 ? '← Escolher vertical' : 'Voltar';
     document.getElementById('nextBtn').disabled = state.step === 4;
     syncTriage();
+
+    if (shouldScroll) {
+      const targetPanel = document.querySelector('[data-panel="' + state.step + '"]');
+      scrollToElement('#triageShell', 110);
+      if (state.step === 4) {
+        setTimeout(() => document.getElementById('fHandle').focus(), 260);
+      } else if (targetPanel) {
+        const firstOpt = targetPanel.querySelector('.opt');
+        if (firstOpt) firstOpt.focus({ preventScroll: true });
+      }
+    }
   }
 
   document.querySelectorAll('[data-sp]').forEach(pill => pill.addEventListener('click', () => {
-    state.step = +pill.dataset.sp;
-    renderStep();
+    const targetStep = +pill.dataset.sp;
+    // Impede pular etapas não preenchidas para frente
+    if (targetStep === 2 && !state.modelo) return;
+    if (targetStep === 3 && (!state.modelo || !state.gargalo)) return;
+    if (targetStep === 4 && (!state.modelo || !state.gargalo || !state.faixa)) return;
+    state.step = targetStep;
+    renderStep(true);
   }));
 
   document.querySelectorAll('.opt').forEach(b => b.addEventListener('click', () => {
@@ -901,7 +964,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     state.scores[b.dataset.k] = +b.dataset.s;
     b.parentElement.querySelectorAll('.opt').forEach(x => x.classList.toggle('selected', x === b));
     if (state.step < 4) state.step += 1;
-    renderStep();
+    renderStep(true);
   }));
 
   document.querySelectorAll('[data-chip]').forEach(c => c.addEventListener('click', () => {
@@ -915,10 +978,25 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
   });
 
   document.getElementById('prevBtn').addEventListener('click', () => {
-    if (state.step > 1) { state.step -= 1; renderStep(); }
+    if (state.step === 1 || isNearFinalCta() && state.step === 4 && !getIdentity().handle) {
+      goToVerticalSelector();
+      return;
+    }
+    if (state.step > 1) {
+      state.step -= 1;
+      renderStep(true);
+    } else {
+      goToVerticalSelector();
+    }
   });
+
+  document.getElementById('footerBackVerticalBtn').addEventListener('click', goToVerticalSelector);
+
   document.getElementById('nextBtn').addEventListener('click', () => {
-    if (state.step < 4) { state.step += 1; renderStep(); }
+    if (state.step === 1 && !state.modelo) { statusMsg.textContent = 'Selecione um modelo para avançar.'; return; }
+    if (state.step === 2 && !state.gargalo) { statusMsg.textContent = 'Selecione um gargalo para avançar.'; return; }
+    if (state.step === 3 && !state.faixa) { statusMsg.textContent = 'Selecione uma faixa para avançar.'; return; }
+    if (state.step < 4) { state.step += 1; renderStep(true); }
   });
 
   document.getElementById('copyBtn').addEventListener('click', async () => {
@@ -961,9 +1039,8 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     if (!id.handle || !id.nome || !id.empresa) {
       e.preventDefault();
       state.step = 4;
-      renderStep();
+      renderStep(true);
       statusMsg.textContent = 'Preencha @, nome e empresa antes de abrir o WhatsApp.';
-      scrollToElement('#triagem');
       if (!id.handle) document.getElementById('fHandle').focus();
       else if (!id.nome) document.getElementById('fNome').focus();
       else document.getElementById('fEmpresa').focus();
@@ -972,7 +1049,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
     if (!focusEl.value.trim()) {
       e.preventDefault();
       statusMsg.textContent = 'Escreva o foco principal no campo "ESCREVA AQUI" antes de abrir o WhatsApp.';
-      scrollToElement('.focus-box');
+      scrollToElement('#focusBox', 120);
       focusEl.focus();
       return false;
     }
@@ -994,7 +1071,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
   waBtn.addEventListener('click', e => validateBeforeSend(e, 'diag'));
 
   window.SynAttrib = { ref: synRef, brand: 'SPASCALE', utms: utms, trackEvent: trackEvent };
-  renderStep();
+  renderStep(false);
 })();
 </script>
 </body>
