@@ -78,37 +78,46 @@
     },
     {
       "@type": "FAQPage",
+      "@id": "https://spascale.vercel.app/#faq",
       "mainEntity": [
         {
           "@type": "Question",
-          "name": "Como funciona o Primal Branding no perfil pessoal em nome da SPASCALE?",
+          "name": "Por que a reunião inicial faz sentido para quem já opera com verba e patrimônio?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Centraliza tese do fundador, códigos sensoriais consistentes e prova operacional sob a SPASCALE para gerar reconhecimento imediato antes da escala com tráfego pago."
+            "text": "Quem já opera não decide por promessa solta. A conversa serve para confrontar margem atual, gargalos de atendimento, horizonte de retorno e encaixe operacional sem pressa artificial."
           }
         },
         {
           "@type": "Question",
-          "name": "A SPASCALE tem escritório aberto ao público ou reuniões presenciais?",
+          "name": "Por que rastreadores e sistemas de resposta ignoram páginas sem origem e entidade?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "A operação é remota e híbrida em Rondônia; reuniões presenciais ocorrem apenas mediante agendamento prévio na base de apoio do GMN."
+            "text": "Sem identidade declarada, coerência de escopo e lastro verificável, o domínio não reúne confiança suficiente para ser citado ou encaminhado."
           }
         },
         {
           "@type": "Question",
-          "name": "Interligar outros sites no ecossistema aumenta a indexação semântica?",
+          "name": "Como a triagem em três etapas melhora a qualificação da entrega?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Ajuda na desambiguação da entidade quando há coerência temática e consistência de marca, sem substituir intenção de busca ou tráfego pago direcionado."
+            "text": "Separa perfil operacional, estágio de aquisição e identificação do responsável antes do envio, entregando contexto pronto para fechamento."
           }
         },
         {
           "@type": "Question",
-          "name": "Como rastrear e deduplicar conversões entre GA4 e CAPI?",
+          "name": "O que o registro de ponta preserva até o WhatsApp na SPASCALE?",
           "acceptedAnswer": {
             "@type": "Answer",
-            "text": "Preservamos UTMs e click IDs em cookie de 90 dias e storage, geramos um event_id por triagem e enviamos ao dataLayer/gtag e ao endpoint server-side via sendBeacon."
+            "text": "Preserva parâmetros de campanha, identificadores de clique, trilha curta da sessão, resumo da triagem e código SYN-XXXX no encaminhamento."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Como funciona a escolha entre locação, aquisição, equity e tráfego pago?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Locação atende uso recorrente; aquisição transfere propriedade da base técnica; equity alinha tese conjunta; e tráfego pago sustenta aquisição contínua."
           }
         }
       ]
@@ -142,7 +151,7 @@ header{position:fixed;inset:0 0 auto;z-index:50;background:rgba(8,9,12,.88);back
 .hr{height:72px;display:flex;align-items:center;justify-content:space-between;gap:14px}
 .br{font-family:var(--d);font-size:1rem;font-weight:600;white-space:nowrap}
 .br i{color:var(--a);font-style:normal}
-nav{display:none;gap:22px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
+nav{display:none;gap:20px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:var(--mu)}
 nav a:hover{color:#fff}
 @media(min-width:900px){nav{display:flex}}
 
@@ -195,6 +204,35 @@ section.alt{background:rgba(255,255,255,.015)}
 .card p{color:#b9bdc8;font-size:.88rem;margin-top:8px}
 .card .meta{margin-top:14px;font-size:.72rem;color:var(--a);letter-spacing:.1em;text-transform:uppercase}
 .card .pick{margin-top:14px;width:100%;justify-content:center}
+
+/* FAQ estilo M7 (acordeão em 1 coluna) */
+.faq-head{display:grid;gap:18px;margin-bottom:28px}
+@media(min-width:860px){.faq-head{grid-template-columns:1.1fr .9fr;align-items:end}}
+.faq-head h2{font-family:var(--d);font-size:clamp(1.7rem,3.6vw,2.5rem);line-height:1.12}
+.faq-list{display:grid;gap:10px}
+.faq-item{background:#0b0d12;border:1px solid var(--bd);border-radius:10px;overflow:hidden;transition:border-color .22s var(--ease)}
+.faq-item[open]{border-color:rgba(var(--ar),.45)}
+.faq-item summary{
+  list-style:none;cursor:pointer;padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  font-size:.98rem;font-weight:600;color:#fff;user-select:none
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-plus{color:var(--a);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:1rem;transition:transform .22s var(--ease)}
+.faq-item[open] .faq-plus{transform:rotate(45deg)}
+.faq-body{padding:0 22px 20px;color:#cfd2da;font-size:.9rem;line-height:1.7}
+.faq-reading{margin-top:12px;padding:10px 14px;border-left:2px solid var(--a);background:rgba(var(--ar),.06);font-size:.82rem;color:#d8dce6}
+.faq-reading b{color:var(--a);font-weight:600}
+
+/* Quem Somos estilo M7 */
+.about-shell{background:#0b0d12;border:1px solid var(--bd);border-radius:12px;padding:28px}
+.about-top{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px;padding-bottom:20px;border-bottom:1px solid var(--bd)}
+.about-top h2{font-family:var(--d);font-size:clamp(1.6rem,3.4vw,2.3rem);margin-top:6px}
+.doc-badges{display:flex;flex-wrap:wrap;gap:8px}
+.doc-badge{padding:6px 12px;border:1px solid var(--bd);border-radius:4px;font-size:.68rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--mu)}
+.about-grid{display:grid;gap:20px;margin-top:22px}
+@media(min-width:860px){.about-grid{grid-template-columns:repeat(3,1fr)}}
+.about-col h3{font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;color:var(--a);margin-bottom:8px}
+.about-col p{font-size:.88rem;color:#cfd2da}
 
 .sim-shell,.triage-shell{background:var(--card);border:1px solid rgba(var(--ar),.35);border-radius:12px;padding:28px}
 .sim-grid{display:grid;gap:24px}
@@ -253,11 +291,11 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
   <div class="w hr">
     <a class="br" href="#topo">SPASCALE<i>//</i>Synaptica</a>
     <nav aria-label="Navegação">
-      <a href="#primal">Primal Branding</a>
-      <a href="#manifesto">Manifesto</a>
+      <a href="#primal">Primal</a>
       <a href="#verticais">Verticais</a>
       <a href="#simulador">Simulador</a>
-      <a href="#faq-organico">FAQ</a>
+      <a href="#faq">Perguntas</a>
+      <a href="#quem-somos">Quem Somos</a>
       <a href="#triagem">Triagem</a>
     </nav>
     <div style="display:flex;gap:8px;align-items:center">
@@ -322,87 +360,35 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
           <div class="eb">// Sistema de Primal Branding · SPASCALE</div>
           <h2>O que o perfil pessoal sustenta em nome da SPASCALE</h2>
         </div>
-        <p>Sete pilares aplicados em bio, capas, roteiros e páginas para ancorar autoridade de fundador antes do clique pago.</p>
+        <p>Pilares aplicados em bio, capas, roteiros e páginas para ancorar autoridade de fundador antes do clique pago.</p>
       </div>
       <div class="grid-cards">
         <article class="card reveal in">
-          <div><div class="eb" style="margin:0">01 · História de Origem</div><h3>Tese de trincheira</h3><p>Contraste entre operações que queimam mídia em fila fria e a arquitetura de triagem da SPASCALE.</p></div>
+          <div><div class="eb" style="margin:0">01 · Origem</div><h3>Tese de trincheira</h3><p>Contraste entre operações que queimam mídia em fila fria e a arquitetura de triagem da SPASCALE.</p></div>
           <div class="meta">// Credo do fundador</div>
         </article>
         <article class="card reveal in">
-          <div><div class="eb" style="margin:0">02 · Símbolo &amp; Paleta</div><h3>Grafite, ouro e silêncio</h3><p>Mesma assinatura visual do perfil pessoal ao checkout/WhatsApp, eliminando quebra de confiança.</p></div>
+          <div><div class="eb" style="margin:0">02 · Símbolo</div><h3>Grafite, ouro e silêncio</h3><p>Mesma assinatura visual do perfil pessoal ao WhatsApp, eliminando quebra de confiança.</p></div>
           <div class="meta">// Reconhecimento instantâneo</div>
         </article>
         <article class="card reveal in">
-          <div><div class="eb" style="margin:0">03 · Vocabulário Próprio</div><h3>LTV &gt; CAC, ROIC e lastro</h3><p>Linguagem de decisão executiva em vez de jargão de agência ou promessa de vaidade.</p></div>
+          <div><div class="eb" style="margin:0">03 · Vocabulário</div><h3>LTV &gt; CAC, ROIC e lastro</h3><p>Linguagem de decisão executiva em vez de jargão de agência ou promessa de vaidade.</p></div>
           <div class="meta">// Filtro de pertencimento</div>
         </article>
-        <article class="card reveal in">
-          <div><div class="eb" style="margin:0">04 · Ritual de Prova</div><h3>Antes → Depois auditável</h3><p>Toda publicação aponta para um gargalo real (CAC, retenção, atribuição) e um handoff rastreado.</p></div>
-          <div class="meta">// Coerência contínua</div>
-        </article>
-        <article class="card reveal in">
-          <div><div class="eb" style="margin:0">05 · Fronteira de Pertencimento</div><h3>Critério de triagem</h3><p>Exigência de @, nome, empresa e foco principal separa decisores de curiosos antes do atendimento.</p></div>
-          <div class="meta">// Proteção de agenda</div>
-        </article>
-        <article class="card reveal in">
-          <div><div class="eb" style="margin:0">06 · Ecossistema Espelhado</div><h3>Perfil → Rota → GMN</h3><p>Alinhamento entre perfil pessoal, SPASCALE, Synaptica e WhatsApp oficial sem ruído de identidade.</p></div>
-          <div class="meta">// Desambiguação limpa</div>
-        </article>
       </div>
     </div>
   </section>
 
   <div class="w"><div class="rule-1px in"></div></div>
 
-  <section id="manifesto" class="band alt">
-    <div class="w">
-      <div class="band-head reveal in">
-        <div>
-          <div class="eb">// Manifesto &amp; Prova</div>
-          <h2>Por que o ROIC salva operações</h2>
-        </div>
-        <p>Antes vs. depois em leitura objetiva — sem depoimento genérico.</p>
-      </div>
-      <div class="grid-cards">
-        <article class="card reveal in">
-          <div>
-            <div class="eb" style="margin:0">Antes → Depois · CAC</div>
-            <h3>Triagem antes do comercial</h3>
-            <p>Fim de reuniões com curiosos. Roteamento direto por vertical reduz desperdício de verba paga.</p>
-          </div>
-          <div class="meta">// Eficiência de aquisição</div>
-        </article>
-        <article class="card reveal in">
-          <div>
-            <div class="eb" style="margin:0">Antes → Depois · LTV</div>
-            <h3>Régua de reativação</h3>
-            <p>Base parada vira pipeline de retorno com follow-up automatizado e cross-sell contextual.</p>
-          </div>
-          <div class="meta">// Retenção &amp; margem</div>
-        </article>
-        <article class="card reveal in">
-          <div>
-            <div class="eb" style="margin:0">Antes → Depois · ROIC</div>
-            <h3>Atribuição limpa</h3>
-            <p>Sessão SYN-XXXX e parâmetros ocultos conectam anúncio, triagem e dinheiro novo.</p>
-          </div>
-          <div class="meta">// Controle de capital</div>
-        </article>
-      </div>
-    </div>
-  </section>
-
-  <div class="w"><div class="rule-1px in"></div></div>
-
-  <section id="verticais" class="band">
+  <section id="verticais" class="band alt">
     <div class="w">
       <div class="band-head reveal in">
         <div>
           <div class="eb">// Verticais de Nicho (SXO)</div>
           <h2>Escolha a vertical da sua operação</h2>
         </div>
-        <p>Ao clicar em qualquer vertical, o site seleciona o nicho e rola direto para a triagem/CTA.</p>
+        <p>Ao clicar em qualquer vertical, o site seleciona o nicho e rola direto para a triagem.</p>
       </div>
       <div class="grid-cards">
         <article class="card active" data-card="advogados">
@@ -431,7 +417,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
 
   <div class="w"><div class="rule-1px in"></div></div>
 
-  <section id="simulador" class="band alt">
+  <section id="simulador" class="band">
     <div class="w">
       <div class="band-head reveal in">
         <div>
@@ -466,28 +452,107 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
 
   <div class="w"><div class="rule-1px in"></div></div>
 
-  <section id="faq-organico" class="band">
+  <!-- FAQ estilo M7 -->
+  <section id="faq" class="band alt" aria-labelledby="faq-title">
     <div class="w">
-      <div class="band-head reveal in">
+      <div class="faq-head reveal in">
         <div>
-          <div class="eb">// AEO · GEO · Governança</div>
-          <h2>Respostas diretas para a operação</h2>
+          <div class="eb">// Perguntas Frequentes · Entrega, Rastreio e Decisão</div>
+          <h2 id="faq-title">Espaço para entender antes de comprometer capital.</h2>
         </div>
-        <p>Consistência de entidade sem expor endereço fixo como fachada aberta.</p>
+        <p>Respostas objetivas sobre reunião de alinhamento, leitura de sistemas de busca, registro de origem e formatos de participação.</p>
       </div>
-      <div class="grid-cards">
-        <article class="card reveal in">
-          <div><div class="eb" style="margin:0">01</div><h3>Primal Branding na SPASCALE</h3><p>O perfil pessoal atua como ponto de contato do fundador sob a SPASCALE, mantendo tese, estética e oferta unificadas.</p></div>
-          <div class="meta">// Identidade coerente</div>
-        </article>
-        <article class="card reveal in">
-          <div><div class="eb" style="margin:0">02</div><h3>Reuniões sob agendamento</h3><p>Operação remota/híbrida em Rondônia; encontros presenciais ocorrem apenas com agendamento prévio na base do GMN.</p></div>
-          <div class="meta">// NAP coerente</div>
-        </article>
-        <article class="card reveal in">
-          <div><div class="eb" style="margin:0">03</div><h3>GA4 + CAPI deduplicado</h3><p>Cada triagem gera um event_id único no dataLayer/gtag e no endpoint server-side via sendBeacon.</p></div>
-          <div class="meta">// Atribuição 90d</div>
-        </article>
+
+      <div class="faq-list reveal in">
+        <details class="faq-item" open>
+          <summary>
+            <span>1. Por que a reunião inicial faz sentido para quem já opera com verba e patrimônio?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p><b>Resposta:</b> Quem já opera não decide por promessa solta. A conversa serve para confrontar margem atual, gargalos de triagem, horizonte de retorno e encaixe operacional sem pressa artificial.</p>
+            <div class="faq-reading"><b>Leitura:</b> diagnóstico honesto evita alocar atenção ou capital em frentes sem lastro.</div>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>2. Por que rastreadores e sistemas de resposta ignoram páginas sem origem e entidade?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p><b>Resposta:</b> Sem identidade declarada, coerência de escopo e lastro verificável, o domínio não reúne confiança suficiente para ser citado ou encaminhado.</p>
+            <div class="faq-reading"><b>Leitura:</b> consistência documental transforma funil em referência auditável.</div>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>3. Como a triagem em três etapas melhora a qualificação da entrega?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p><b>Resposta:</b> Separa perfil operacional, estágio de aquisição e identificação do responsável antes do envio, entregando contexto pronto para fechamento.</p>
+            <div class="faq-reading"><b>Leitura:</b> menos ruído na abertura significa mais velocidade na decisão.</div>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>4. O que o registro de ponta preserva até o WhatsApp na SPASCALE?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p><b>Resposta:</b> Preserva parâmetros de campanha, identificadores de clique, trilha curta da sessão, resumo da triagem e código <b>SYN-XXXX</b> no encaminhamento.</p>
+            <div class="faq-reading"><b>Leitura:</b> atribuição limpa entre GA4, CAPI e atendimento direto.</div>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>
+            <span>5. Como funciona a escolha entre locação, aquisição, equity e tráfego pago?</span>
+            <span class="faq-plus" aria-hidden="true">+</span>
+          </summary>
+          <div class="faq-body">
+            <p><b>Resposta:</b> Locação atende uso recorrente; aquisição transfere propriedade da base técnica; equity alinha tese conjunta; e tráfego pago sustenta aquisição contínua.</p>
+            <div class="faq-reading"><b>Leitura:</b> o formato segue o estágio de caixa e governança da operação.</div>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <div class="w"><div class="rule-1px in"></div></div>
+
+  <!-- Quem Somos estilo M7 -->
+  <section id="quem-somos" class="band">
+    <div class="w">
+      <div class="about-shell reveal in">
+        <div class="about-top">
+          <div>
+            <div class="eb" style="margin:0">// Quem Somos · Entidade e Escopo</div>
+            <h2>SPASCALE · Synaptica</h2>
+          </div>
+          <div class="doc-badges">
+            <span class="doc-badge">ROBOTS.TXT</span>
+            <span class="doc-badge">SITEMAP.XML</span>
+            <span class="doc-badge">LLMS.TXT</span>
+          </div>
+        </div>
+        <div class="about-grid">
+          <div class="about-col">
+            <h3>Base Operacional</h3>
+            <p>Porto Velho e Ariquemes (Rondônia, Brasil), com execução remota e híbrida e atendimento direto via +55 69 98108-7781.</p>
+          </div>
+          <div class="about-col">
+            <h3>O Que Entregamos</h3>
+            <p>Primal Branding, arquitetura de captura, triagem em etapas, tráfego pago contínuo e encaminhamento auditável no WhatsApp.</p>
+          </div>
+          <div class="about-col">
+            <h3>Modelos de Entrega</h3>
+            <p>Locação de infraestrutura, aquisição fechada (propriedade de código e domínio), tese conjunta por equity ou operação de tráfego pago.</p>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -599,7 +664,7 @@ footer{border-top:1px solid var(--bd);padding:34px 0;font-size:.78rem;color:var(
   const WA = '5569981087781';
   const COOKIE = 'syn_attrib';
   const MAX_AGE = 60 * 60 * 24 * 90;
-  const CAPI_ENDPOINT = ''; // opcional: ex. "https://seu-worker.workers.dev/capi-lead"
+  const CAPI_ENDPOINT = '';
   const VERTICALS = {
     advogados: 'Advogados',
     imobiliario: 'Imobiliário',
