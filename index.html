@@ -74,13 +74,16 @@
     main, header, footer { position: relative; z-index: 2; }
     .spa-card {
       position: relative; background: rgba(13,15,20,0.88); border: 1px solid var(--line);
-      border-radius: 14px; --cx: 50%; --cy: 50%;
-      transition: transform 320ms var(--ease-cine), border-color 260ms var(--ease-cine);
+      border-radius: 14px; --rx: 0deg; --ry: 0deg;
+      transform: perspective(960px) rotateX(var(--rx)) rotateY(var(--ry));
+      transition: transform 280ms var(--ease-cine), border-color 260ms var(--ease-cine);
+      will-change: transform;
     }
-    .spa-card:hover { border-color: rgba(212,166,74,0.45); transform: translateY(-2px); }
+    .spa-card:hover { border-color: rgba(212,166,74,0.45); }
 
     .hero-stage { position: relative; min-height: min(90svh, 840px); display: flex; align-items: center; border-bottom: 1px solid var(--line); }
-    .hero-ring { position: absolute; border: 1px solid rgba(255,255,255,0.05); border-radius: 9999px; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; }
+    .hero-ring { position: absolute; border: 1px solid rgba(255,255,255,0.05); border-radius: 9999px; left: 50%; top: 50%; transform: translate(-50%, -50%); pointer-events: none; animation: ringBreath 7s var(--ease-cine) infinite; }
+    @keyframes ringBreath { 0%, 100% { transform: translate(-50%, -50%) scale(1); opacity: 0.65; } 50% { transform: translate(-50%, -50%) scale(1.03); opacity: 1; } }
     @media (max-width: 768px), (pointer: coarse) { .hero-ring { display: none; } }
 
     .reveal-track { position: relative; min-height: 145svh; border-bottom: 1px solid var(--line); }
@@ -92,19 +95,30 @@
     .manifesto-phrase { position: absolute; max-width: 920px; font-family: "Playfair Display", Georgia, serif; font-size: clamp(1.65rem, 4vw, 3.2rem); line-height: 1.2; pointer-events: none; }
     .manifesto-word { display: inline-block; margin: 0 0.14em; opacity: 0; will-change: opacity, transform; }
 
-    .btn-primary-spa { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 8px; background: var(--gold); color: #050608; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--gold); cursor: pointer; }
-    .btn-secondary-spa { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--line); cursor: pointer; }
+    .btn-primary-spa { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 18px; border-radius: 8px; background: var(--gold); color: #050608; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--gold); cursor: pointer; transition: transform 220ms var(--ease-cine), box-shadow 220ms var(--ease-cine); }
+    .btn-primary-spa:hover { transform: translateY(-2px); box-shadow: 0 12px 28px -10px rgba(212,166,74,0.65); }
+    .btn-secondary-spa { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 44px; padding: 10px 16px; border-radius: 8px; background: var(--surface); color: var(--ink); font-size: 0.72rem; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; border: 1px solid var(--line); cursor: pointer; transition: transform 200ms var(--ease-cine), border-color 200ms var(--ease-cine); }
+    .btn-secondary-spa:hover { border-color: rgba(212,166,74,0.45); transform: translateY(-1px); }
 
-    /* Triagem em cascata: 1 etapa visível por vez no mobile e desktop */
+    /* Triagem em cascata: 1 etapa visível por vez */
     .spa-step { display: none; }
-    .spa-step.is-open { display: block; }
-    .spa-opt { padding: 15px 16px; border-radius: 10px; border: 1px solid var(--line); background: #050608; color: var(--ink); text-align: left; cursor: pointer; font-size: 0.92rem; transition: 180ms var(--ease-cine); }
-    .spa-opt:hover, .spa-opt.is-selected { border-color: var(--gold); background: var(--gold-soft); }
+    .spa-step.is-open { display: block; animation: stepIn 340ms var(--ease-cine); }
+    @keyframes stepIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    .spa-opt { padding: 15px 16px; border-radius: 10px; border: 1px solid var(--line); background: #050608; color: var(--ink); text-align: left; cursor: pointer; font-size: 0.92rem; transition: 200ms var(--ease-cine); }
+    .spa-opt:hover, .spa-opt.is-selected { border-color: var(--gold); background: var(--gold-soft); transform: translateY(-1px); }
+
+    .wire-seg { stroke-dasharray: 260; stroke-dashoffset: 260; transition: stroke-dashoffset 680ms var(--ease-cine); }
+    .wire-seg.is-lit { stroke-dashoffset: 0; }
 
     .ring-gold { box-shadow: 0 0 0 2px var(--gold), 0 0 36px -8px rgba(212,166,74,0.65); }
     .cine-footer { position: relative; overflow: hidden; border-top: 1px solid var(--line); background: #050608; }
     .footer-scanline { position: absolute; left: 0; right: 0; height: 2px; background: linear-gradient(90deg, transparent, rgba(212,166,74,0.85), transparent); animation: scanMove 6.5s var(--ease-cine) infinite; pointer-events: none; }
     @keyframes scanMove { 0% { top: 0; opacity: 0; } 15% { opacity: 1; } 85% { opacity: 1; } 100% { top: 100%; opacity: 0; } }
+
+    @media (prefers-reduced-motion: reduce) {
+      .hero-ring, .footer-scanline, .spa-step.is-open { animation: none; }
+      .spa-card { transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -130,10 +144,9 @@
   </header>
 
   <main id="topo">
-    <!-- 1. HERO + SANDBOX -->
     <section id="hero" class="hero-stage">
       <div class="hero-ring" style="width: 720px; height: 720px;"></div>
-      <div class="hero-ring" style="width: 460px; height: 460px; border-color: rgba(212,166,74,0.16);"></div>
+      <div class="hero-ring" style="width: 460px; height: 460px; border-color: rgba(212,166,74,0.18);"></div>
 
       <div class="relative z-10 mx-auto grid w-full max-w-6xl grid-cols-1 gap-10 px-6 py-14 lg:grid-cols-12 lg:items-center">
         <div class="space-y-5 lg:col-span-7">
@@ -163,7 +176,6 @@
       </div>
     </section>
 
-    <!-- 2. DADOS VISÍVEIS -->
     <section id="reveal" class="reveal-track">
       <div class="reveal-sticky">
         <div id="reveal-frame" class="reveal-frame spa-card p-8 sm:p-14">
@@ -174,7 +186,6 @@
       </div>
     </section>
 
-    <!-- 3. CAMADAS OPERACIONAIS -->
     <section id="materiais" class="mx-auto max-w-6xl space-y-12 px-6 py-20">
       <div class="font-mono-spa text-xs uppercase tracking-[0.2em] text-[#D4A64A]">// 03 · Camadas Operacionais</div>
       <div class="grid grid-cols-1 gap-6 md:grid-cols-3">
@@ -184,7 +195,6 @@
       </div>
     </section>
 
-    <!-- 4. TESE OPERACIONAL -->
     <section id="manifesto" class="manifesto-track">
       <div class="manifesto-sticky">
         <div class="font-mono-spa text-[11px] uppercase tracking-[0.24em] text-[#D4A64A]">// 04 · Tese Operacional</div>
@@ -195,7 +205,6 @@
       </div>
     </section>
 
-    <!-- 5. TRIAGEM EM CASCATA (1 BLOCO VISÍVEL POR VEZ) -->
     <section id="triagem" class="mx-auto max-w-6xl px-6 py-20">
       <div class="spa-card p-6 sm:p-10">
         <div class="flex flex-wrap items-center justify-between gap-2">
@@ -206,15 +215,27 @@
           <span id="step-indicator" class="font-mono-spa text-xs text-[#9BA3B0]">Etapa 1 de 4 · Setor</span>
         </div>
 
-        <div class="mt-4 flex flex-wrap gap-2 font-mono-spa text-[11px] text-[#9BA3B0]">
-          <span class="rounded-full border border-white/10 bg-[#050608] px-3 py-1">Setor: <strong id="sum-setor" class="text-white">pendente</strong></span>
-          <span class="rounded-full border border-white/10 bg-[#050608] px-3 py-1">Gargalo: <strong id="sum-gargalo" class="text-white">pendente</strong></span>
-          <span class="rounded-full border border-white/10 bg-[#050608] px-3 py-1">Faixa: <strong id="sum-faixa" class="text-white">pendente</strong></span>
-          <span class="rounded-full border border-white/10 bg-[#050608] px-3 py-1">Foco: <strong id="sum-foco" class="text-white">pendente</strong></span>
+        <!-- Fio de sinal dourado reativo (inspirado nos cabos, na paleta SPA Branding) -->
+        <div class="mt-4 rounded-xl border border-white/[0.08] bg-[#050608] px-4 py-3">
+          <svg viewBox="0 0 800 32" class="h-7 w-full" fill="none" aria-hidden="true">
+            <line x1="40" y1="16" x2="760" y2="16" stroke="rgba(255,255,255,0.12)" stroke-width="2" />
+            <line id="wire-1" x1="40" y1="16" x2="280" y2="16" stroke="#D4A64A" stroke-width="2.5" class="wire-seg" />
+            <line id="wire-2" x1="280" y1="16" x2="520" y2="16" stroke="#D4A64A" stroke-width="2.5" class="wire-seg" />
+            <line id="wire-3" x1="520" y1="16" x2="760" y2="16" stroke="#D4A64A" stroke-width="2.5" class="wire-seg" />
+            <circle id="node-1" cx="40" cy="16" r="5" fill="#D4A64A" />
+            <circle id="node-2" cx="280" cy="16" r="5" fill="#2a2f3a" />
+            <circle id="node-3" cx="520" cy="16" r="5" fill="#2a2f3a" />
+            <circle id="node-4" cx="760" cy="16" r="5" fill="#2a2f3a" />
+          </svg>
+          <div class="mt-1 flex flex-wrap gap-2 font-mono-spa text-[11px] text-[#9BA3B0]">
+            <span class="rounded-full border border-white/10 bg-[#0D0F14] px-3 py-1">Setor: <strong id="sum-setor" class="text-white">pendente</strong></span>
+            <span class="rounded-full border border-white/10 bg-[#0D0F14] px-3 py-1">Gargalo: <strong id="sum-gargalo" class="text-white">pendente</strong></span>
+            <span class="rounded-full border border-white/10 bg-[#0D0F14] px-3 py-1">Faixa: <strong id="sum-faixa" class="text-white">pendente</strong></span>
+            <span class="rounded-full border border-white/10 bg-[#0D0F14] px-3 py-1">Foco: <strong id="sum-foco" class="text-white">pendente</strong></span>
+          </div>
         </div>
 
         <div class="mt-6">
-          <!-- 1. SETORES (aberto no início) -->
           <div id="spa-step-1" class="spa-step is-open">
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
               <button type="button" class="spa-opt" data-k="setor" data-v="B2B">B2B</button>
@@ -227,7 +248,6 @@
             </div>
           </div>
 
-          <!-- 2. GARGALO -->
           <div id="spa-step-2" class="spa-step">
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <button type="button" class="spa-opt" data-k="gargalo" data-v="CAC alto">CAC alto</button>
@@ -237,7 +257,6 @@
             </div>
           </div>
 
-          <!-- 3. FAIXA -->
           <div id="spa-step-3" class="spa-step">
             <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <button type="button" class="spa-opt" data-k="faixa" data-v="Até R$ 50k/mês">Até R$ 50k/mês</button>
@@ -247,7 +266,6 @@
             </div>
           </div>
 
-          <!-- 4. FOCO (último antes do rodapé) -->
           <div id="spa-step-4" class="spa-step space-y-4">
             <label for="foco-input" class="block text-sm font-semibold text-white">Qual o foco principal da sua operação? (ex.: ROAS, LTV, CAC, Margem)</label>
             <input id="foco-input" type="text" placeholder="Ex.: ROAS, LTV, CAC, Margem..." class="w-full rounded-lg border border-[#D4A64A] bg-[#050608] px-4 py-3 text-sm text-white focus:outline-none" />
@@ -268,7 +286,6 @@
       </div>
     </section>
 
-    <!-- 6. PERGUNTAS FREQUENTES -->
     <section id="faq" aria-labelledby="faq-heading" class="mx-auto max-w-6xl px-6 pb-20">
       <div class="spa-card p-6 sm:p-10 space-y-6">
         <div class="space-y-1.5">
@@ -288,7 +305,6 @@
       </div>
     </section>
 
-    <!-- 7. QUEM SOMOS -->
     <section id="sobre" class="mx-auto max-w-6xl px-6 pb-20">
       <div class="spa-card p-6 sm:p-10">
         <div class="flex flex-wrap items-center justify-between gap-4">
@@ -320,7 +336,6 @@
     </section>
   </main>
 
-  <!-- CTA NO RODAPÉ: NOME + @ + WHATSAPP -->
   <footer id="rodape" class="cine-footer py-14">
     <div class="footer-scanline" aria-hidden="true"></div>
     <div class="mx-auto max-w-6xl px-6">
@@ -332,6 +347,14 @@
           <input id="ft-handle" type="text" placeholder="@seuPerfil" class="rounded-lg border border-white/[0.14] bg-[#050608] px-4 py-3 text-sm text-white focus:border-[#D4A64A] focus:outline-none" />
           <a id="wa-cta" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="btn-primary-spa">Chamar no WhatsApp &rarr;</a>
         </div>
+
+        <dl class="mt-6 grid grid-cols-2 gap-3 border-t border-white/[0.08] pt-5 font-mono-spa text-xs sm:grid-cols-4">
+          <div class="rounded-lg border border-white/[0.07] bg-[#050608] p-3"><dt class="text-[#9BA3B0]">Sessão</dt><dd id="rep-ref" class="mt-0.5 text-[#D4A64A]">SPA-0000</dd></div>
+          <div class="rounded-lg border border-white/[0.07] bg-[#050608] p-3"><dt class="text-[#9BA3B0]">Tempo na visita</dt><dd id="rep-stay" class="mt-0.5 text-white">0s</dd></div>
+          <div class="rounded-lg border border-white/[0.07] bg-[#050608] p-3"><dt class="text-[#9BA3B0]">Etapas concluídas</dt><dd id="rep-steps" class="mt-0.5 text-white">0 / 4</dd></div>
+          <div class="rounded-lg border border-white/[0.07] bg-[#050608] p-3"><dt class="text-[#9BA3B0]">Handoff</dt><dd id="rep-ready" class="mt-0.5 text-[#9BA3B0]">Aguardando Nome + @</dd></div>
+        </dl>
+
         <div class="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-4 font-mono-spa text-xs text-[#9BA3B0]">
           <span>SPA BRANDING · Synaptica · Porto Velho &amp; RO</span>
           <a href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="text-white underline">WhatsApp (69) 98108-7781</a>
@@ -346,7 +369,9 @@
       var WA = "5569981087781";
       var NOMES = { 1: "Setor", 2: "Gargalo", 3: "Faixa", 4: "Foco" };
       var ref = "SPA-" + Math.random().toString(36).toUpperCase().replace(/[^A-Z0-9]/g, "").slice(2, 6);
+      var startedAt = Date.now();
       document.getElementById("spa-ref").textContent = "REF: " + ref;
+      document.getElementById("rep-ref").textContent = ref;
 
       var state = { step: 1, setor: "", gargalo: "", faixa: "", foco: "" };
       var focoInput = document.getElementById("foco-input");
@@ -358,15 +383,36 @@
         return s ? (s.charAt(0) === "@" ? s : "@" + s) : "";
       }
 
+      function syncWires() {
+        var w1 = document.getElementById("wire-1"), w2 = document.getElementById("wire-2"), w3 = document.getElementById("wire-3");
+        var n2 = document.getElementById("node-2"), n3 = document.getElementById("node-3"), n4 = document.getElementById("node-4");
+        var lit1 = Boolean(state.setor), lit2 = Boolean(state.gargalo), lit3 = Boolean(state.faixa);
+        w1.classList.toggle("is-lit", lit1);
+        w2.classList.toggle("is-lit", lit2);
+        w3.classList.toggle("is-lit", lit3);
+        n2.setAttribute("fill", lit1 ? "#D4A64A" : "#2a2f3a");
+        n3.setAttribute("fill", lit2 ? "#D4A64A" : "#2a2f3a");
+        n4.setAttribute("fill", (lit3 || state.foco) ? "#D4A64A" : "#2a2f3a");
+      }
+
       function sync() {
         var nome = document.getElementById("ft-nome").value.trim();
         var handle = normHandle(document.getElementById("ft-handle").value);
+        var doneCount = [state.setor, state.gargalo, state.faixa, state.foco].filter(Boolean).length;
+
         document.getElementById("sum-setor").textContent = state.setor || "pendente";
         document.getElementById("sum-gargalo").textContent = state.gargalo || "pendente";
         document.getElementById("sum-faixa").textContent = state.faixa || "pendente";
         document.getElementById("sum-foco").textContent = state.foco || "pendente";
         document.getElementById("step-indicator").textContent = "Etapa " + state.step + " de 4 · " + NOMES[state.step];
         document.getElementById("btn-step-back").disabled = state.step === 1;
+        document.getElementById("rep-steps").textContent = doneCount + " / 4";
+
+        var readyEl = document.getElementById("rep-ready");
+        if (nome && handle) { readyEl.textContent = "Pronto p/ WhatsApp"; readyEl.className = "mt-0.5 text-[#D4A64A]"; }
+        else { readyEl.textContent = "Aguardando Nome + @"; readyEl.className = "mt-0.5 text-[#9BA3B0]"; }
+
+        syncWires();
 
         var msg = [
           "SPA BRANDING / Synaptica (" + ref + ")",
@@ -381,6 +427,12 @@
         document.getElementById("spa-preview").textContent = msg;
         waCta.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
       }
+
+      setInterval(function () {
+        var s = Math.max(0, Math.floor((Date.now() - startedAt) / 1000));
+        var m = Math.floor(s / 60);
+        document.getElementById("rep-stay").textContent = m ? m + "m " + (s % 60) + "s" : s + "s";
+      }, 1000);
 
       function showStep(n, scroll) {
         state.step = Math.max(1, Math.min(4, n));
@@ -456,6 +508,22 @@
           else document.getElementById("ft-handle").focus();
         }
       });
+
+      if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.addEventListener("pointermove", function (e) {
+          document.documentElement.style.setProperty("--mx", e.clientX + "px");
+          document.documentElement.style.setProperty("--my", e.clientY + "px");
+          var card = e.target.closest && e.target.closest(".spa-card");
+          if (!card) return;
+          var r = card.getBoundingClientRect();
+          card.style.setProperty("--rx", (((e.clientY - r.top) / r.height - 0.5) * -4).toFixed(2) + "deg");
+          card.style.setProperty("--ry", (((e.clientX - r.left) / r.width - 0.5) * 4).toFixed(2) + "deg");
+        }, { passive: true });
+        document.addEventListener("pointerleave", function (e) {
+          var card = e.target.closest && e.target.closest(".spa-card");
+          if (card) { card.style.setProperty("--rx", "0deg"); card.style.setProperty("--ry", "0deg"); }
+        }, true);
+      }
 
       var words = ["LTV supera o CAC.", "margem clara.", "tribo com lastro."], wIdx = 0, wEl = document.getElementById("word-rotator");
       setInterval(function () { wIdx = (wIdx + 1) % words.length; wEl.textContent = words[wIdx]; }, 3400);
