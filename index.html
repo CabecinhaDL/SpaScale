@@ -138,7 +138,7 @@
         <a href="#faq" class="hover:text-white no-underline">Perguntas</a>
         <a href="#sobre" class="hover:text-white no-underline">Quem Somos</a>
       </nav>
-      <a href="#rodape" class="btn-primary-spa !min-h-[36px] !py-1.5 !px-4 !text-[10px]">Tráfego Pago</a>
+      <a href="#rodape" data-require-sector-footer class="btn-primary-spa !min-h-[36px] !py-1.5 !px-4 !text-[10px]">Tráfego Pago</a>
     </div>
   </header>
 
@@ -259,7 +259,7 @@
     </section>
 
     <section id="triagem" class="mx-auto max-w-6xl px-6 py-20">
-      <div class="spa-card p-6 sm:p-10">
+      <div id="triagem-card" class="spa-card p-6 sm:p-10 transition-shadow duration-300">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <div class="font-mono-spa text-xs uppercase tracking-[0.18em] text-[#D4A64A]">// Triagem em Cascata · SPA Branding</div>
@@ -391,13 +391,18 @@
     <div class="footer-scanline" aria-hidden="true"></div>
     <div class="mx-auto max-w-6xl px-6">
       <div id="footer-cta-card" class="spa-card border-[#D4A64A]/45 p-6 sm:p-8">
-        <div class="font-mono-spa text-xs uppercase tracking-[0.18em] text-[#D4A64A]">// CTA Final · WhatsApp &amp; Tráfego Pago</div>
-        <h2 class="font-serif-cine mt-1 text-2xl text-white sm:text-3xl">Preencha seu Nome e @ para chamar</h2>
-        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
+        <div class="font-mono-spa text-xs uppercase tracking-[0.18em] text-[#D4A64A]">// CTA Final · Tráfego Pago no WhatsApp</div>
+        <h2 class="font-serif-cine mt-1 text-2xl text-white sm:text-3xl">Preencha seu Nome e @ e escolha a faixa</h2>
+        <div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
           <input id="ft-nome" type="text" placeholder="Seu nome" class="rounded-lg border border-white/[0.14] bg-[#050608] px-4 py-3 text-sm text-white focus:border-[#D4A64A] focus:outline-none" />
           <input id="ft-handle" type="text" placeholder="@seuPerfil" class="rounded-lg border border-white/[0.14] bg-[#050608] px-4 py-3 text-sm text-white focus:border-[#D4A64A] focus:outline-none" />
-          <a id="wa-cta" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="btn-primary-spa">Chamar no WhatsApp &rarr;</a>
         </div>
+        <div class="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-3">
+          <a id="wa-cta-800" data-wa-faixa="Mídia R$ 800/mês (Entrada)" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="btn-secondary-spa">R$ 800/mês · Entrada &rarr;</a>
+          <a id="wa-cta-1500" data-wa-faixa="Mídia R$ 1.500/mês (Tração)" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="btn-primary-spa">R$ 1.500/mês · Tração &rarr;</a>
+          <a id="wa-cta-3000" data-wa-faixa="Mídia R$ 3.000+/mês (Escala)" href="https://wa.me/5569981087781" target="_blank" rel="noopener noreferrer" class="btn-secondary-spa">R$ 3.000+/mês · Escala &rarr;</a>
+        </div>
+        <p id="footer-gate-status" role="status" class="mt-3 hidden rounded-lg border border-[#D4A64A]/40 bg-[#D4A64A]/10 px-4 py-2 font-mono-spa text-xs text-[#F4F5F7]"></p>
 
         <dl class="mt-6 grid grid-cols-2 gap-3 border-t border-white/[0.08] pt-5 font-mono-spa text-xs sm:grid-cols-4">
           <div class="rounded-lg border border-white/[0.07] bg-[#050608] p-3"><dt class="text-[#9BA3B0]">Sessão</dt><dd id="rep-ref" class="mt-0.5 text-[#D4A64A]">SPA-0000</dd></div>
@@ -426,7 +431,7 @@
 
       var state = { step: 1, setor: "", gargalo: "", faixa: "", foco: "" };
       var focoInput = document.getElementById("foco-input");
-      var waCta = document.getElementById("wa-cta");
+      var waCtas = Array.prototype.slice.call(document.querySelectorAll("a[data-wa-faixa]"));
       var focoTimer = null;
 
       function normHandle(v) {
@@ -446,14 +451,15 @@
         n4.setAttribute("fill", (lit3 || state.foco) ? "#D4A64A" : "#2a2f3a");
       }
 
-      function buildMessage() {
+      function buildMessage(faixaOverride) {
         var nome = document.getElementById("ft-nome").value.trim();
         var handle = normHandle(document.getElementById("ft-handle").value);
+        var faixa = faixaOverride || state.faixa || "não informada";
         return [
           "SPA BRANDING / Synaptica (" + ref + ")",
           "Setor: " + (state.setor || "não informado"),
           "Gargalo: " + (state.gargalo || "não informado"),
-          "Faixa: " + (state.faixa || "não informada"),
+          "Faixa: " + faixa,
           "Foco: " + (state.foco || "não informado"),
           "Nome: " + (nome || "não informado"),
           "@: " + (handle || "não informado")
@@ -481,7 +487,10 @@
 
         var msg = buildMessage();
         document.getElementById("spa-preview").textContent = msg;
-        waCta.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(msg);
+        waCtas.forEach(function (cta) {
+          var f = cta.getAttribute("data-wa-faixa");
+          cta.href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(buildMessage(f));
+        });
       }
 
       setInterval(function () {
@@ -496,12 +505,23 @@
           document.getElementById("spa-step-" + i).classList.toggle("is-open", i === state.step);
         });
         sync();
-        if (scroll) document.getElementById("triagem").scrollIntoView({ behavior: "smooth", block: "start" });
+        if (scroll) {
+          var card = document.getElementById("triagem-card");
+          document.getElementById("triagem").scrollIntoView({ behavior: "smooth", block: "start" });
+          if (card) {
+            card.classList.add("ring-gold");
+            setTimeout(function () { card.classList.remove("ring-gold"); }, 1400);
+          }
+        }
         if (state.step === 4) setTimeout(function () { focoInput.focus(); }, 140);
       }
 
       function goFooter() {
         sync();
+        if (!state.setor) {
+          showStep(1, true);
+          return;
+        }
         var card = document.getElementById("footer-cta-card");
         document.getElementById("rodape").scrollIntoView({ behavior: "smooth", block: "start" });
         card.classList.add("ring-gold");
@@ -509,16 +529,35 @@
         setTimeout(function () { document.getElementById("ft-nome").focus(); }, 250);
       }
 
+      document.querySelectorAll("[data-require-sector-footer]").forEach(function (link) {
+        link.addEventListener("click", function (e) {
+          if (!state.setor) {
+            e.preventDefault();
+            showStep(1, true);
+          }
+        });
+      });
+
       document.querySelectorAll("[data-select-faixa]").forEach(function (btn) {
         btn.addEventListener("click", function () {
           state.faixa = btn.getAttribute("data-select-faixa");
           sync();
+          var statusEl = document.getElementById("midia-status");
+
+          if (!state.setor) {
+            if (statusEl) {
+              statusEl.textContent = "Faixa selecionada (" + state.faixa + "). Escolha o setor na Etapa 1 antes de ir para o rodapé.";
+              statusEl.classList.remove("hidden");
+            }
+            showStep(1, true);
+            return;
+          }
+
           var nome = document.getElementById("ft-nome").value.trim();
           var handle = normHandle(document.getElementById("ft-handle").value);
-          var statusEl = document.getElementById("midia-status");
           if (nome && handle) {
             if (statusEl) statusEl.classList.add("hidden");
-            var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(buildMessage());
+            var url = "https://wa.me/" + WA + "?text=" + encodeURIComponent(buildMessage(state.faixa));
             var win = window.open(url, "_blank", "noopener,noreferrer");
             if (!win) window.location.href = url;
           } else {
@@ -577,20 +616,42 @@
           var nome = document.getElementById("ft-nome").value.trim();
           var handle = normHandle(document.getElementById("ft-handle").value);
           var statusEl = document.getElementById("midia-status");
+          var gateEl = document.getElementById("footer-gate-status");
           if (statusEl && nome && handle) statusEl.classList.add("hidden");
+          if (gateEl && nome && handle) gateEl.classList.add("hidden");
           sync();
         });
       });
 
-      waCta.addEventListener("click", function (e) {
-        sync();
-        var nome = document.getElementById("ft-nome").value.trim();
-        var handle = normHandle(document.getElementById("ft-handle").value);
-        if (!nome || !handle) {
-          e.preventDefault();
-          if (!nome) document.getElementById("ft-nome").focus();
-          else document.getElementById("ft-handle").focus();
-        }
+      waCtas.forEach(function (cta) {
+        cta.addEventListener("click", function (e) {
+          var faixa = cta.getAttribute("data-wa-faixa") || state.faixa;
+          state.faixa = faixa;
+          sync();
+          var gateEl = document.getElementById("footer-gate-status");
+
+          if (!state.setor) {
+            e.preventDefault();
+            if (gateEl) {
+              gateEl.textContent = "Faixa " + faixa + " salva. Selecione o setor na Etapa 1 antes de chamar no WhatsApp.";
+              gateEl.classList.remove("hidden");
+            }
+            showStep(1, true);
+            return;
+          }
+
+          var nome = document.getElementById("ft-nome").value.trim();
+          var handle = normHandle(document.getElementById("ft-handle").value);
+          if (!nome || !handle) {
+            e.preventDefault();
+            if (gateEl) {
+              gateEl.textContent = "Preencha seu Nome e @ para abrir o WhatsApp com a faixa " + faixa + ".";
+              gateEl.classList.remove("hidden");
+            }
+            if (!nome) document.getElementById("ft-nome").focus();
+            else document.getElementById("ft-handle").focus();
+          }
+        });
       });
 
       if (window.matchMedia("(pointer: fine)").matches && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
